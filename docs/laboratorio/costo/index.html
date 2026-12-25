@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f8f4">
+  <title>El precio de una escala · TDA 2027-1</title>
+  <meta name="description" content="Estima cuántos símplices exige cada dimensión antes de reservar memoria.">
+  <meta property="og:title" content="El precio de una escala">
+  <meta property="og:description" content="Estima cuántos símplices exige cada dimensión antes de reservar memoria.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:url" content="https://jfespinoza.github.io/mcd-tda-2027-1/laboratorio/costo/">
+  <meta property="og:image" content="https://jfespinoza.github.io/mcd-tda-2027-1/assets/portada.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Análisis Topológico de Datos. Puntos, aristas y triángulos de una muestra anular a escala intermedia.">
+  <link rel="canonical" href="https://jfespinoza.github.io/mcd-tda-2027-1/laboratorio/costo/">
+  <link rel="icon" href="../../assets/simbolo.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/dm-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">  <link rel="stylesheet" href="../../assets/css/curso.css">
+<link rel="stylesheet" href="../../assets/css/interior.css"><link rel="stylesheet" href="../../assets/css/lab.css">  <script defer src="../../assets/js/curso.js"></script>
+<script defer src="../../assets/js/topologia.js"></script><script defer src="../../assets/js/taller.js"></script><script defer src="../../assets/js/geometria.js"></script></head>
+<body data-root="../../">
+<a class="skip" href="#principal">Saltar al contenido</a>
+<header class="topbar">
+  <div class="wrap topinner">
+    <a class="brand" href="../../index.html" aria-label="TDA 2027-1, inicio">
+      <img width="40" height="40" src="../../assets/simbolo.svg" alt="">
+      <span>TDA</span> <span class="brand-year">2027-1</span>
+    </a>
+    <button class="toggle" aria-label="Menú de navegación" aria-controls="menu" aria-expanded="false">Menú <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav id="menu" aria-label="Navegación principal">
+<a href="../../programa/index.html">Programa</a><a href="../../unidades/index.html">Unidades</a><a href="../../laboratorio/index.html" aria-current="true">Laboratorio</a><a href="../../proyecto/index.html">Proyecto</a><a href="../../evaluacion/index.html">Evaluación</a><a href="../../recursos/index.html">Recursos</a>    <a class="git" href="https://github.com/jfespinoza/mcd-tda-2027-1" title="Repositorio del curso en GitHub" aria-label="Repositorio del curso en GitHub"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9C5.8.9.9 5.9.9 12.1c0 4.9 3.2 9.1 7.6 10.6.6.1.8-.2.8-.6v-2.2c-3.1.7-3.7-1.3-3.7-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.8 2.6 1.3 3.2 1 .1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3.1-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.2a10.6 10.6 0 0 1 5.6 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.7.1 3 .7.9 1.1 1.9 1.1 3.1 0 4.3-2.6 5.2-5.1 5.5.4.4.8 1.1.8 2.2v3c0 .4.2.7.8.6a11.2 11.2 0 0 0 7.5-10.6C23.1 5.9 18.2.9 12 .9Z"/></svg><span>GitHub</span></a>
+    </nav>
+  </div>
+</header>
+<main id="principal" tabindex="-1">
+<div class="wrap lab-main">
+<header class="pagehead compact">
+  <p class="trail"><a href="../index.html">Laboratorio</a> <span>/</span> <a href="../../unidades/04/index.html">Unidad 04</a></p>
+  <h1>El precio de una escala</h1>
+  <p class="lede">Estima cuántos símplices exige cada dimensión antes de reservar memoria.</p>
+</header>
+<div class="pretest"><strong>Antes de calcular</strong> Con mil puntos, ¿cuántos tetraedros distintos podrías tener que considerar al estudiar cavidades?</div>
+<section class="stage" id="experimento" aria-label="Simulador">
+  <div class="stage-head"><span class="mono">Experimento &nbsp;/&nbsp; 07</span><div><button id="restart"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 .6 6M4 4v6h6"/></svg> Reiniciar</button><button id="expand" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg> Ampliar</button></div></div>
+  <noscript>Activa JavaScript para manipular esta simulación. La explicación y las preguntas se pueden leer sin JavaScript.</noscript>
+  <div id="mount" data-lab="costo"></div>
+</section>
+<section class="after-lab">
+  <article class="prose">
+    <h2>Cómo leer el resultado</h2>
+    <p>En un complejo de Rips completo de <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> vértices hay <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>n</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo fence="true">)</mo></mrow><annotation encoding="application/x-tex">\binom{n}{k+1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.2533em;vertical-align:-0.4033em;"></span><span class="mord"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size1">(</span></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7454em;"><span style="top:-2.355em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.144em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4033em;"><span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">)</span></span></span></span></span></span> símplices de dimensión <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>. Para disponer de las fronteras que matan clases de grado <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span></span></span> se requiere información hasta la dimensión <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>.</p>
+<p>La simulación cuenta con enteros exactos y aplica un supuesto de almacenamiento por símplice. Una barra de altura cero en el eje logarítmico puede representar 1. Los recuentos nulos se omiten y la tabla los distingue. El tamaño estimado <strong>no</strong> predice la memoria ni el tiempo de Ripser. El umbral, la distribución de distancias, el grado, las optimizaciones y los rellenos durante la reducción importan.</p>
+
+    <h2>Para discutir en pareja</h2>
+    <p>Compara <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">n=1000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1000</span></span></span></span> con <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>500</mn></mrow><annotation encoding="application/x-tex">n=500</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">500</span></span></span></span> en grado dos. Si solo te interesan las componentes, diseña una estrategia que evite crear triángulos. ¿Qué evidencia exigirías antes de aceptar un submuestreo?</p>
+
+    <details><summary>Contrastar con una solución</summary><p>Hay 41,417,124,750 tetraedros posibles con mil vértices y 2,573,031,125 con quinientos. La razón se aproxima a <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">2^4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span></span></span></span></span></span></span></span>. Para <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, basta procesar aristas por longitud y conservar las fusiones de componentes. Antes de reducir la muestra, estima el radio de cobertura en la métrica de trabajo, repite la selección y examina si la decisión científica sobrevive a la variación.</p>
+</details>
+  </article>
+  <aside class="aside">
+    <div class="eyebrow"><i></i> Continuar</div>
+    <a href="../../unidades/04/index.html">Estabilidad, incertidumbre y costo <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <a href="../../bitacora/index.html?caso=costo">Anotar mi decisión <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <a href="https://colab.research.google.com/github/jfespinoza/mcd-tda-2027-1/blob/main/docs/cuadernos/05-estabilidad.ipynb">Cuaderno 05 en Colab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    <a href="../../cuadernos/05-estabilidad.ipynb" download>Descargar cuaderno <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 17v4h16v-4"/></svg></a>
+  </aside>
+</section>
+<nav class="paging" aria-label="Otros experimentos"><a href="../index.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg> Laboratorio</a><a href="../reeb/index.html">Secciones de un toro <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></nav>
+</div>
+</main>
+<footer class="sitefoot">
+  <div class="wrap">
+    <div><span class="mono">TDA &nbsp;/&nbsp; 2027-1</span><a class="footname" href="../../index.html">Análisis Topológico de Datos</a></div>
+    <div><a href="https://jfespinoza.github.io/">Jesús Francisco Espinoza Fierro <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a><p>Departamento de Matemáticas, Universidad de Sonora</p></div>
+    <div><a href="https://mcd.unison.mx/">Maestría en Ciencia de Datos <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a href="https://github.com/jfespinoza/mcd-tda-2027-1">Código y materiales <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+  </div>
+</footer>
+</body>
+</html>

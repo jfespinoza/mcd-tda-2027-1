@@ -1,0 +1,43 @@
+{% macro sheet(area,topic) -%}
+{% set count.n=count.n+1 %}
+<section class="sheet">
+  <header class="folio">
+    <div>{{ logo }} <span>TDA</span> <span class="year">2027-1</span></div>
+    <div class="label">{{ area }}</div>
+  </header>
+  <div class="paper-main">
+    <div class="kicker">{{ topic }}</div>
+    {{ caller() }}
+  </div>
+  <footer class="folio">
+    <a href="{{ site }}">jfespinoza.github.io/mcd-tda-2027-1/</a>
+    <span>Universidad de Sonora &nbsp; · &nbsp; MCD</span>
+    <span class="num">{{ "%02d"|format(count.n) }}</span>
+  </footer>
+</section>
+{%- endmacro %}
+{% macro lines(n=2) -%}
+<div class="lineas">{% for i in range(n) %}<div></div>{% endfor %}</div>
+{%- endmacro %}
+{% macro heading(k,title) %}<div class="rubtitle"><h2>{{ title }}</h2><strong>{{ k }}</strong></div>{% endmacro %}
+{% macro criteria(slug) %}
+<table class="assess"><thead><tr><th>Criterio</th><th>Evidencia para el máximo</th><th>Pts.</th></tr></thead><tbody>
+{% for item,desc,p in rubrics[slug] %}<tr><th>{{ item }}</th><td>{{ desc }}</td><td>{{ p }}</td></tr>{% endfor %}
+</tbody></table>
+{% endmacro %}
+{% set count=namespace(n=0) %}
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>{{ title }} · TDA 2027-1</title>
+<style>
+{{ fonts|safe }}
+{% include "estilo.css" %}
+{% block extra_css %}{% endblock %}
+</style>
+</head>
+<body>
+{% block sheets %}{% endblock %}
+</body>
+</html>

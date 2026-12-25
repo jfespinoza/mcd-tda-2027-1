@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="wrap">
+<header class="pagehead unit-head">
+  <p class="trail"><a href="../index.html">Unidades</a> <span>/</span> Unidad {{ u.id }} <span>/</span> Sesiones {{ u.range }}</p>
+  <h1>{{ u.title }}</h1>
+  <p class="lede">{{ u.question }}</p>
+  <div class="actions"><a class="btn primary" href="aula/index.html">Presentación para el aula {{ icon("outside") }}</a><a class="btn quiet" href="#taller">Ir a la práctica {{ icon("down") }}</a></div>
+</header>
+<div class="read-layout">
+  <nav class="aside stick" aria-label="En la unidad">
+    <p class="eyebrow"><i></i> En esta unidad</p>
+    {% for section in sections %}<a class="sublink" href="#{{ section.id }}">{{ section.name }}</a>{% endfor %}
+    <a href="#taller">Experimentos y código</a><a href="#verifica">Autoevaluación</a>
+    <a href="../../programa/index.html#unidad{{ u.id }}">Plan de sesiones {{ icon("right") }}</a>
+    <a href="../../bitacora/index.html?unidad={{ u.id }}">Abrir bitácora {{ icon("right") }}</a>
+    <a href="../../materiales/apuntes.pdf">Apuntes del curso en PDF {{ icon("save") }}</a>
+    <button class="print-link" type="button">Imprimir apuntes {{ icon("save") }}</button>
+  </nav>
+  <article class="prose">
+  {% for section in sections %}
+  <section id="{{ section.id }}">
+    <h2>{{ section.name }}</h2>
+    {{ section.body|rich }}
+    {% if section.lab %}<a class="demo" href="../../laboratorio/{{ section.lab }}/index.html"><div>{{ miniature(section.lab) }}</div><span><small class="mono">Experimenta</small><strong>{{ labs[section.lab].title }} {{ icon("right") }}</strong>{{ labs[section.lab].question }}</span></a>{% endif %}
+  </section>
+  {% endfor %}
+  <section id="taller">
+    <h2>Experimentos y código</h2>
+    <p>Empieza por la predicción de cada experimento. Cambia una sola condición y explica qué ocurrió antes de leer la solución.</p>
+    <div class="aside">
+    {% for slug in u.labs %}<a href="../../laboratorio/{{ slug }}/index.html">{{ labs[slug].title }} {{ icon("right") }}</a>{% endfor %}
+    </div>
+    {% for id in u.notebooks %}
+    <h3>Cuaderno {{ id }}. {{ books[id].title }}{% if id >= "13" %} · ampliación opcional{% endif %}</h3>
+    <a class="btn primary" href="{{ colab }}{{ books[id].file }}">Abrir en Colab {{ icon("outside") }}</a><a class="btn ghost" href="../../cuadernos/{{ books[id].file }}" download>Descargar .ipynb {{ icon("save") }}</a>
+    {% endfor %}
+    <p>Consulta las <a href="../../recursos/index.html#cuadernos">instrucciones para trabajar en tu equipo</a> y las <a href="../../recursos/index.html#lectura{{ u.id }}">lecturas de la unidad</a>.</p>
+  </section>
+  <section id="verifica">
+    <h2>Autoevaluación</h2>
+    <p>Elige una respuesta y comprueba tu argumento. Tu selección se procesa en este dispositivo y no se envía al profesor.</p>
+    {% for q in quiz %}
+      <form class="quiz">
+        <fieldset><legend><span class="mono">{{ "%02d"|format(loop.index) }}</span> {{ q.question|gloss }}</legend>
+          {% for option in q.options %}<label><input type="radio" name="choice" {% if option.verbal %}aria-label="{{ option.verbal }}" {% endif %}required value="{{ 1 if option.correct else 0 }}" data-why="{{ option.reason }}"><span>{{ option.text|gloss }}</span></label>{% endfor %}
+          <button type="submit" class="btn ghost">Comprobar</button><p class="feedback" role="status"></p>
+        </fieldset>
+      </form>
+    {% endfor %}
+    <h3>Una pregunta para llevarte</h3>
+    <p>{{ transfer|gloss }}</p>
+  </section>
+  </article>
+</div>
+<nav class="paging" aria-label="Secuencia de unidades">
+  {% if previous %}<a href="../{{ previous.id }}/index.html">{{ icon("left") }} {{ previous.title }}</a>{% else %}<a href="../../programa/index.html">{{ icon("left") }} Programa</a>{% endif %}
+  {% if nxt %}<a href="../{{ nxt.id }}/index.html">{{ nxt.title }} {{ icon("right") }}</a>{% else %}<a href="../../proyecto/index.html">Proyecto individual {{ icon("right") }}</a>{% endif %}
+</nav>
+</div>
+{% endblock %}

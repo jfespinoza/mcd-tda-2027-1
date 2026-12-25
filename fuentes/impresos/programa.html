@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block sheets %}
+{% call sheet("Programa del curso","Maestría en Ciencia de Datos") %}
+<div class="cover">
+  <div><h1>Análisis<br><em>Topológico</em><br>de Datos</h1>
+  <p>Jesús Francisco Espinoza Fierro<br>Departamento de Matemáticas</p></div>
+  {{ miniature("rips") }}
+</div>
+<p class="lead">¿Qué revela la forma de los datos y qué depende de cómo los observamos? Cada estudiante sostendrá una respuesta en un artículo de investigación aplicada.</p>
+<div class="strip">
+  <div><strong>16 semanas</strong>Dos sesiones de 2 h</div>
+  <div><strong>28 encuentros</strong>56 h de trabajo esencial</div>
+  <div><strong>4 fechas flexibles</strong>Reposición o ampliación</div>
+</div>
+<h2>Al terminar el curso</h2>
+<ol>
+<li>Construirás una filtración y calcularás homología persistente. Podrás justificar qué conservan las barras, los diagramas y sus representaciones funcionales.</li>
+<li>Elegirás métodos para nubes, redes, imágenes y series. Evaluarás estabilidad, costo y límites frente a una solución de referencia.</li>
+<li>Desarrollarás un análisis individual. Otra persona probará la reproducción de tu figura principal y objetará una decisión. Entregarás el manuscrito revisado y lo defenderás.</li>
+</ol>
+<h2>Trabajo en clase</h2>
+<p>En los encuentros de taller se dedican 10 minutos a una predicción, 25 al argumento matemático, 40 a la práctica, 30 al contraste entre personas y 15 a una revisión individual. Las sesiones de reproducción y coloquio tienen tiempos propios.</p>
+<div class="callout"><strong>Para empezar.</strong> Lleva dos problemas de tu interés y un ejemplo de un dato que nunca se registró. La <a href="{{ site }}unidades/01/">primera unidad</a> incluye un diagnóstico de Python, álgebra lineal y probabilidad. Reserva como orientación tres horas semanales de lectura, cómputo y escritura fuera de clase.</div>
+<p class="sm">Consulta el <a href="{{ site }}programa/">programa con tiempos y calendario ajustable</a>. Los días de clase y el aula están por confirmar. La <a href="https://mcd.unison.mx/wp-content/uploads/2020/03/tda.pdf">carta descriptiva de la MCD</a> es la referencia curricular.</p>
+{% endcall %}
+{% for start,stop,titulo in [(1,14,"Del registro a la primera figura"),(15,28,"De la interpretación a la defensa")] %}
+{% call sheet("Secuencia de trabajo","Encuentros efectivos %02d a %02d"|format(start,stop)) %}
+<h1>{{ titulo }}</h1>
+<div class="schedule">
+{% for u in units if u.first>=start and u.last<=stop %}
+  <a class="group-heading" href="{{ site }}unidades/{{ u.id }}/">{{ glyph(u.id) }}{{ u.id }} &nbsp; {{ u.title }}</a>
+  {% for s in sessions if s.unit==u.id %}
+  <div class="event"><span>{{ s.id }}</span>
+     <div><a href="{{ site }}programa/#s{{ s.id }}">{{ s.title }}</a> {% if s.id in marks %}<strong> · {{ marks[s.id] }}</strong>{% endif %}
+       <p>{{ prompts[s.n-1] }}</p></div></div>
+  {% endfor %}
+{% endfor %}
+</div>
+<p class="sm">Cada título enlaza a la sesión detallada. Los hitos en azul ayudan a planear el trabajo. Los criterios con puntaje se especifican en las <a href="{{ site }}evaluacion/">rúbricas</a>.</p>
+{% endcall %}
+{% endfor %}
+{% call sheet("Programa del curso","Evidencias del semestre") %}
+<h1>Evaluación y <em>proyecto</em></h1>
+<table>
+<thead><tr><th>Componente</th><th>Entrega</th><th>Valor</th></tr></thead>
+<tbody>
+<tr><th>Ejercicios y tareas</th><td>Cuatro variantes individuales de 5 puntos en las sesiones 05, 08, 12 y 19.</td><td>20 %</td></tr>
+<tr><th>Análisis de artículos</th><td>Una lectura de método y otra aplicada, en las sesiones 10 y 20. Cada una vale 10 puntos.</td><td>20 %</td></tr>
+<tr><th>Resultados individuales</th><td>Figura, tabla, comparación, costo, incertidumbre y prueba de una variante en la sesión 23.</td><td>20 %</td></tr>
+<tr><th>Reporte individual</th><td>Artículo completo, anexos y respuesta al dictamen en la sesión 26.</td><td>20 %</td></tr>
+<tr><th>Presentación formal</th><td>Exposición de siete minutos, una perturbación y defensa en la sesión 27 o 28.</td><td>20 %</td></tr>
+</tbody>
+</table>
+<h2>Uso de IA y colaboración</h2>
+<p>Se admite la tutoría, la planeación, la programación y la edición asistidas. Primero formula tu propia predicción. Verifica las sugerencias con un caso independiente, una fuente primaria o una prueba. Trabaja individualmente en las variantes breves de aula y en la primera respuesta de la defensa. Hay alternativas sin cuenta de pago.</p>
+<p>Protege datos y trabajos ajenos. La bitácora personal se guarda en tu equipo. Si una sugerencia cambia un resultado, identifica su origen, la prueba que hiciste y tu decisión.</p>
+<h2>Calendario y contingencias</h2>
+<p>Del 11 de enero al 7 de mayo, sin la semana del 22 al 26 de marzo, según el <a href="https://www.unison.mx/wp-content/uploads/2026/12/CalendarioEscolar2027.pdf">calendario escolar 2027</a>. Una fecha sin clase desplaza las sesiones y sus entregas. Los días no laborables cuentan dentro de la reserva. Si quedan fechas al terminar el encuentro 28, se aprovechan para ampliar el trabajo sin añadir puntos.</p>
+<div class="callout"><strong>Meta editorial.</strong> Cada estudiante adapta el artículo a una revista de alcance e indización comprobados. Un resultado negativo bien sustentado puede obtener el total. El envío requiere una decisión posterior y permisos. No se condiciona la calificación a la aceptación editorial.</div>
+<p><a href="{{ site }}proyecto/">Proyecto y plantillas</a> &nbsp; · &nbsp; <a href="{{ site }}laboratorio/">21 laboratorios</a> &nbsp; · &nbsp; <a href="{{ site }}recursos/">16 cuadernos y lecturas</a> &nbsp; · &nbsp; <a href="{{ site }}bitacora/">Bitácora</a></p>
+{% endcall %}
+{% endblock %}

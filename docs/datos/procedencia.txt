@@ -1,0 +1,27 @@
+Catálogo de epicentros para el curso de Análisis Topológico de Datos 2027-1
+Fuente: USGS, ANSS Comprehensive Earthquake Catalog (ComCat), y redes contribuyentes.
+Documentación: https://earthquake.usgs.gov/data/comcat/
+Servicio y parámetros: https://earthquake.usgs.gov/fdsnws/event/1/
+Formato: https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php
+Consulta en UTC: 2026-12-25.
+https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2000-01-01&endtime=2025-01-01&minlatitude=26&maxlatitude=31&minlongitude=-114.5&maxlongitude=-109.5&minmagnitude=4.5&eventtype=earthquake&orderby=time-asc
+
+Se conservaron los 158 registros de la respuesta y ocho campos, en el orden devuelto.
+id: identificador del evento. time: fecha y hora UTC. latitude y longitude: grados.
+depth: profundidad reportada, km. mag: magnitud preferida. magType: tipo de magnitud.
+net: red de la solución preferida. Los códigos son us y ci. Se agradece a USGS y a
+Southern California Seismic Network (Caltech/USGS). El evento ci37268352 procede
+de ci. La agregación y el análisis didáctico son responsabilidad del curso.
+No se implica aval de los proveedores. El catálogo puede revisarse con el tiempo.
+
+Se proyectan longitudes y latitudes en radianes mediante
+x = 6371 cos(28.5°) (lon - lon0), y = 6371 (lat - lat0),
+con origen en (-112°,28.5°) y resultado en km. Las opciones del laboratorio permiten
+comparar una distancia sobre la esfera y otra en el producto con la profundidad.
+El rectángulo no es una delimitación geológica. Hay distintos tipos de magnitud,
+incertidumbres de localización y cambios en detección e instrumentación. Los
+eventos pueden ser dependientes. No hay una corrección por completitud del catálogo.
+No usar para inferir peligro, causalidad ni tasas de ocurrencia.
+
+SHA-256 del CSV local, UTF-8 con saltos LF
+f355508d9df1c42c7b37972d18e315a7bb95d2327cdad05ab05584825c8a6be5

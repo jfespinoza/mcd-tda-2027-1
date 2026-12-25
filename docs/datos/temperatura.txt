@@ -1,0 +1,25 @@
+Temperatura para un punto de la zona de Hermosillo · material para prácticas
+Datos del proyecto Prediction Of Worldwide Energy Resources (POWER), de NASA Langley
+Research Center, financiado por la Earth Science Division de NASA.
+Servicio POWER Daily API v2.10.6 consultado el 25 de diciembre de 2026 UTC.
+Fuentes según encabezado del servicio: MERRA2, POWER. Comunidad AG.
+Guía de atribución: https://power.larc.nasa.gov/docs/referencing/
+Servicio: https://power.larc.nasa.gov/docs/services/api/temporal/daily/
+Registro de datos abiertos: https://registry.opendata.aws/nasa-power/
+Licencia indicada en el registro: https://creativecommons.org/licenses/by/4.0/
+
+Consulta original
+https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,T2M_MAX,T2M_MIN&community=AG&longitude=-110.96&latitude=29.10&start=20100101&end=20251231&format=JSON
+
+El curso seleccionó los campos y convirtió el JSON en CSV de 5,844 filas, una por día.
+fecha_LST, formato ISO en tiempo solar local (LST), desde 2010-01-01 hasta 2025-12-31.
+T2M, temperatura media diaria del aire a dos metros, en grados Celsius.
+T2M_MAX y T2M_MIN, máxima y mínima diarias correspondientes, en grados Celsius.
+No se encontraron los valores de relleno -999 en las tres series.
+Los datos son estimaciones del producto en rejilla para la coordenada solicitada.
+No corresponden a una serie de un termómetro de una estación en particular.
+Las medias mensuales, transformaciones, comparaciones y gráficas son del curso.
+Las actualizaciones del proveedor pueden diferir del archivo congelado.
+
+SHA-256 del CSV local, UTF-8 con saltos LF
+b00ca32f78c1668d4e559d0ca12606f80d2db8c87cbf7e7f99bad72c6347fcd3

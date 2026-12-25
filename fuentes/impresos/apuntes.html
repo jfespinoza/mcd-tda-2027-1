@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block extra_css %}
+{{ katex }}
+{% include "apuntes.css" %}
+{% endblock %}
+{% block sheets %}
+{% call sheet("Apuntes y problemas","Maestría en Ciencia de Datos") %}
+<h1 class="cover-title">Análisis <em>Topológico</em><br> de Datos</h1>
+<p class="cover-line">¿Qué revela la forma de los datos y qué depende de cómo los observamos?</p>
+<div class="cover-art">{{ cover }}</div>
+<div class="coverfoot"><div><h3>Profesor · Jesús Francisco Espinoza Fierro</h3>
+<p>Departamento de Matemáticas · Universidad de Sonora</p><a href="{{ site }}">Curso 2027-1 · Material de estudio</a></div>
+<a class="qr" href="{{ site }}" aria-label="Página del curso">{{ qr(site) }}</a></div>
+{% endcall %}
+{% call sheet("Guía de lectura","Itinerario de trabajo") %}
+<h1 id="indice">Cómo usar estos apuntes</h1>
+<p class="lead">Antes de abrir una simulación, dibuja lo que esperas ver. Cuando algo te sorprenda, vuelve a la definición y pide a otra persona que cambie un supuesto.</p>
+<div class="bookindex">
+{% for c in units %}
+<a href="#{{ c.articles[0].anchor }}"><span class="idx">{{ c.unit.id }}</span>{{ glyph(c.unit.id) }}
+<div><h3>{{ c.unit.title }}</h3><p>{{ c.unit.topic }}</p></div>
+<span class="idx">{{ "%02d"|format(c.start) }}–{{ c.end }}</span></a>
+{% endfor %}
+<a href="#claves"><span class="idx">+</span><div></div><div><h3>Soluciones razonadas</h3><p>Preguntas de autoevaluación por unidad</p></div><span class="idx">53–56</span></a>
+</div>
+<p class="sm">El índice y los enlaces azules funcionan en el PDF. Los códigos QR llevan a la versión en línea. Para leer las fuentes originales, consulta la <a href="{{ site }}recursos/">biblioteca por unidad</a>. Las autoevaluaciones sirven para practicar y son distintas de las variantes que se califican en clase.</p>
+{% endcall %}
+{% for c in units %}
+{% for part in c.articles %}
+{% call sheet("Unidad "+c.unit.id+" · "+c.unit.title, "Tema "+c.unit.id+"."+"%02d"|format(part.n)+"  /  Sesiones "+c.unit.range) %}
+<div class="topic" id="{{ part.anchor }}">
+<h1>{{ part.title }}</h1>
+<div class="reading">{{ part.body }}</div>
+{% if part.plot %}<figure class="result"><div>{% for panel in part.plot.panels %}{{ panel }}{% endfor %}</div><figcaption>{{ part.plot.caption }}</figcaption></figure>{% endif %}
+<div class="write-in" aria-hidden="true"></div>
+<div class="prompt">
+<div><a class="idx" href="{{ part.url }}">{{ "Laboratorio" if part.lab else "Lectura" }} &nbsp; / &nbsp; {{ part.label }}</a><p>{{ part.prompt }}</p></div>
+<a class="qr" href="{{ part.url }}" aria-label="{{ part.label }}">{{ qr(part.url) }}</a>
+</div>
+</div>
+{% endcall %}
+{% endfor %}
+{% call sheet("Unidad "+c.unit.id+" · "+c.unit.title, "Autoevaluación  /  Sesiones "+c.unit.range) %}
+<div class="topic exam" id="preguntas{{ c.unit.id }}">
+<h1>Comprueba tu argumento</h1>
+<div class="reading">
+{% for t in c.tests %}
+<div class="task"><span class="idx">0{{ t.n }}</span><div>
+<div class="ask">{{ t.question }}</div>
+<ol type="A">{% for option in t.options %}<li>{{ option }}</li>{% endfor %}</ol>
+</div></div>
+{% endfor %}
+</div>
+<div class="write-in"></div>
+<div class="prompt">
+<div><a class="idx" href="#clave{{ c.unit.id }}">Para discutir &nbsp; / &nbsp; Soluciones en la página {{ 53+loop.index0//2 }}</a><p>{{ c.challenge }}</p></div>
+<a class="qr" aria-label="Autoevaluación" href="{{ c.url }}#verifica">{{ qr(c.url+"#verifica") }}</a>
+</div></div>
+{% endcall %}
+{% endfor %}
+{% for group in units|batch(2) %}
+{% call sheet("Soluciones razonadas","Autoevaluación  /  Unidades "+group[0].unit.id+" y "+group[1].unit.id) %}
+{% if loop.first %}<span id="claves"></span>{% endif %}
+<div class="keys">
+{% for c in group %}
+<div class="key" id="clave{{ c.unit.id }}">
+<h2><a href="#preguntas{{ c.unit.id }}">{{ c.unit.id }} &nbsp; {{ c.unit.title }}</a></h2>
+{% for t in c.tests %}
+<div class="solution"><strong class="idx">0{{ t.n }} · {{ t.key }}</strong><div><div class="ask">{{ t.answer }}</div><p>{{ t.reason }}</p></div></div>
+{% endfor %}
+</div>
+{% endfor %}
+</div>
+<div class="keylinks"><a href="#indice">Volver al índice</a><a href="{{ site }}recursos/">Fuentes, datos y cuadernos</a><a href="{{ site }}bitacora/">Bitácora personal</a></div>
+{% endcall %}
+{% endfor %}
+<script>
+{% include "ajustar.js" %}
+</script>
+{% endblock %}

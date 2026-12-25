@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="deck">
+  <h1 class="sr-only">Unidad {{ u.id }} · {{ u.title }}</h1>
+  <header class="deck-stage">
+    <a href="../index.html">{{ icon("left") }} Unidad {{ u.id }} <span>· {{ u.title }}</span></a>
+    <div><button id="full" aria-pressed="false">Ampliar {{ icon("outside") }}</button><button class="print-link" type="button">Imprimir {{ icon("save") }}</button></div>
+  </header>
+  <div class="slides">
+  {% for slide in slides %}
+  <section class="slide{% if slide.lab %} slide-live{% endif %}" aria-label="{{ loop.index }} de {{ slides|length }}" id="p{{ loop.index }}">
+  {% if slide.lab %}
+    <div class="live-top"><h2>{{ slide.name }}</h2><a target="_blank" rel="noopener" href="../../../laboratorio/{{ slide.lab }}/index.html">Abrir aparte {{ icon("outside") }}</a></div>
+    <iframe title="Experimento de {{ labs[slide.lab].title }}" data-src="../../../laboratorio/{{ slide.lab }}/index.html?aula=1"></iframe>
+    <div class="print-demo">{{ miniature(slide.lab) }}<p>{{ labs[slide.lab].question }}</p><a href="{{ site }}laboratorio/{{ slide.lab }}/">{{ site }}laboratorio/{{ slide.lab }}/</a></div>
+  {% else %}
+    <div class="slide-body{% if slide.pic %} illustrated{% endif %}"><div>
+      <div class="eyebrow"><i></i> {{ slide.kind }}</div>
+      <h2>{{ slide.name }}</h2>
+      <div class="prose">{{ slide.body|rich }}</div>
+    </div>{% if slide.pic %}<div class="slide-figure">{{ miniature(slide.pic) }}</div>{% endif %}</div>
+  {% endif %}
+  </section>
+  {% endfor %}
+  </div>
+  <footer class="slide-controls"><button id="prev" aria-label="Lámina anterior">{{ icon("left") }} Anterior</button><div class="slide-dots">{% for s in slides %}<a href="#p{{ loop.index }}" aria-label="Lámina {{ loop.index }}" title="{{ s.name }}"></a>{% endfor %}</div><span class="mono" id="counter" aria-live="polite"></span><button id="next" aria-label="Lámina siguiente">Siguiente {{ icon("right") }}</button></footer>
+</div>
+{% endblock %}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f8f4">
+  <title>Bitácora de decisiones · TDA 2027-1</title>
+  <meta name="description" content="Análisis Topológico de Datos de la Maestría en Ciencia de Datos de la Universidad de Sonora. Curso 2027-1 con laboratorios interactivos, cuadernos y taller de investigación.">
+  <meta property="og:title" content="Bitácora de decisiones">
+  <meta property="og:description" content="Análisis Topológico de Datos de la Maestría en Ciencia de Datos de la Universidad de Sonora. Curso 2027-1 con laboratorios interactivos, cuadernos y taller de investigación.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:url" content="https://jfespinoza.github.io/mcd-tda-2027-1/bitacora/">
+  <meta property="og:image" content="https://jfespinoza.github.io/mcd-tda-2027-1/assets/portada.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Análisis Topológico de Datos. Puntos, aristas y triángulos de una muestra anular a escala intermedia.">
+  <link rel="canonical" href="https://jfespinoza.github.io/mcd-tda-2027-1/bitacora/">
+  <link rel="icon" href="../assets/simbolo.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/dm-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/curso.css">
+<link rel="stylesheet" href="../assets/css/interior.css"><link rel="stylesheet" href="../assets/css/bitacora.css">  <script defer src="../assets/js/curso.js"></script>
+<script defer src="../assets/js/bitacora.js"></script></head>
+<body data-root="../">
+<a class="skip" href="#principal">Saltar al contenido</a>
+<header class="topbar">
+  <div class="wrap topinner">
+    <a class="brand" href="../index.html" aria-label="TDA 2027-1, inicio">
+      <img width="40" height="40" src="../assets/simbolo.svg" alt="">
+      <span>TDA</span> <span class="brand-year">2027-1</span>
+    </a>
+    <button class="toggle" aria-label="Menú de navegación" aria-controls="menu" aria-expanded="false">Menú <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav id="menu" aria-label="Navegación principal">
+<a href="../programa/index.html">Programa</a><a href="../unidades/index.html">Unidades</a><a href="../laboratorio/index.html">Laboratorio</a><a href="../proyecto/index.html">Proyecto</a><a href="../evaluacion/index.html">Evaluación</a><a href="../recursos/index.html">Recursos</a>    <a class="git" href="https://github.com/jfespinoza/mcd-tda-2027-1" title="Repositorio del curso en GitHub" aria-label="Repositorio del curso en GitHub"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9C5.8.9.9 5.9.9 12.1c0 4.9 3.2 9.1 7.6 10.6.6.1.8-.2.8-.6v-2.2c-3.1.7-3.7-1.3-3.7-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.8 2.6 1.3 3.2 1 .1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3.1-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.2a10.6 10.6 0 0 1 5.6 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.7.1 3 .7.9 1.1 1.9 1.1 3.1 0 4.3-2.6 5.2-5.1 5.5.4.4.8 1.1.8 2.2v3c0 .4.2.7.8.6a11.2 11.2 0 0 0 7.5-10.6C23.1 5.9 18.2.9 12 .9Z"/></svg><span>GitHub</span></a>
+    </nav>
+  </div>
+</header>
+<main id="principal" tabindex="-1">
+<div class="wrap">
+<header class="pagehead">
+  <p class="eyebrow"><i></i> Trabajo individual</p>
+  <h1>Bitácora de <em>decisiones</em></h1>
+  <p class="lede">Antes de consultar una herramienta, escribe qué esperas encontrar. Vuelve al registro al terminar la prueba y conserva ambas versiones de tu razonamiento.</p>
+</header>
+<div class="privacy">
+  <div><strong>Tu archivo, en tu equipo</strong><p>Lo que escribes queda en la memoria de esta pestaña. Descarga el archivo JSON para retomarlo otro día. La página no transmite tus notas ni guarda una copia en el navegador. Evita datos personales o restringidos.</p></div>
+  <div><button class="btn primary" id="openFile">Abrir archivo JSON <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></button><input hidden type="file" id="read" accept=".json,application/json" aria-label="Importar una bitácora"><a href="../materiales/bitacora.md" download>Plantilla de texto <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 17v4h16v-4"/></svg></a></div>
+</div>
+<noscript>Necesitas JavaScript para usar la bitácora interactiva. También puedes descargar la plantilla de texto.</noscript>
+<p id="update" role="status" class="journal-status"></p>
+<select id="contexts" aria-label="Origen de la práctica" hidden>
+<option data-name="sesion" value="01">Sesión 01 · ¿Falta algo en el centro?</option><option data-name="sesion" value="02">Sesión 02 · Quién decide qué está cerca</option><option data-name="sesion" value="03">Sesión 03 · Dos proyectos y una decisión</option><option data-name="sesion" value="04">Sesión 04 · Del grafo al complejo</option><option data-name="sesion" value="05">Sesión 05 · Rips y los empates</option><option data-name="sesion" value="06">Sesión 06 · Cubrir, intersectar y reconstruir</option><option data-name="sesion" value="07">Sesión 07 · Fronteras y ciclos</option><option data-name="sesion" value="08">Sesión 08 · Una cavidad en el plano</option><option data-name="sesion" value="09">Sesión 09 · Reducir para emparejar</option><option data-name="sesion" value="10">Sesión 10 · De inclusiones a intervalos</option><option data-name="sesion" value="11">Sesión 11 · La diagonal también cuenta</option><option data-name="sesion" value="12">Sesión 12 · Qué garantiza la estabilidad</option><option data-name="sesion" value="13">Sesión 13 · El presupuesto de cómputo</option><option data-name="sesion" value="14">Sesión 14 · Una comparación que puede perderse</option><option data-name="sesion" value="15">Sesión 15 · Altura, niveles y gráficas de Reeb</option><option data-name="sesion" value="16">Sesión 16 · Qué conecta un píxel</option><option data-name="sesion" value="17">Sesión 17 · Qué ve Mapper</option><option data-name="sesion" value="18">Sesión 18 · Qué queda al resumir barras</option><option data-name="sesion" value="19">Sesión 19 · Qué distingue la homología</option><option data-name="sesion" value="20">Sesión 20 · Cuándo confiar en una mejora</option><option data-name="sesion" value="21">Sesión 21 · De la señal a la nube</option><option data-name="sesion" value="22">Sesión 22 · Qué sigue una trayectoria</option><option data-name="sesion" value="23">Sesión 23 · Escala, tiempo y decisiones finales</option><option data-name="sesion" value="24">Sesión 24 · Del resultado a una contribución</option><option data-name="sesion" value="25">Sesión 25 · Reproducción en un entorno limpio</option><option data-name="sesion" value="26">Sesión 26 · Respuesta al dictamen</option><option data-name="sesion" value="27">Sesión 27 · Coloquio de investigación I</option><option data-name="sesion" value="28">Sesión 28 · Coloquio de investigación II</option><option data-name="unidad" value="01">Unidad 01 · La forma de una muestra</option><option data-name="unidad" value="02">Unidad 02 · Complejos y filtraciones</option><option data-name="unidad" value="03">Unidad 03 · Homología persistente</option><option data-name="unidad" value="04">Unidad 04 · Estabilidad, incertidumbre y costo</option><option data-name="unidad" value="05">Unidad 05 · Funciones, imágenes y redes</option><option data-name="unidad" value="06">Unidad 06 · Del diagrama al modelo</option><option data-name="unidad" value="07">Unidad 07 · Topología en el tiempo</option><option data-name="unidad" value="08">Unidad 08 · El artículo y su defensa</option><option data-name="cuaderno" value="01">Cuaderno 01 · Muestreo, métricas y componentes</option><option data-name="cuaderno" value="02">Cuaderno 02 · Rips, Čech y alfa a la misma escala</option><option data-name="cuaderno" value="03">Cuaderno 03 · Reducción de frontera desde cero</option><option data-name="cuaderno" value="04">Cuaderno 04 · Barras, diagramas y números de Betti</option><option data-name="cuaderno" value="05">Cuaderno 05 · Estabilidad y costo de la aproximación</option><option data-name="cuaderno" value="06">Cuaderno 06 · Un control geométrico con el catálogo del golfo</option><option data-name="cuaderno" value="07">Cuaderno 07 · Subniveles en imágenes y Mapper</option><option data-name="cuaderno" value="08">Cuaderno 08 · Panoramas, curvas, entropía e imágenes</option><option data-name="cuaderno" value="09">Cuaderno 09 · Fuga de información y comparación por grupos</option><option data-name="cuaderno" value="10">Cuaderno 10 · Retardos y controles temporales</option><option data-name="cuaderno" value="11">Cuaderno 11 · Vineyards y matrices CROCKER</option><option data-name="cuaderno" value="12">Cuaderno 12 · Auditoría de una figura y su afirmación</option><option data-name="cuaderno" value="13">Cuaderno 13 · Cabeceras de Sonora y ponderación por población</option><option data-name="cuaderno" value="14">Cuaderno 14 · Temperatura, estacionalidad y retardos en Hermosillo</option><option data-name="cuaderno" value="15">Cuaderno 15 · Cómo certificar una intersección de discos</option><option data-name="cuaderno" value="16">Cuaderno 16 · Zigzag, mapas y cortes de una bifiltración</option><option data-name="caso" value="observacion">Caso · Un anillo, dos historias</option><option data-name="caso" value="rips">Caso · Filtración de Vietoris–Rips</option><option data-name="caso" value="cech">Caso · Tres discos y un triángulo</option><option data-name="caso" value="reduccion">Caso · Reducir la matriz de frontera</option><option data-name="caso" value="hexagono">Caso · El séptimo punto</option><option data-name="caso" value="estabilidad">Caso · Distancia de cuello de botella</option><option data-name="caso" value="costo">Caso · El precio de una escala</option><option data-name="caso" value="reeb">Caso · Secciones de un toro</option><option data-name="caso" value="cubico">Caso · Del píxel al agujero</option><option data-name="caso" value="mapper">Caso · Construir Mapper</option><option data-name="caso" value="panoramas">Caso · Panoramas de persistencia</option><option data-name="caso" value="redes">Caso · Dos redes, los mismos resúmenes</option><option data-name="caso" value="retardos">Caso · La geometría de una señal</option><option data-name="caso" value="vineyards">Caso · Cruces en un vineyard</option><option data-name="caso" value="golfo">Caso · Sismicidad del golfo de California</option><option data-name="caso" value="cabeceras">Caso · ¿Qué localidades quedan aisladas?</option><option data-name="caso" value="temperatura">Caso · El ciclo anual en Hermosillo</option><option data-name="caso" value="discos">Caso · Discos de radios distintos</option><option data-name="caso" value="pasillos">Caso · Una puerta cambia la distancia</option><option data-name="caso" value="zigzag">Caso · Persistencia en zigzag</option><option data-name="caso" value="bifiltracion">Caso · Dos maneras de recorrer una bifiltración</option></select>
+<div class="journal" id="journal" hidden>
+  <aside class="index-panel" aria-label="Entradas en memoria">
+    <p class="eyebrow"><i></i> Mis registros</p>
+    <div id="records"></div>
+    <button type="button" id="fresh">+ Nueva decisión</button>
+    <div id="backups" hidden>
+      <button class="btn primary" id="json">Guardar archivo JSON <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 17v4h16v-4"/></svg></button>
+      <button id="compare">Comparar dos registros <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <p id="reminder"></p>
+    </div>
+    <a class="sublink" href="../evaluacion/index.html#transferencia">Cómo revisar mi progreso <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </aside>
+  <div class="journal-body">
+    <form id="predict" autocomplete="off">
+      <p class="mono">01 &nbsp; / &nbsp; Antes de calcular</p>
+      <h2 tabindex="-1">Mi predicción</h2>
+      <label>Actividad o decisión<input required type="text" id="topic" maxlength="150" placeholder="Ejemplo: cambiar la distancia entre sitios"></label>
+      <label>¿Qué esperas que ocurra y por qué?<textarea id="forecast" required maxlength="2500" rows="3"></textarea></label>
+      <label>¿Qué dato pedirías, a quién y qué respuesta te haría cambiar de opinión?<textarea id="test" required maxlength="2500" rows="3"></textarea></label>
+      <label>Confianza en la predicción, si deseas anotarla<select id="prior"><option value="">Sin estimar</option><option value="0">0 %</option><option value="10">10 %</option><option value="20">20 %</option><option value="30">30 %</option><option value="40">40 %</option><option value="50">50 %</option><option value="60">60 %</option><option value="70">70 %</option><option value="80">80 %</option><option value="90">90 %</option><option value="100">100 %</option></select></label>
+      <p>No hay puntos por acertar ni por declarar una confianza alta. Al fijarla, tu predicción queda como referencia dentro de esta bitácora.</p>
+      <button type="submit" class="btn primary">Fijar predicción <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </form>
+    <div id="review" hidden>
+      <p class="mono">01 &nbsp; / &nbsp; Predicción inicial</p>
+      <h2 id="subject" tabindex="-1"></h2>
+      <div class="journal-quote" id="initial"></div>
+      <form id="after" autocomplete="off">
+        <p class="mono">02 &nbsp; / &nbsp; Con evidencia</p>
+        <h2>Volver a decidir</h2>
+        <label>¿Qué ocurrió? Incluye un resultado y la prueba que podría contradecirlo.<textarea id="evidence" required rows="3" maxlength="2500"></textarea></label>
+        <label>¿Qué objeción o dato aportó otra persona?<textarea id="peer" rows="2" maxlength="2500"></textarea></label>
+        <label>¿Qué propuso la IA y cómo lo verificaste, si la usaste?<textarea id="model" rows="2" maxlength="2500"></textarea></label>
+        <label>¿Qué aporta el TDA frente a la alternativa más sencilla?<textarea id="control" rows="2" maxlength="2500"></textarea></label>
+        <label>¿Qué sostienes ahora, quién se vería afectado y qué harías en otro problema?<textarea id="verdict" required rows="3" maxlength="2500"></textarea></label>
+        <label>Confianza actual en tu predicción original<select id="later"><option value="">Sin estimar</option><option value="0">0 %</option><option value="10">10 %</option><option value="20">20 %</option><option value="30">30 %</option><option value="40">40 %</option><option value="50">50 %</option><option value="60">60 %</option><option value="70">70 %</option><option value="80">80 %</option><option value="90">90 %</option><option value="100">100 %</option></select></label>
+        <div class="actions"><button type="submit" class="btn primary">Cerrar la revisión <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button id="pend" type="button" class="btn ghost">Dejar pendiente</button></div>
+      </form>
+      <div id="result" hidden>
+        <p class="mono">02 &nbsp; / &nbsp; Después de la prueba</p>
+        <h2>Mi revisión</h2>
+        <div id="conclusion"></div>
+      </div>
+      <div class="actions"><button id="excerpt" class="btn ghost">Descargar esta entrada <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 17v4h16v-4"/></svg></button></div>
+    </div>
+    <div id="comparison" hidden>
+      <p class="mono">03 &nbsp; / &nbsp; Transferencia</p>
+      <h2 tabindex="-1">Qué cambió en mi criterio</h2>
+      <p>Busca si hoy pides un dato más específico o distingues mejor dos explicaciones. Contrasta tus entradas de las sesiones 01, 12 y 26. Una diferencia de confianza por sí sola no mide aprendizaje.</p>
+      <div class="contrasts"><section><label>Primer registro<select id="left"></select></label><div id="one"></div></section>
+      <section><label>Segundo registro<select id="right"></select></label><div id="two"></div></section></div>
+    </div>
+  </div>
+</div>
+</div>
+</main>
+<footer class="sitefoot">
+  <div class="wrap">
+    <div><span class="mono">TDA &nbsp;/&nbsp; 2027-1</span><a class="footname" href="../index.html">Análisis Topológico de Datos</a></div>
+    <div><a href="https://jfespinoza.github.io/">Jesús Francisco Espinoza Fierro <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a><p>Departamento de Matemáticas, Universidad de Sonora</p></div>
+    <div><a href="https://mcd.unison.mx/">Maestría en Ciencia de Datos <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a href="https://github.com/jfespinoza/mcd-tda-2027-1">Código y materiales <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+  </div>
+</footer>
+</body>
+</html>

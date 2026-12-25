@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="wrap">
+<header class="pagehead">
+  <p class="eyebrow"><i></i> Trabajo individual</p>
+  <h1>Bitácora de <em>decisiones</em></h1>
+  <p class="lede">Antes de consultar una herramienta, escribe qué esperas encontrar. Vuelve al registro al terminar la prueba y conserva ambas versiones de tu razonamiento.</p>
+</header>
+<div class="privacy">
+  <div><strong>Tu archivo, en tu equipo</strong><p>Lo que escribes queda en la memoria de esta pestaña. Descarga el archivo JSON para retomarlo otro día. La página no transmite tus notas ni guarda una copia en el navegador. Evita datos personales o restringidos.</p></div>
+  <div><button class="btn primary" id="openFile">Abrir archivo JSON {{ icon("outside") }}</button><input hidden type="file" id="read" accept=".json,application/json" aria-label="Importar una bitácora"><a href="../materiales/bitacora.md" download>Plantilla de texto {{ icon("save") }}</a></div>
+</div>
+<noscript>Necesitas JavaScript para usar la bitácora interactiva. También puedes descargar la plantilla de texto.</noscript>
+<p id="update" role="status" class="journal-status"></p>
+<select id="contexts" aria-label="Origen de la práctica" hidden>
+{% for s in sessions %}<option data-name="sesion" value="{{ s.id }}">Sesión {{ s.id }} · {{ s.title }}</option>{% endfor %}
+{% for u in units %}<option data-name="unidad" value="{{ u.id }}">Unidad {{ u.id }} · {{ u.title }}</option>{% endfor %}
+{% for b in books.values() %}<option data-name="cuaderno" value="{{ b.id }}">Cuaderno {{ b.id }} · {{ b.title }}</option>{% endfor %}
+{% for l in labs.values() %}<option data-name="caso" value="{{ l.slug }}">Caso · {{ l.title }}</option>{% endfor %}
+</select>
+<div class="journal" id="journal" hidden>
+  <aside class="index-panel" aria-label="Entradas en memoria">
+    <p class="eyebrow"><i></i> Mis registros</p>
+    <div id="records"></div>
+    <button type="button" id="fresh">+ Nueva decisión</button>
+    <div id="backups" hidden>
+      <button class="btn primary" id="json">Guardar archivo JSON {{ icon("save") }}</button>
+      <button id="compare">Comparar dos registros {{ icon("right") }}</button>
+      <p id="reminder"></p>
+    </div>
+    <a class="sublink" href="../evaluacion/index.html#transferencia">Cómo revisar mi progreso {{ icon("right") }}</a>
+  </aside>
+  <div class="journal-body">
+    <form id="predict" autocomplete="off">
+      <p class="mono">01 &nbsp; / &nbsp; Antes de calcular</p>
+      <h2 tabindex="-1">Mi predicción</h2>
+      <label>Actividad o decisión<input required type="text" id="topic" maxlength="150" placeholder="Ejemplo: cambiar la distancia entre sitios"></label>
+      <label>¿Qué esperas que ocurra y por qué?<textarea id="forecast" required maxlength="2500" rows="3"></textarea></label>
+      <label>¿Qué dato pedirías, a quién y qué respuesta te haría cambiar de opinión?<textarea id="test" required maxlength="2500" rows="3"></textarea></label>
+      <label>Confianza en la predicción, si deseas anotarla<select id="prior"><option value="">Sin estimar</option>{% for n in range(0,101,10) %}<option value="{{ n }}">{{ n }} %</option>{% endfor %}</select></label>
+      <p>No hay puntos por acertar ni por declarar una confianza alta. Al fijarla, tu predicción queda como referencia dentro de esta bitácora.</p>
+      <button type="submit" class="btn primary">Fijar predicción {{ icon("right") }}</button>
+    </form>
+    <div id="review" hidden>
+      <p class="mono">01 &nbsp; / &nbsp; Predicción inicial</p>
+      <h2 id="subject" tabindex="-1"></h2>
+      <div class="journal-quote" id="initial"></div>
+      <form id="after" autocomplete="off">
+        <p class="mono">02 &nbsp; / &nbsp; Con evidencia</p>
+        <h2>Volver a decidir</h2>
+        <label>¿Qué ocurrió? Incluye un resultado y la prueba que podría contradecirlo.<textarea id="evidence" required rows="3" maxlength="2500"></textarea></label>
+        <label>¿Qué objeción o dato aportó otra persona?<textarea id="peer" rows="2" maxlength="2500"></textarea></label>
+        <label>¿Qué propuso la IA y cómo lo verificaste, si la usaste?<textarea id="model" rows="2" maxlength="2500"></textarea></label>
+        <label>¿Qué aporta el TDA frente a la alternativa más sencilla?<textarea id="control" rows="2" maxlength="2500"></textarea></label>
+        <label>¿Qué sostienes ahora, quién se vería afectado y qué harías en otro problema?<textarea id="verdict" required rows="3" maxlength="2500"></textarea></label>
+        <label>Confianza actual en tu predicción original<select id="later"><option value="">Sin estimar</option>{% for n in range(0,101,10) %}<option value="{{ n }}">{{ n }} %</option>{% endfor %}</select></label>
+        <div class="actions"><button type="submit" class="btn primary">Cerrar la revisión {{ icon("right") }}</button><button id="pend" type="button" class="btn ghost">Dejar pendiente</button></div>
+      </form>
+      <div id="result" hidden>
+        <p class="mono">02 &nbsp; / &nbsp; Después de la prueba</p>
+        <h2>Mi revisión</h2>
+        <div id="conclusion"></div>
+      </div>
+      <div class="actions"><button id="excerpt" class="btn ghost">Descargar esta entrada {{ icon("save") }}</button></div>
+    </div>
+    <div id="comparison" hidden>
+      <p class="mono">03 &nbsp; / &nbsp; Transferencia</p>
+      <h2 tabindex="-1">Qué cambió en mi criterio</h2>
+      <p>Busca si hoy pides un dato más específico o distingues mejor dos explicaciones. Contrasta tus entradas de las sesiones 01, 12 y 26. Una diferencia de confianza por sí sola no mide aprendizaje.</p>
+      <div class="contrasts"><section><label>Primer registro<select id="left"></select></label><div id="one"></div></section>
+      <section><label>Segundo registro<select id="right"></select></label><div id="two"></div></section></div>
+    </div>
+  </div>
+</div>
+</div>
+{% endblock %}

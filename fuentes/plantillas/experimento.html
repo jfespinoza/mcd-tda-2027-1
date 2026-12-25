@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="wrap lab-main">
+<header class="pagehead compact">
+  <p class="trail"><a href="../index.html">Laboratorio</a> <span>/</span> <a href="../../unidades/{{ item.unit }}/index.html">Unidad {{ item.unit }}</a></p>
+  <h1>{{ item.title }}</h1>
+  <p class="lede">{{ item.question }}</p>
+</header>
+<div class="pretest"><strong>Antes de calcular</strong> {{ info.before|gloss }}</div>
+<section class="stage" id="experimento" aria-label="Simulador">
+  <div class="stage-head"><span class="mono">Experimento &nbsp;/&nbsp; {{ n }}</span><div><button id="restart">{{ icon("reset") }} Reiniciar</button><button id="expand" aria-pressed="false">{{ icon("outside") }} Ampliar</button></div></div>
+  <noscript>Activa JavaScript para manipular esta simulación. La explicación y las preguntas se pueden leer sin JavaScript.</noscript>
+  <div id="mount" data-lab="{{ item.slug }}"></div>
+</section>
+<section class="after-lab">
+  <article class="prose">
+    <h2>Cómo leer el resultado</h2>
+    {{ info.math|rich }}
+    <h2>Para discutir en pareja</h2>
+    {{ info.task|rich }}
+    <details><summary>Contrastar con una solución</summary>{{ info.key|rich }}</details>
+  </article>
+  <aside class="aside">
+    <div class="eyebrow"><i></i> Continuar</div>
+    <a href="../../unidades/{{ item.unit }}/index.html">{{ u.title }} {{ icon("right") }}</a>
+    <a href="../../bitacora/index.html?caso={{ item.slug }}">Anotar mi decisión {{ icon("right") }}</a>
+    <a href="{{ colab }}{{ books[info.book].file }}">Cuaderno {{ info.book }} en Colab {{ icon("outside") }}</a>
+    <a href="../../cuadernos/{{ books[info.book].file }}" download>Descargar cuaderno {{ icon("save") }}</a>
+  </aside>
+</section>
+<nav class="paging" aria-label="Otros experimentos"><a href="../index.html">{{ icon("left") }} Laboratorio</a><a href="../{{ nxt.slug }}/index.html">{{ nxt.title }} {{ icon("right") }}</a></nav>
+</div>
+{% endblock %}

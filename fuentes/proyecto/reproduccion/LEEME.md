@@ -1,0 +1,5 @@
+# Ejemplo mínimo de reproducción
+
+El ejemplo inicial utiliza datos sintéticos y Python 3.12 con la biblioteca estándar. Inspecciona el código antes de ejecutarlo. Ejecuta "python reproducir.py" en una copia extraída de la carpeta, desde una terminal. El programa calcula las escalas finitas de fusión de las componentes en el cuadrado y el rectángulo, las compara con referencias analíticas y genera una imagen SVG y una tabla en una carpeta nueva. Se usa Rips por diámetro con distancia euclidiana. Si una diferencia supera 0.000001, el comando falla. No hay aleatoriedad ni acceso a Internet.
+
+La figura y la tabla describen exclusivamente dos nubes sintéticas. Para adaptar el paquete a tu estudio debes proporcionar la fuente autorizada de los datos, una tabla de referencia generada de manera independiente, el entorno completo, tiempos, memoria, pasos de preparación y el resultado esperado. Incluye una prueba rápida de hasta quince minutos para clase y la ejecución completa por separado si lo requiere el estudio. No reutilices estas cifras para un resultado empírico.

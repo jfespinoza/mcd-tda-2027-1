@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f8f4">
+  <title>{{ title }}{% if current %} · TDA 2027-1{% endif %}</title>
+  <meta name="description" content="{{ description }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:url" content="{{ site }}{{ url }}">
+  <meta property="og:image" content="{{ site }}assets/portada.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Análisis Topológico de Datos. Puntos, aristas y triángulos de una muestra anular a escala intermedia.">
+  <link rel="canonical" href="{{ site }}{{ url }}">
+  <link rel="icon" href="{{ r }}assets/simbolo.svg" type="image/svg+xml">
+  <link rel="preload" href="{{ r }}assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ r }}assets/fonts/dm-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  {% if math %}<link rel="stylesheet" href="{{ r }}assets/katex/katex.min.css">{% endif %}
+  <link rel="stylesheet" href="{{ r }}assets/css/curso.css">
+  {% for extra in styles %}<link rel="stylesheet" href="{{ r }}assets/css/{{ extra }}.css">{% endfor %}
+  <script defer src="{{ r }}assets/js/curso.js"></script>
+  {% for s in scripts %}<script defer src="{{ r }}assets/js/{{ s }}.js"></script>{% endfor %}
+</head>
+<body data-root="{{ r }}">
+<a class="skip" href="#principal">Saltar al contenido</a>
+<header class="topbar">
+  <div class="wrap topinner">
+    <a class="brand" href="{{ r }}index.html" aria-label="TDA 2027-1, inicio">
+      <img width="40" height="40" src="{{ r }}assets/simbolo.svg" alt="">
+      <span>TDA</span> <span class="brand-year">2027-1</span>
+    </a>
+    <button class="toggle" aria-label="Menú de navegación" aria-controls="menu" aria-expanded="false">Menú {{ icon("menu") }}</button>
+    <nav id="menu" aria-label="Navegación principal">
+    {% for slug,name in nav %}<a href="{{ r }}{{ slug }}/index.html"{% if current==slug %} aria-current="{{ 'page' if url==slug+'/' else 'true' }}"{% endif %}>{{ name }}</a>{% endfor %}
+    <a class="git" href="{{ repo }}" title="Repositorio del curso en GitHub" aria-label="Repositorio del curso en GitHub">{{ icon("github") }}<span>GitHub</span></a>
+    </nav>
+  </div>
+</header>
+<main id="principal" tabindex="-1">
+{% block body %}{% endblock %}
+</main>
+<footer class="sitefoot">
+  <div class="wrap">
+    <div><span class="mono">TDA &nbsp;/&nbsp; 2027-1</span><a class="footname" href="{{ r }}index.html">Análisis Topológico de Datos</a></div>
+    <div><a href="https://jfespinoza.github.io/">Jesús Francisco Espinoza Fierro {{ icon("outside") }}</a><p>Departamento de Matemáticas, Universidad de Sonora</p></div>
+    <div><a href="https://mcd.unison.mx/">Maestría en Ciencia de Datos {{ icon("outside") }}</a><a href="{{ repo }}">Código y materiales {{ icon("outside") }}</a></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block sheets %}
+{% call sheet("Hojas de trabajo","Sesión 01 · registro personal") %}
+<h1>Un anillo, <em>dos historias</em></h1>
+<div class="cover"><p class="lead">Un equipo ha dejado de registrar puntos en el centro de una región. Tras varias submuestras el hueco persiste. Se propone retirar el sensor de esa zona.</p>{{ miniature("observacion") }}</div>
+<p>Escribe primero tu respuesta y luego escucha a otra persona. No borres la versión inicial. Guarda esta hoja para compararla con las sesiones 12 y 26.</p>
+<div class="handout">
+<h4>¿Qué decisión tomarías y qué confianza tienes en ella?</h4>{{ lines(2) }}
+<h4>Dos historias compatibles con las posiciones observadas</h4>
+<div class="double"><div class="box"><strong>A</strong></div><div class="box"><strong>B</strong></div></div>
+<h4>¿Qué dato pedirías, a quién y qué respuesta distinguiría las dos historias?</h4>{{ lines(3) }}
+<h4>Después de la discusión, ¿qué afirmación ya no defenderías? ¿Por qué?</h4>{{ lines(2) }}
+<h4>¿Quién resultaría afectado por una mala interpretación?</h4>{{ lines(2) }}
+</div>
+{% endcall %}
+{% call sheet("Hojas de trabajo","Sesión 02 · accesibilidad") %}
+<h1>Una puerta en el plano</h1>
+<p class="lead">En la ruta inicial solo se permiten los cinco tramos azules, en ambos sentidos. Cada tramo mide una unidad. La línea discontinua es una puerta cuyo estado conoce otra persona.</p>
+<svg viewBox="0 0 700 222" width="100%" role="img" aria-label="Dos filas de sitios ABC y DEF, unidas por CF. El tramo BE es incierto.">
+<path d="M160 41 H540 V177 H160" stroke="#2045c9" fill="none" stroke-width="4"/>
+<path d="M350 41V177" stroke="#ad3b18" stroke-width="3" stroke-dasharray="7 7"/>
+<text x="368" y="117" font-weight="650" font-size="23" fill="#ad3b18">?</text>
+{% for x,y,l in [(160,41,"A"),(350,41,"B"),(540,41,"C"),(160,177,"D"),(350,177,"E"),(540,177,"F")] %}
+<circle cx="{{ x }}" cy="{{ y }}" r="8" fill="#2045c9"/><text x="{{ x }}" y="{{ y-17 if y<100 else y+32 }}" font-size="19" text-anchor="middle" font-weight="650">{{ l }}</text>
+{% endfor %}
+</svg>
+<p class="sm">El esquema indica adyacencia. Para la distancia en el plano usa las coordenadas de A, B, C iguales a (0,0), (1,0), (2,0) y para D, E, F las de (0,1), (1,1), (2,1), respectivamente.</p>
+<table><thead><tr><th>Modelo</th><th>Distancia BE</th><th>Distancia AD</th><th>Componentes a escala 1</th></tr></thead>
+<tbody>{% for name in ["Recta en el plano","Ruta sin puerta","Ruta con puerta abierta"] %}<tr><th>{{ name }}</th><td></td><td></td><td></td></tr>{% endfor %}</tbody></table>
+<h4>¿Qué observación de otra persona puede resolver una discrepancia entre matrices?</h4>{{ lines(2) }}
+<h4>¿Qué conclusión no permite obtener la cuenta de componentes?</h4>{{ lines(2) }}
+<h4>Vuelve a formular el problema para una persona con una restricción de movilidad.</h4>{{ lines(2) }}
+{% endcall %}
+{% call sheet("Hojas de trabajo","Sesión 08 · práctica en parejas") %}
+<h1>El séptimo punto</h1>
+<p>Una persona oculta una ficha en el interior. La otra pide una sola medida y predice las barras. Rips usa diámetro. Toma como unidad el radio medido.</p>
+<div class="hex">{{ hexagon }}</div>
+<p class="sm">El radio mide 80 mm al imprimir al 100 %. Divide las longitudes por el radio que mida tu copia.</p>
+<h4>Dato solicitado y predicción de las barras de grados uno y dos</h4>{{ lines(2) }}
+<p class="sm">Al reverso, dibuja otra posición compatible con las barras y pide una medida que las separe.</p>
+{% endcall %}
+{% call sheet("Hojas de trabajo","Sesiones 20, 23 y 25 · intercambio") %}
+<h1>Una figura, <em>dos lecturas</em></h1>
+<p class="lead">El autor entrega la figura, la tabla y el comando. La persona revisora explica qué cree que significa la figura antes de pedir aclaraciones.</p>
+<div class="handout">
+<h4>Sesión 20 · ¿Qué dice la figura y bajo qué supuesto?</h4>{{ lines(3) }}
+<h4>Objeción que podría cambiar el análisis y dato que permitiría resolverla</h4>{{ lines(3) }}
+<h4>Predicciones antes de comprobar la objeción</h4>
+<div class="double"><div class="box"><strong>Quien firma el trabajo</strong></div><div class="box"><strong>Quien revisa</strong></div></div>
+<h4>Sesión 23 · Resultado de la prueba y cambio de alcance</h4>{{ lines(2) }}
+<h4>Sesión 25 · ¿Qué se reprodujo, dentro de qué tolerancia y con qué datos?</h4>{{ lines(2) }}
+<h4>Respuesta que debe quedar en el artículo o el anexo</h4>{{ lines(2) }}
+</div>
+{% endcall %}
+{% endblock %}

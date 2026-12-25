@@ -1,0 +1,32 @@
+Cabeceras municipales de Sonora · material para prácticas
+Fuente: INEGI, Catálogo Único de Claves Geoestadísticas. Datos de población del Censo
+de Población y Vivienda 2020. Extracción del servicio el 25 de diciembre de 2026 UTC.
+Documentación: https://www.inegi.org.mx/servicios/catalogoUnico.html
+Términos de libre uso: https://www.inegi.org.mx/contenidos/inegi/doc/terminos_info.pdf
+
+El curso preparó esta selección, unió dos tablas y renombró campos. Los cálculos y la
+interpretación son del curso. No implican una postura ni un aval oficial del INEGI.
+
+Procedimiento reproducible
+1. Consultar https://gaia.inegi.org.mx/wscatgeo/v2/mgem/26 (AGEE de Sonora).
+2. Para cada municipio, concatenar cvegeo con cve_cab sin eliminar ceros y consultar
+   https://gaia.inegi.org.mx/wscatgeo/v2/localidades/{clave_de_nueve_digitos}
+3. Emparejar por clave. Se conservaron las 72 cabeceras, una por municipio.
+
+Campos del CSV, UTF-8
+cvegeo, identificador de la localidad (texto de nueve dígitos).
+municipio, nomgeo del registro municipal.
+cabecera, nomgeo de la localidad asociada por cve_cab.
+latitud y longitud, coordenadas de referencia en grados decimales.
+pob_loc_2020, pob_total de la localidad, habitantes.
+pob_mun_2020, pob_total del municipio, habitantes. Incluye a la cabecera.
+
+Las coordenadas y la asignación de cabeceras son las consultadas en el catálogo.
+El año del recuento de población lo indica la fuente estadística del servicio.
+Una coordenada no modela la extensión de la localidad ni las rutas transitables.
+Esta selección omite las demás localidades como vértices. No se infiere movilidad,
+infraestructura disponible ni accesibilidad de la población.
+Para el cálculo esférico se usa un radio de referencia de 6,371 km.
+
+SHA-256 del CSV local, UTF-8 con saltos LF
+531e74aaec982caeb5d41fe1e0f7c9f464837349226468073359b8fdf2dde7cd

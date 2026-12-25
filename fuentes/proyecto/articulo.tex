@@ -1,0 +1,79 @@
+% Plantilla de trabajo. Adáptala a la guía editorial de la revista elegida.
+% Compila con pdflatex articulo.tex dos veces.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noquoting,es-tabla]{babel}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage{xcolor}
+\definecolor{azul}{HTML}{153DA9}
+\usepackage[colorlinks=true,allcolors=azul]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\pendiente}[1]{\textit{\textcolor{azul}{[#1]}}}
+\title{Título del artículo y alcance del resultado}
+\author{Autoría y afiliación según las indicaciones de la revista}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\pendiente{Explica la pregunta, las unidades observadas, el método topológico, el comparador y el resultado cuantitativo con su incertidumbre. Cierra con la principal limitación de uso.}
+\end{abstract}
+\textbf{Palabras clave}\quad\pendiente{Usa el número y el idioma requeridos.}
+
+\section{Introducción}
+\pendiente{Identifica una decisión, el antecedente más cercano y la pregunta pendiente. Delimita la contribución propia y el criterio que obligaría a revisarla.}
+
+\section{Datos y métodos}
+\subsection{Procedencia y unidad de estudio}
+\pendiente{Documenta versión, proceso de registro, permisos, exclusiones, unidad de réplica y población que se busca describir.}
+
+\subsection{Construcción matemática}
+\pendiente{Define la representación, distancia, filtración, escala, grado, coeficientes, empates y censura. Justifica la decisión e incluye solo las ecuaciones que correspondan a tu estudio.}
+
+\subsection{Comparación y validación}
+\pendiente{Describe alternativa, partición cuando proceda, perturbaciones, incertidumbre, supuestos del diseño y costos. Distingue lo previsto de los cambios posteriores.}
+
+\clearpage
+\section{Resultados}
+\pendiente{Indica denominadores, unidades, magnitudes y precisión. Separa los hallazgos exploratorios. Explica qué resultado del control habría cambiado la conclusión.}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Comparación con la misma información de entrada. Sustituye los encabezados por los de tu problema.}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Método & Unidades & Estimación & Incertidumbre & Costo \\
+\midrule
+Referencia & -- & -- & -- & -- \\
+Topológico & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Reemplaza la instrucción por \includegraphics[width=.86\linewidth]{figura.pdf}.
+\begin{figure}[ht]
+\centering
+\pendiente{Inserta la figura central. Conserva los datos que la generan.}
+\caption{Describe selección, tamaño, ejes, unidades, contraste y límite de interpretación.}
+\end{figure}
+
+\section{Discusión}
+\pendiente{Compara con antecedentes y con la mejor explicación rival. Considera el caso en que sea preferible un procedimiento más económico. ¿Qué observación ausente cambiaría la recomendación?}
+
+\section{Conclusión}
+\pendiente{Sostén únicamente la afirmación respaldada por los resultados y explicita su dominio de validez.}
+
+\section*{Declaraciones}
+\pendiente{Contribuciones, apoyos, conflictos, financiación, ética, uso de IA y verificación humana. Aplica las reglas editoriales vigentes.}
+
+\section*{Disponibilidad de datos y código}
+\pendiente{Identifica versiones, comando de reproducción, tolerancias y restricciones. Distingue una réplica parcial de una verificación de todos los resultados.}
+
+\section*{Referencias}
+\pendiente{Incluye solo fuentes comprobadas y citadas en el texto. Sustituye esta sección por la bibliografía en el formato de la revista.}
+\end{document}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="wrap">
+<section class="hero" aria-labelledby="h-curso">
+  <div class="hero-type">
+    <p class="eyebrow"><i></i> Universidad de Sonora</p>
+    <h1 id="h-curso">Análisis<br> <em>Topológico</em><br> de Datos</h1>
+    <p class="lede">¿Qué revela la forma de los datos y qué depende de cómo los observamos?</p>
+    <div class="actions"><a class="btn primary" href="unidades/01/index.html">Empezar el curso {{ icon("right") }}</a><a class="btn quiet" href="programa/index.html">Ver programa {{ icon("downright") }}</a></div>
+  </div>
+  <figure class="hero-figure" aria-label="Experimento de filtración de Vietoris–Rips">
+    <div class="figure-top mono"><span>Fig. 01 &nbsp;/&nbsp; Vietoris–Rips</span><a href="laboratorio/rips/index.html">Explorar {{ icon("outside") }}</a></div>
+    <svg id="filtracion" viewBox="0 0 600 395" role="img" aria-label="Puntos de una muestra sintética en un anillo. Al aumentar la escala se añaden aristas y triángulos."></svg>
+    <noscript><p>Activa JavaScript para calcular la filtración, o sigue el ejemplo en la segunda unidad.</p></noscript>
+    <figcaption class="figpanel">
+      <div class="figslider"><button type="button" aria-label="Reproducir filtración" title="Reproducir filtración" id="play">{{ icon("play") }}</button><label for="escala">Escala <output for="escala" id="eps">0.61</output></label><input id="escala" type="range" min="0" max="1.65" value=".61" step=".005" aria-describedby="conteo"><button id="reset" title="Restablecer escala" aria-label="Restablecer escala">{{ icon("reset") }}</button></div>
+      <div id="conteo" class="figstats"><span></span><span></span><span></span></div>
+    </figcaption>
+  </figure>
+</section>
+<dl class="course-meta">
+  <div><dt>Posgrado</dt><dd><a href="https://mcd.unison.mx/">Maestría en Ciencia de Datos {{ icon("outside") }}</a></dd></div>
+  <div><dt>Profesor</dt><dd><a href="https://jfespinoza.github.io/">Jesús F. Espinoza Fierro {{ icon("outside") }}</a></dd></div>
+  <div><dt>Semestre</dt><dd>2027-1 · 16 semanas</dd></div>
+  <div><dt>Sesiones</dt><dd>Dos por semana · 2 h</dd></div>
+</dl>
+<section class="block start">
+  <div class="section-heading"><div><span class="eyebrow"><i></i> Recorrido</span><h2>Ocho unidades</h2></div><a class="more" href="unidades/index.html">Apuntes y cuadernos {{ icon("right") }}</a></div>
+  <div class="unit-list">
+  {% for u in units %}<a class="unitrow" href="unidades/{{ u.id }}/index.html"><span class="mono">{{ u.id }}</span>{{ glyph(u.id) }}<div><h3>{{ u.title }}</h3><p>{{ u.question }}</p></div><span class="sessions">Ses. {{ u.range }}</span>{{ icon("right") }}</a>{% endfor %}
+  </div>
+</section>
+</div>
+<section class="contrast">
+<div class="wrap split">
+  <div><span class="eyebrow"><i></i> Trabajo de campo</span><h2>Un anillo,<br><em>dos historias</em></h2></div>
+  <div><p class="lede">Dos equipos reciben los mismos puntos. Uno sabe cómo se eligieron. El otro tiene presupuesto para una sola medición. ¿Qué conviene preguntar?</p><a class="btn light" href="laboratorio/observacion/index.html">Abrir el caso {{ icon("right") }}</a></div>
+</div>
+</section>
+<section class="wrap block">
+  <div class="section-heading"><div><span class="eyebrow"><i></i> Taller de investigación</span><h2>De la pregunta al artículo</h2></div></div>
+  <div class="thirds">
+    <article><span class="mono">01 / Conjeturar</span><h3>Antes de calcular</h3><p>Elige un fenómeno. Anticipa qué cambiaría al medirlo de otra manera y deja por escrito qué te haría revisar esa idea.</p><a class="more" href="bitacora/index.html">Abrir la bitácora {{ icon("right") }}</a></article>
+    <article><span class="mono">02 / Contrastar</span><h3>Con alguien más</h3><p>Somete tu argumento a una lectura crítica. Otra persona intentará reproducir una figura y propondrá una explicación rival.</p><a class="more" href="proyecto/index.html#revision">Revisar una figura {{ icon("right") }}</a></article>
+    <article><span class="mono">03 / Defender</span><h3>Con evidencia</h3><p>Prepara un manuscrito individual. Defiende lo que aportó el análisis, incluso cuando el método más simple resultó suficiente.</p><a class="more" href="proyecto/index.html">Planear el artículo {{ icon("right") }}</a></article>
+  </div>
+</section>
+{% endblock %}

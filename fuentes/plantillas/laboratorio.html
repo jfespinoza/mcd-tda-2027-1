@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="wrap">
+<header class="pagehead">
+  <div class="eyebrow"><i></i> Taller de experimentación</div>
+  <h1>Laboratorio <em>interactivo</em></h1>
+  <p class="lede">Prueba una conjetura, cambia una sola condición y busca el límite de tu explicación. Todos los experimentos funcionan en tu navegador.</p>
+</header>
+<div class="lab-list">
+{% for item in labs.values() %}
+<a class="lab-item" href="{{ item.slug }}/index.html">
+  <div class="preview">{{ miniature(item.slug) }}</div>
+  <span class="mono">Unidad {{ item.unit }} &nbsp; / &nbsp; {{ "%02d"|format(loop.index) }}</span>
+  <h2>{{ item.title }} {{ icon("right") }}</h2>
+  <p>{{ item.question }}</p>
+</a>
+{% endfor %}
+</div>
+</div>
+{% endblock %}

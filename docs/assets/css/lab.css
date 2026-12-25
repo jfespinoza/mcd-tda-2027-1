@@ -1,0 +1,141 @@
+.lab-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:3.5%;row-gap:48px;padding-bottom:80px}
+.lab-item{display:block;text-decoration:none}
+.preview{border:1px solid var(--line);background:#f1f4fb;text-align:center;height:180px;display:flex;justify-content:center;align-items:center}
+.preview svg{max-width:100%;max-height:100%;width:310px;transition:transform .3s}
+.lab-item:hover .preview{border-color:var(--blue)}
+.lab-item:hover .preview svg{transform:scale(1.045)}
+.lab-item .mono{color:var(--blue);font-size:.7rem;display:block;margin-top:18px}
+.lab-item h2{font-size:clamp(1.52rem,2.1vw,2.1rem);margin:8px 0 10px}
+.lab-item .icon{font-size:.65em;color:var(--blue);vertical-align:baseline}
+.lab-item p{font-size:1.01rem;color:var(--muted)}
+.pretest{font-size:1.03rem;margin-bottom:22px;max-width:95ch;color:var(--text);line-height:1.56}
+.pretest strong{font:500 .74rem/1.5 var(--mono);color:var(--sienna);text-transform:uppercase;letter-spacing:.04em;margin-right:9px}
+.stage{border:1px solid #bbc6d7;border-radius:9px;background:white;overflow:hidden}
+.stage.big{position:fixed;inset:0;z-index:50;border-radius:0;overflow:auto;overscroll-behavior:contain}
+body.zoom-lab{overflow:hidden}
+body.zoom-lab .topbar{visibility:hidden}
+.stage.big .stage-head{position:sticky;top:0;z-index:2}
+.stage.big .bench{max-width:1680px;margin:auto}
+.stage-head,.stage-head>div{display:flex;gap:18px;align-items:center;justify-content:space-between}
+.stage-head{background:#f0f4fa;border-bottom:1px solid var(--line);padding:9px 2%;min-height:52px}
+.stage-head .mono{font-size:.72rem;color:#394b68}
+.stage-head button{color:var(--blue);font-size:.91rem;font-weight:600;padding:4px}
+.stage-head .icon{vertical-align:-.22em;margin-right:4px}
+.stage-head button:hover{text-decoration:underline}
+.bench{display:grid;grid-template-columns:clamp(230px,24%,305px) minmax(0,1fr);font-size:1rem;line-height:1.48}
+.tools{padding:clamp(17px,2.1vw,29px);display:flex;flex-direction:column;gap:20px;border-right:1px solid var(--line);min-width:0}
+.tools>*,.data>*{min-width:0}
+.tools .scale,.tools .select,.tools .field,.tools .check{display:grid;gap:6px;font-size:.92rem;font-weight:590;line-height:1.34}
+.tools .scale label{display:flex;justify-content:space-between;gap:10px}
+.tools output{color:var(--blue);font:500 .89rem var(--mono)}
+.tools input[type=range]{height:24px}
+.tools .check{display:flex;gap:10px;align-items:flex-start;font-weight:530}
+.tools input[type=checkbox],.tools input[type=radio]{width:17px;height:17px;margin:2px 0 0;flex-shrink:0}
+.tools select,.tools input[type=number],.tools textarea,.tools .input{display:block;max-width:100%;min-width:0;width:100%;padding:9px;border:1px solid #aab8cd;background:white;border-radius:4px;font-size:.94rem;color:var(--ink);font-weight:470}
+.tools textarea{font:500 .88rem var(--mono);resize:vertical}
+.tools .small,.data .small,.tools small{font-size:.875rem;color:var(--muted);line-height:1.48}
+.tools details{margin:0;font-size:.9rem}
+.tools summary{padding:10px 0}
+.mini{padding:8px 13px;border-radius:5px;border:1px solid #acb8d0;color:var(--blue);font-size:.9rem;font-weight:590;min-height:38px;line-height:1.3}
+.mini:hover,.mini[aria-pressed=true]{background:var(--ice);border-color:var(--blue)}
+.mini.chosen{background:var(--blue);border-color:var(--blue);color:white}
+.mini.chosen:hover{background:var(--bold)}
+.mini:disabled{opacity:.5;cursor:default}
+.cluster{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.data{padding:clamp(16px,2.2vw,32px);min-width:0;align-content:start}
+.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:center}
+.plots.one{grid-template-columns:1fr}
+.plots .wide-plot{grid-column:1/-1}
+.graph{min-width:0}
+.graph>figcaption{font:500 .79rem/1.5 var(--mono);color:var(--muted);margin:0 0 9px}
+.graph>svg{display:block;width:100%;max-height:420px;overflow:visible}
+.graph svg text{font-family:var(--sans);font-weight:540;font-variant-numeric:tabular-nums}
+.graph svg[style*="touch-action"]{cursor:crosshair}
+.metrics{display:flex;flex-wrap:wrap;gap:16px 4%;padding:18px 0 16px;border-block:1px solid var(--line);margin-top:20px}
+.metrics>div{flex-grow:1}
+.metrics span{display:block;font-size:.84rem;color:var(--muted);margin-bottom:4px}
+.metrics strong{font:500 clamp(1.05rem,1.45vw,1.35rem)/1.3 var(--mono);letter-spacing:-.02em;color:var(--blue);overflow-wrap:anywhere}
+.caption{font-size:1rem;color:var(--text);line-height:1.56;max-width:83ch;margin-top:17px}
+.caption:empty,.metrics:empty{display:none}
+.data .cluster{margin-top:14px}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:.84rem;color:var(--muted);margin:10px 0}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:5px;background:var(--blue);border-radius:50%}
+.legend i.alt{background:var(--sienna)}
+.after-lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,25%);gap:7%;padding:56px 0}
+.after-lab .aside{padding-top:5px}
+.after-lab .prose h2{font-size:clamp(2rem,2.85vw,2.7rem)}
+.data .tablebox{max-height:270px;margin-bottom:0}
+.data .tablebox table{font-size:.89rem}
+.data .tablebox td,.data .tablebox th{padding:6px}
+.data .tablebox th{position:sticky;top:0}
+.data tr.highlight{background:var(--ice)}
+.tools [role=alert]{color:var(--sienna);font-size:.9rem}
+.grid-pixels{display:grid;grid-template-columns:repeat(7,1fr);max-width:350px;margin:15px auto;border:1px solid var(--line)}
+.grid-pixels button{aspect-ratio:1;border:1px solid white;font:500 .94rem var(--mono)}
+.grid-pixels button:focus{outline-offset:0;z-index:1}
+@media (max-width:1090px){
+  .stage-head{padding-inline:16px}
+  .tools{gap:16px}
+  .plots{gap:15px}
+  .plots .graph>svg{max-height:345px}
+  .metrics{gap:12px 25px}
+}
+@media(max-width:980px){
+  .lab-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bench{display:flex;flex-direction:column}
+  .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 24px;border-bottom:1px solid var(--line);border-right:none;align-items:center}
+  .tools .small,.tools details{grid-column:1/-1}
+  .data{padding:22px}
+}
+@media(max-width:720px){
+  .after-lab{grid-template-columns:1fr;gap:30px;padding-block:36px}
+  .stage-head .mono{font-size:.64rem;letter-spacing:.02em}
+  .stage-head>div{gap:4px}
+  .stage-head button{font-size:.835rem}
+  .tools{padding:16px;gap:16px}
+  .data{padding:16px}
+  .plots{grid-template-columns:minmax(0,1fr);gap:25px}
+  .graph>svg{max-height:375px}
+  .plots.one .graph>svg{max-height:none}
+  .tools select,.tools input[type=number]{font-size:1rem}
+  .data .caption{font-size:.96rem}
+  .metrics{gap:12px}
+}
+@media(max-width:560px){
+  .lab-list{grid-template-columns:minmax(0,1fr);row-gap:32px}
+  .stage-head{padding:7px 10px;gap:5px;min-height:43px}
+  .stage-head .icon{display:none}
+  .stage{margin-inline:-2.5vw}
+  .stage.big{margin:0}
+  .tools{display:flex;align-items:stretch;gap:12px}
+  .tools .scale{gap:0}
+  .tools input[type=range]{height:28px}
+  .metrics strong{font-size:1.03rem}
+  .metrics span{font-size:.8rem}
+  .graph>figcaption{font-size:.74rem}
+  .after-lab .prose h2{font-size:1.95rem}
+  .pretest{font-size:.99rem}
+}
+@media print{
+  .stage-head button,.tools button,.data button{display:none}
+  .stage{break-inside:avoid}
+  .tools{padding:10pt;gap:8pt}
+  .tools input[type=range]{display:none}
+  .bench{display:block}
+  .plots{grid-template-columns:repeat(2,1fr)}
+  .after-lab{display:block;padding:12pt 0}
+}
+.guesses label{display:grid;color:var(--muted);font-size:.91rem;gap:5px}
+.guesses input{max-width:85px;min-width:0;width:100%;padding:8px;border-radius:4px;border:1px solid #8f9fb6;font-size:.94rem}
+#score:not(:empty){margin-block:13px}
+
+.embed-lab .topbar,.embed-lab .sitefoot,.embed-lab .lab-main>:not(.stage),.embed-lab #expand{display:none}
+.embed-lab .wrap{width:100%;max-width:1600px}
+.embed-lab .stage{margin:0}
+.embed-lab{background:white}
+.embed-lab .tools{gap:14px}
+.embed-lab .data,.embed-lab .tools{padding:16px}
+.embed-lab .graph>svg{max-height:32vh}
+.embed-lab .plots.one .graph>svg{max-height:58vh}
+.embed-lab .wide-plot svg{max-height:18vh}
+.embed-lab .stage-head{min-height:0;padding:5px 16px}

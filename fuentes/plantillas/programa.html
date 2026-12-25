@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="wrap">
+<header class="pagehead">
+  <p class="eyebrow"><i></i> Semestre 2027-1</p>
+  <h1>Programa del <em>curso</em></h1>
+  <p class="lede">Estudiaremos qué parte de una forma proviene del fenómeno, cuál del registro y cuál de la herramienta elegida. Cada estudiante pondrá esa distinción a prueba en un artículo propio.</p>
+  <div class="actions"><a class="btn primary" href="#sesiones">Ver las 28 sesiones {{ icon("down") }}</a><a class="btn quiet" href="#calendario">Ajustar el calendario {{ icon("downright") }}</a></div>
+</header>
+<div class="thirds intro">
+  <article><span class="mono">01 / Comprender</span><h3>Argumentar con precisión</h3><p>Construir una filtración, calcular homología persistente y explicar la relación entre intervalos, diagramas, estabilidad y costo.</p></article>
+  <article><span class="mono">02 / Elegir</span><h3>Decidir con evidencia</h3><p>Comparar representaciones para imágenes, redes y series. Justificar cuándo un método sencillo resuelve toda la pregunta.</p></article>
+  <article><span class="mono">03 / Investigar</span><h3>Sostener un resultado</h3><p>Formular una pregunta, contrastar una explicación rival, reproducir una figura ajena y defender un manuscrito aplicado.</p></article>
+</div>
+<div class="read-layout">
+<aside class="aside stick">
+  <p class="eyebrow"><i></i> Ir a</p>
+  <a href="#forma">Forma de trabajo</a>
+  <a href="#calendario">Calendario ajustable</a>
+  {% for u in units %}<a class="sublink" href="#unidad{{ u.id }}">{{ u.id }} · {{ u.title }}</a>{% endfor %}
+  <a href="../evaluacion/index.html">Criterios de evaluación {{ icon("right") }}</a>
+  <a href="../materiales/programa.pdf">Programa en PDF {{ icon("save") }}</a>
+</aside>
+<div class="prose wide">
+  <section id="forma"><h2>Cómo trabajaremos</h2>
+  <p>Hay dos sesiones de dos horas por semana durante 16 semanas lectivas. Los 28 encuentros esenciales suman 56 horas. Las cuatro fechas restantes absorben suspensiones. Si quedan disponibles, se dedican a ampliar o revisar los resultados.</p>
+  <p>Reserva como referencia unas tres horas semanales de trabajo autónomo para lectura, cómputo y escritura. Las prácticas y los avances se reutilizan en el artículo. La <a href="https://mcd.unison.mx/wp-content/uploads/2020/03/tda.pdf">carta descriptiva de la MCD</a> es el marco curricular de esta propuesta.</p>
+  <p>Conviene manejar Python básico, vectores, rango de una matriz y probabilidad condicional. <a href="../unidades/01/index.html">La primera unidad</a> incluye una ruta para recuperar estas herramientas. Puedes usar un asistente de IA, auditar una respuesta ya preparada o trabajar con otra persona según la actividad. Hay momentos breves de razonamiento individual. <a href="../evaluacion/index.html#ia">Consulta las reglas y los criterios</a>.</p>
+  </section>
+  <section id="calendario">
+    <h2>Calendario ajustable</h2>
+    <p>Las fechas siguen el <a href="https://www.unison.mx/wp-content/uploads/2026/12/CalendarioEscolar2027.pdf">calendario escolar de la Universidad de Sonora</a>. Se muestran las semanas del 11 de enero al 7 de mayo, sin la semana vacacional del 22 al 26 de marzo. Los días de clase están por confirmar.</p>
+    <p>Elige dos días para simular las fechas. Marca cualquier suspensión para desplazar los temas y sus entregas. El plan se puede descargar o compartir mediante un enlace. Es un ejercicio de planeación y no modifica el horario institucional.</p>
+    <div id="planner">
+      <div class="planning-controls">
+        <label>Primera sesión<select id="day1"><option value="">Día 1</option>{% for n in weekdays %}<option value="{{ loop.index0 }}">{{ n }}</option>{% endfor %}</select></label>
+        <label>Segunda sesión<select id="day2"><option value="">Día 2</option>{% for n in weekdays %}<option value="{{ loop.index0 }}">{{ n }}</option>{% endfor %}</select></label>
+        <button class="btn ghost" id="clear">Restablecer</button>
+      </div>
+      <label class="compact-opt" id="compactopt" hidden><input type="checkbox" id="rescue"> Simular la ruta abreviada desde el inicio del semestre</label>
+      <p id="planinfo" role="status">Sin horario seleccionado. Los números de sesión indican el orden de los encuentros efectivos.</p>
+      <div id="weekplan"></div>
+      <div class="actions" id="savetools" hidden><button class="btn primary" id="download">Descargar CSV {{ icon("save") }}</button><button id="copyplan" class="btn ghost">Copiar enlace del plan</button></div>
+      <div id="copymsg" role="status"></div>
+      <noscript>El ajuste de fechas requiere JavaScript. Sigue las sesiones numeradas en orden y recorre las siguientes cuando falte una fecha.</noscript>
+    </div>
+  </section>
+  <details id="contingencia">
+    <summary>Si se prevén cinco o seis fechas sin clase</summary>
+    <p>Una vez elegido un horario, los días no laborables ya descuentan fechas. Si quedan solo 26 o 27, puedes comparar una ruta abreviada en el calendario. Los números siguen identificando los temas y las entregas originales. Esta alternativa requiere acordarse con el profesor antes de los bloques afectados.</p>
+    <p><strong>27 encuentros.</strong> Combina 16 y 17. Dedica 10 minutos a predecir la conectividad, 30 a subniveles cúbicos, 30 a construir Mapper, 30 a comparar qué cambia al variar una regla de adyacencia y 20 a justificar una decisión sobre los datos del proyecto.</p>
+    <p><strong>26 encuentros.</strong> Además, combina 21 y 22. Usa 10 minutos para predecir, 25 para derivar el caso de la señal periódica, 30 para cambiar el retardo, 30 para los cuadrados con etiquetas ocultas y 25 para discutir qué correspondencias se pueden defender.</p>
+    <p>Si esas sesiones ya ocurrieron, la simulación no puede recuperar horas pasadas. El profesor indicará la adaptación del taller o el coloquio según el tiempo que quede. Se mantienen las cinco evidencias.</p>
+  </details>
+  <section id="sesiones">
+    <h2>Sesión por sesión</h2><p>Abre cada encuentro para ver qué preparar, cómo se distribuyen los 120 minutos y qué conservar al salir. Las entregas se identifican por sesión efectiva.</p>
+    {% for u in units %}
+      <div class="agenda-block" id="unidad{{ u.id }}">
+        <a class="mono" href="../unidades/{{ u.id }}/index.html">Unidad {{ u.id }} {{ icon("right") }}</a><h3>{{ u.title }}</h3>
+        {% for session in sessions if session.unit==u.id %}
+        <details class="meeting" id="s{{ session.id }}" data-title="{{ session.title }}" data-due="{{ session.entrega }}">
+          <summary><span class="session-id">{{ session.id }}</span><span>{{ session.title }}{% if session.entrega %}<small>{{ session.entrega }}</small>{% endif %}</span></summary>
+          <p><strong>Preparación.</strong> {{ session.prepara }}</p>
+          <dl class="timeline">{% for t,step in session.agenda %}<div><dt>{{ t }}</dt><dd>{{ step }}</dd></div>{% endfor %}</dl>
+          <div class="links">
+          {% if session.lab %}<a href="../laboratorio/{{ session.lab }}/index.html">{{ labs[session.lab].title }} {{ icon("right") }}</a>{% endif %}
+          {% if session.book %}<a href="{{ colab }}{{ books[session.book].file }}">Cuaderno {{ session.book }} en Colab {{ icon("outside") }}</a>{% endif %}
+          <a href="../unidades/{{ u.id }}/aula/index.html#p{{ deckstarts[session.n] }}">Proyectar esta sesión {{ icon("outside") }}</a>
+          <a href="../bitacora/index.html?sesion={{ session.id }}">Bitácora {{ icon("right") }}</a>
+          </div>
+        </details>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </section>
+  <section id="reserva">
+    <h2>Si quedan fechas disponibles</h2>
+    <p>Estas actividades se abren después del encuentro 28. Ninguna agrega una entrega con calificación.</p>
+    <ol>{% for name,desc in extras %}<li><strong>{{ name }}.</strong> {{ desc }}</li>{% endfor %}</ol>
+  </section>
+</div>
+</div>
+</div>
+{% endblock %}

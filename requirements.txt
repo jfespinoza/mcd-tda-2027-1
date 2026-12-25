@@ -1,0 +1,10 @@
+# Entorno de las prácticas · Python 3.12
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+scikit-learn==1.10.0
+gudhi==3.13.0
+ripser==0.7.1
+persim==0.4.3
+ipykernel==7.4.0
+jupyterlab==4.7.0

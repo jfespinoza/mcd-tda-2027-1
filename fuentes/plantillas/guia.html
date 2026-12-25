@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="wrap">
+<header class="pagehead">
+  <p class="eyebrow"><i></i> {{ eyebrow }}</p>
+  <h1>{{ heading }} <em>{{ accent }}</em></h1>
+  <p class="lede">{{ description }}</p>
+  <div class="actions">
+    <a class="btn primary" href="{{ cta[0] }}">{{ cta[1] }} {{ icon(cta[2]) }}</a>
+    <a class="btn quiet" href="{{ secondary[0] }}">{{ secondary[1] }} {{ icon(secondary[2]) }}</a>
+  </div>
+</header>
+{% if current=="evaluacion" %}
+<div class="weights" aria-label="Componentes de la calificación">
+{% for id,name in weights %}<a href="#{{ id }}"><strong>20<span> %</span></strong><span>{{ name }} {{ icon("down") }}</span></a>{% endfor %}
+</div>
+{% endif %}
+<div class="read-layout">
+  <nav class="aside stick" aria-label="En esta página">
+    <p class="eyebrow"><i></i> En esta página</p>
+    {% for section in sections %}<a class="sublink" href="#{{ section.id }}">{{ section.name }}</a>{% endfor %}
+    <a href="../bitacora/index.html">Abrir bitácora {{ icon("right") }}</a>
+    <button class="print-link" type="button">Imprimir {{ icon("save") }}</button>
+  </nav>
+  <article class="prose">
+    {% for section in sections %}
+    <section id="{{ section.id }}">
+      <h2>{{ section.name }}</h2>
+      {{ section.body|rich }}
+      {% if section.id=="cuadernos" %}
+      <div class="nb-list">
+      {% for b in books.values() %}
+        <article id="cuaderno{{ b.id }}"><span class="mono">{{ b.id }}</span><div><h3>{{ b.title }}</h3>
+          <div class="links"><a href="{{ colab }}{{ b.file }}">Colab {{ icon("outside") }}</a><a href="../cuadernos/{{ b.file }}" download>Descargar {{ icon("save") }}</a><a href="../unidades/{{ b.unit }}/index.html">Unidad {{ b.unit }} {{ icon("right") }}</a></div>
+        </div></article>
+      {% endfor %}
+      </div>
+      {% elif section.id=="datos" %}
+      <div class="nb-list">
+      {% for k,label,ficha in [("golfo","USGS · 158 eventos","procedencia"),("cabeceras","INEGI · 72 cabeceras municipales","cabeceras"),("temperatura","NASA POWER · 5,844 días","temperatura")] %}
+      <article><span class="mono">{{ "%02d"|format(loop.index) }}</span><div><h3>{{ label }}</h3>
+         <div class="links"><a href="../laboratorio/{{ k }}/index.html">Explorar {{ icon("right") }}</a><a href="../datos/{{ k }}.csv" download>CSV {{ icon("save") }}</a><a href="../datos/{{ ficha }}.txt">Procedencia {{ icon("outside") }}</a></div>
+      </div></article>
+      {% endfor %}
+      </div>
+      {% elif section.id=="entrega" %}
+      <div class="checklist" id="lista">
+        <div><strong>Revisión antes de entregar</strong><output id="balance" aria-live="polite"></output></div>
+        <progress id="avance" value="0" max="{{ checklist|length }}" aria-label="Revisión del paquete"></progress>
+        {% for req in checklist %}<label><input type="checkbox" autocomplete="off"> <span>{{ req }}</span></label>{% endfor %}
+        <div class="links"><button class="btn ghost" id="listdownload" type="button">Guardar mi revisión {{ icon("save") }}</button><button type="button" id="listreset">Reiniciar {{ icon("reset") }}</button></div>
+        <p class="small">La lista solo permanece abierta en esta página. Descárgala si quieres conservarla. No se envía ni se califica.</p>
+      </div>
+      {% elif section.id in rubrics %}
+      <div class="tablebox" tabindex="0" role="region" aria-label="Criterios de {{ section.name }}">
+        <table><thead><tr><th>Criterio</th><th>Evidencia para el máximo</th><th>Pts.</th></tr></thead>
+        <tbody>{% for criterio,comentario,puntos in rubrics[section.id] %}<tr><th scope="row">{{ criterio }}</th><td>{{ comentario }}</td><td>{{ puntos }}</td></tr>{% endfor %}</tbody></table>
+      </div>
+      {% endif %}
+    </section>
+    {% endfor %}
+  </article>
+</div>
+<nav class="paging" aria-label="Más información"><a href="../programa/index.html">{{ icon("left") }} Volver al programa</a><a href="{{ more[0] }}">{{ more[1] }} {{ icon("right") }}</a></nav>
+</div>
+{% endblock %}

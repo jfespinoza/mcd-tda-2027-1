@@ -1,0 +1,42 @@
+informe | ¿Quién tendría que autorizar la retirada del sensor? Escribe la primera pregunta que le harías.
+registro | ¿Qué parte del argumento cambiaría si en vez de fijar el número de registros fijáramos el número de intentos?
+distancia | ¿Cuál de las dos matrices compartirías para decidir una ruta? ¿Qué restricción del recorrido faltaría?
+escalas | Dibuja dos árboles de expansión mínima distintos que produzcan las mismas muertes finitas de grado cero.
+entrada | Elige una laguna en tus conocimientos. ¿Con qué ejemplo comprobarías que ahora sí entiendes el concepto?
+caras | ¿Qué registro de tres personas autorizaría añadir una cara y qué registro solo autorizaría sus aristas?
+filtracion | En una filtración con empates, ¿qué resultados pueden depender del orden interno de las columnas?
+nervio | Si los radios se expresan en metros, ¿qué longitud representa el parámetro de cada una de las dos construcciones?
+alfa | Tu biblioteca devuelve un valor de 9 para una cara. ¿Qué convención necesitas conocer antes de compararlo con una distancia de 3?
+eleccion | Describe un problema de tu área donde la geometría euclidiana sea una mala aproximación y propone una construcción defendible.
+cobertura | Si el centro C se mueve a (3, 4) y los demás no cambian, ¿qué radio necesita C? Justifica por qué no hay otro punto de encuentro.
+cadena | Si quitas ambas caras pero conservas la diagonal, ¿qué cambia en el núcleo y qué cambia en la imagen?
+modulo | Dibuja dos mapas con las mismas dimensiones en dominio y codominio pero con distinto rango. ¿Qué barras admitirían?
+barras | ¿Qué pasa si el archivo solo incluye los intervalos finitos de grado cero? Identifica una pregunta que requiera las clases omitidas.
+algoritmo | ¿Qué decisión de reducción explica por qué la última arista de un ciclo aparece como su símplice de nacimiento?
+cavidad | ¿Qué argumento te convencería de que una clase de dimensión dos en el complejo no encierra una región en el plano?
+emparejar | Propón dos diagramas en los que enviar a la diagonal sea más barato que emparejar directamente. ¿Hay empate?
+estabilidad | Busca una perturbación grande que sea invisible al diagrama. ¿Qué implicación de la estabilidad no tiene recíproco?
+incertidumbre | Describe una permutación que destruya una dependencia relevante de tus datos. ¿Qué unidad conservarías intacta?
+presupuesto | ¿Qué medirías en un ensayo pequeño antes de autorizar uno diez veces mayor? Da una condición de parada.
+golfo | Al eliminar eventos puedes quitar un puente o un punto remoto. Dibuja un ejemplo en el que la última fusión suba y otro en el que baje.
+morse | Describe dos pasos por un punto de silla que no produzcan el mismo cambio en las componentes del subnivel.
+reeb | Relaciona cada bifurcación del cociente con un valor crítico. ¿Qué sacrificarías al observar solo el número de puntos críticos?
+cubos | ¿Qué convención de contacto preserva el significado de tus píxeles? Construye dos celdas que separen las respuestas.
+mapper | Propón dos lentes justificables para el mismo conjunto. Escribe una conclusión que pondrías en duda si las redes resultaran distintas.
+interpretacion | ¿Quién puede explicar una rama que solo aparece bajo una cubierta? Formula una pregunta sobre los integrantes del grupo.
+panorama | Si dos intervalos intercambian su orden, ¿qué dato del diagrama permite saber cuál contribuye a la segunda capa?
+imagen | Elige una resolución usando únicamente el conjunto de entrenamiento. ¿Qué estructura dejaría de verse al duplicar el ancho del píxel?
+redes | ¿Qué información recibe el competidor de menor costo? Escribe el paso que utiliza para distinguir las dos redes.
+validacion | Tu tabla tiene mil filas de seis instrumentos. Dibuja dos particiones para dos objetivos de predicción distintos.
+dictamen | Si la alternativa barata gana, redacta una frase de resultados y otra que delimite la población a la que se aplica.
+retardo | ¿Qué pares se repiten a medio periodo? ¿Cómo distinguirías la pérdida de un ciclo de la pérdida de la oscilación?
+tiempo | Marca en un eje todos los instantes que utiliza la última fila de entrenamiento, incluida la etiqueta futura.
+curvas | Cambia una etiqueta de cuadrado. ¿Qué afirmación sobre las trayectorias sigue siendo verificable sin conocer el cambio?
+mapas | Conserva las tres dimensiones y modifica las imágenes de las flechas. ¿Qué suma directa de intervalos resulta?
+parametros | ¿Qué ruta pasa por la flecha que separa las dos historias? Indica cómo la elegiste.
+frase | Escribe una afirmación cuantitativa de tu proyecto que podría ser cierta incluso si el TDA no aporta una ventaja.
+evidencia | Tapa el título de tu figura. Pide a un colega que reconstruya la pregunta a la que creía que respondía.
+replica | Si tu programa y el de tu colega leen la misma tabla equivocada, ¿qué prueba independiente detectaría el error?
+respuesta | Enuncia la objeción del revisor de modo que pueda reconocerla. Separa el cambio en el cálculo del cambio en la interpretación.
+envio | ¿Qué requisito editorial dependería de una persona ajena a tu equipo? Deja registrada la fuente y la fecha de verificación.
+regreso | Escribe tu decisión inicial y la de hoy. Nombra la prueba y la intervención de otra persona que explican la diferencia.
