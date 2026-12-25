@@ -14,12 +14,13 @@ from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
 from catalogo import UNITS
 from graficos import miniature, glyph
-from sesiones import SESIONES
+from sesiones import SESIONES, TALLERES
 from criterios import RUBRICS, WEIGHTS
 from construir import DOCS, SITE, SRC
 
 M=DOCS/"materiales"
-TITLES={"programa":"Programa del curso","rubricas":"Rúbricas de evaluación","hojas":"Hojas de trabajo"}
+TITLES={"programa":"Programa del curso","rubricas":"Rúbricas de evaluación","hojas":"Hojas de trabajo",
+        "talleres":"Talleres de ampliación"}
 MARKS={
     "03":"Pregunta y respaldo","05":"Ejercicio 1","06":"Acceso y datos","08":"Ejercicio 2","10":"Lectura A y protocolo",
     "12":"Ejercicio 3","14":"Figura piloto","19":"Ejercicio 4","20":"Lectura B y objeción",
@@ -129,7 +130,7 @@ def main():
     dest.mkdir(exist_ok=True,parents=True)
     env=Environment(loader=FileSystemLoader(SRC/"impresos"),trim_blocks=True,lstrip_blocks=True,
                     undefined=StrictUndefined,autoescape=select_autoescape(["html"]))
-    env.globals.update(site=SITE,units=UNITS,glyph=glyph,miniature=miniature,sessions=SESIONES,
+    env.globals.update(site=SITE,units=UNITS,glyph=glyph,miniature=miniature,sessions=SESIONES,talleres=TALLERES,
                        rubrics=RUBRICS,weights=WEIGHTS,hexagon=hexagon(),marks=MARKS,prompts=PROMPTS,
                        fonts=font_style(),logo=Markup((DOCS/"assets/simbolo.svg").read_text()))
     with sync_playwright() as pw:

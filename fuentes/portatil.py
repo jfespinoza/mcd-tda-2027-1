@@ -12,7 +12,7 @@ HELPTEXT = """Análisis Topológico de Datos · MCD 2027-1 · Universidad de Son
 
 1. Extrae todos los archivos. Para empezar, abre index.html en un navegador reciente.
    Mantén las subcarpetas en su sitio. Los experimentos se calculan en el navegador.
-2. En materiales están los apuntes, el programa, las hojas y las rúbricas en PDF.
+2. En materiales están los apuntes, el programa, las hojas, los talleres y las rúbricas en PDF.
    Encontrarás además los paquetes de los cuadernos y del proyecto.
 3. Si el navegador restringe el acceso a archivos locales, puedes abrir una terminal
    dentro de esta carpeta con Python instalado, ejecutar

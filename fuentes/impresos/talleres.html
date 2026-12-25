@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block extra_css %}
+h1{margin:.27em 0 .36em;font-size:33pt}
+.prompt{background:var(--ice);border-left:3px solid var(--blue);padding:12px 15px;font:510 15pt/1.24 News,serif;color:var(--ink);letter-spacing:-.02em;margin:12px 0 14px}
+.toplinks{display:flex;align-items:baseline;justify-content:space-between;padding-top:6px;font-weight:610}
+dl{margin:14px 0 16px}
+dl>div{display:grid;grid-template-columns:88px 1fr;border-top:1px solid var(--line);padding:6px 0;gap:5px;line-height:1.36}
+dl>div:last-child{border-bottom:1px solid var(--line)}
+dt{font:500 10.4pt/1.42 Plex,monospace;color:var(--blue)}
+dd{margin:0}
+h2{font-size:18.9pt;margin:14px 0 8px}
+h4{font-size:10.85pt;margin:10px 0 5px;line-height:1.33}
+.lineas div{height:26px}
+{% endblock %}
+{% block sheets %}
+{% for t in talleres %}
+{% call sheet("Taller "+t.id+"  /  MCD", "Ampliación sin calificación · 120 minutos") %}
+<h1>{{ t.title }}</h1>
+<div class="prompt">{{ t.question }}</div>
+<p><strong>Preparación</strong> · {{ t.prepara }}</p>
+<div class="toplinks"><a href="{{ site }}{{ t.path|replace('index.html','') }}">{{ t.resource }} ↗</a>
+<a href="{{ site }}programa/#{{ t.id|lower }}">Abrir {{ t.id }} en el programa ↗</a></div>
+<dl>
+{% for time,task in t.agenda %}
+<div><dt>{{ time }}</dt><dd>{{ task }}</dd></div>
+{% endfor %}
+</dl>
+<h2>Lo que me llevo de la sesión</h2>
+{% for line in t.registro %}
+<h4>{{ line }}</h4>
+{{ lines(3) }}
+{% endfor %}
+{% endcall %}
+{% endfor %}
+{% endblock %}

@@ -18,6 +18,7 @@
   <a href="#forma">Forma de trabajo</a>
   <a href="#calendario">Calendario ajustable</a>
   {% for u in units %}<a class="sublink" href="#unidad{{ u.id }}">{{ u.id }} · {{ u.title }}</a>{% endfor %}
+  <a href="#reserva">Talleres de ampliación</a>
   <a href="../evaluacion/index.html">Criterios de evaluación {{ icon("right") }}</a>
   <a href="../materiales/programa.pdf">Programa en PDF {{ icon("save") }}</a>
 </aside>
@@ -75,8 +76,19 @@
   </section>
   <section id="reserva">
     <h2>Si quedan fechas disponibles</h2>
-    <p>Estas actividades se abren después del encuentro 28. Ninguna agrega una entrega con calificación.</p>
-    <ol>{% for name,desc in extras %}<li><strong>{{ name }}.</strong> {{ desc }}</li>{% endfor %}</ol>
+    <p>Después del coloquio podemos dedicar de una a cuatro sesiones a estos talleres de dos horas. Son independientes. El calendario muestra un orden sugerido. Ninguno agrega una entrega con calificación.</p>
+    <p><a href="../materiales/talleres.pdf">Descargar las cuatro hojas de taller {{ icon("save") }}</a></p>
+    {% for x in extras %}
+    <details class="meeting extra" id="{{ x.id|lower }}" data-title="{{ x.title }}">
+      <summary><span class="session-id">{{ x.id }}</span><span>{{ x.title }}<small>{{ x.question }}</small></span></summary>
+      <p><strong>Preparación.</strong> {{ x.prepara }}</p>
+      <dl class="timeline">{% for t,step in x.agenda %}<div><dt>{{ t }}</dt><dd>{{ step }}</dd></div>{% endfor %}</dl>
+      <div class="links">
+        <a href="../{{ x.path }}">{{ x.resource }} {{ icon("right") }}</a>
+        <a href="../materiales/talleres.pdf#page={{ loop.index }}">Hoja de taller {{ x.id }} {{ icon("save") }}</a>
+      </div>
+    </details>
+    {% endfor %}
   </section>
 </div>
 </div>

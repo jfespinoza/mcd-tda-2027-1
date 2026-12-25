@@ -24,14 +24,19 @@
   };
   if(typeof module!=="undefined"&&module.exports){module.exports=plan;return;}
   const $=id=>document.getElementById(id);
-  const titles=[...document.querySelectorAll("details.meeting")].map(s=>s.dataset);
+  const titles=[...document.querySelectorAll("#sesiones .meeting")].map(s=>s.dataset);
+  const workshops=[...document.querySelectorAll("#reserva .extra")].map(s=>s.dataset.title);
   const dateFmt=new Intl.DateTimeFormat("es-MX",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
   const missed=new Set();
   let records=[],groups=[];
   const pad=n=>String(n).padStart(2,'0');
   function ficha(n){
     const g=groups[n-1];
-    if(!g)return null;
+    if(!g){
+      const k=n-groups.length;
+      if(k<1||k>workshops.length)return null;
+      return {id:"A"+k,url:"#a"+k,title:workshops[k-1],due:""};
+    }
     const title=g.length===1?titles[g[0]-1].title:g[0]===16?'Subniveles y Mapper':'Retardos y vineyards';
     return {id:g.map(pad).join(' + '),url:g.length===1?'#s'+pad(g[0]):'#contingencia',title,due:g.map(i=>titles[i-1].due).filter(Boolean).join(' · ')};
   }
@@ -78,7 +83,7 @@
       }
       const cell=document.createElement("div"),s=ficha(r.n);
       const label=dateFmt.format(new Date(r.id+"T12:00:00Z"));
-      const info=r.absent?(r.holiday?"Día no laborable":"Suspensión"):!s?"Ampliación "+(r.n-groups.length):s.id+" · "+s.title;
+      const info=r.absent?(r.holiday?"Día no laborable":"Suspensión"):s?s.id+" · "+s.title:"Ampliación";
       const lk=document.createElement("a");
       lk.textContent=info;
       if(!r.absent)lk.href=s?s.url:"#reserva";

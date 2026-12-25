@@ -244,3 +244,66 @@ EXTENSIONES=[
     ("Otra escala, otro orden","Estudiar una bifiltración pequeña por radio y densidad, y comparar dos caminos monótonos."),
     ("Devolver el resultado","Preparar una explicación para quien genera o usa los datos y ensayarla con otra persona sin divulgar material reservado."),
 ]
+
+# Sesiones independientes. Se ofrecen solo si queda tiempo después del coloquio.
+TALLERES=[]
+
+def ampliar(pregunta, prepara, pasos, registro, recurso, url):
+    i = len(TALLERES)
+    titulo, resumen = EXTENSIONES[i]
+    minutos = ["00–10","10–35","35–75","75–105","105–120"]
+    TALLERES.append(SimpleNamespace(id=f"A{i+1}", title=titulo, summary=resumen, question=pregunta,
+        prepara=prepara, agenda=list(zip(minutos,pasos,strict=True)), registro=registro, resource=recurso, path=url))
+
+
+ampliar(
+    "¿Qué le permitiría decidir a una editora que tu manuscrito pertenece a su revista?",
+    "Trae el artículo congelado, las fichas de las revistas y un trabajo reciente comparable. Conserva el original.",
+    [
+        "Intercambien títulos y resúmenes permitidos. Cada colega anota la audiencia que infiere y qué aportación buscaría en el texto.",
+        "Contrasta esa lectura con el alcance y el tipo de artículo de la revista. Verifica título, ISSN, cobertura y fecha. Identifica una causa concreta para descartar el destino.",
+        "Rehaz una figura para las dimensiones editoriales. Conserva denominador, unidades e incertidumbre. Redacta una carta breve con pregunta, hallazgo, diferencia frente al antecedente y pertinencia.",
+        "Otra persona reconstruye la conclusión usando únicamente figura y pie. Compara su frase con la carta. Si las dos difieren, identifica el primer punto en que el lector debió adivinar.",
+        "Conserva una versión nueva, la razón del cambio y una condición para enviarla. No realices el envío en clase.",
+    ],
+    ("¿Qué lector se beneficiaría del resultado y por qué?","¿Qué reserva o permiso falta antes de considerar el envío?"),
+    "Fichas de revistas", "proyecto/index.html#revista")
+
+ampliar(
+    "¿Qué parte del artículo podría seguir siendo falsa aunque se reprodujera la primera figura?",
+    "Elige una segunda cifra verificable, un paquete permitido y una referencia independiente. Presupuesta hasta 15 minutos de ejecución.",
+    [
+        "Selecciona una cifra cuya discrepancia cambiaría el resumen. Anota valor esperado, precisión, unidades y tolerancias antes de ejecutar.",
+        "Intercambia con una persona nueva. Verifiquen permisos y código antes de abrir un entorno aislado autorizado. Registra versiones e identifica qué pasos podrían variar.",
+        "Corre el paquete sin indicaciones de la persona autora. Contrasta un segundo valor con un cálculo manual, otra implementación o una cota demostrada. Guarda el primer desacuerdo.",
+        "Cambien una condición a la vez. Distingan una variación por redondeo, una decisión del algoritmo y un cambio científico. Expliquen qué coincidencia seguiría siendo poco informativa.",
+        "Anota si la segunda cifra se sostuvo, qué comprobaste y qué queda fuera. Si faltó acceso, documenta el límite y ensaya el ejemplo sintético del cuaderno 12.",
+    ],
+    ("Valor esperado, observado, tolerancias y referencia independiente","¿Qué error podría sobrevivir a las dos ejecuciones?"),
+    "Prueba de reproducción", "unidades/08/index.html#replica")
+
+ampliar(
+    "¿Pueden dos rutas dar respuestas diferentes aunque las dos respeten las inclusiones?",
+    "Dibuja dos cuadrados unitarios separados. Prepara el simulador de bifiltraciones o el cuaderno 16. Usa F₂ y Rips por diámetro.",
+    [
+        "Predice qué pasa con H₁ si se admite el centro de un cuadrado justo cuando ya están sus cuatro lados. Especifica las caras que se añaden.",
+        "En el nivel 0 admite solo el cuadrado izquierdo. En 1 admite ambos y un centro. Repite poniendo el centro en el otro cuadrado. Compara las dos tablas de Betti para escalas 0, 1/√2, 1 y √2.",
+        "Calcula el rango de la inclusión vertical en escala 1 en ambos casos. Justifica qué ciclo es frontera sumando triángulos. Traza primero una ruta que suba en 1 y después otra que suba en 0.",
+        "Intercambia solo las barras de una ruta, con sus índices. La pareja intenta distinguir qué centro se añadió. Pide una flecha que resuelva el desacuerdo y verifica su efecto en el simulador.",
+        "Traslada la construcción a una regla de admisión por densidad. Explica qué valores deben permanecer fijos para conservar inclusiones y por qué un índice de paso no mide duración física.",
+    ],
+    ("¿Qué mapa distingue a los dos centros? Da una cadena que lo certifique.","¿Qué información perdió la ruta elegida?"),
+    "Simulador de bifiltraciones", "laboratorio/bifiltracion/index.html")
+
+ampliar(
+    "¿Podría otra persona tomar una mala decisión a partir de una cifra tuya perfectamente correcta?",
+    "Trae una figura permitida o usa el ejemplo de las 72 cabeceras de Sonora. Trabajen por parejas o tríos dentro del aula.",
+    [
+        "Quien produjo la figura escribe qué uso defendería y uno que no podría justificar. Otra persona anota qué acción tomaría al verla. Aún no comparen las respuestas.",
+        "Identifiquen en el original la unidad de observación, el denominador y una decisión de selección. Antes de preguntar, indiquen qué respuesta les haría cambiar de acción.",
+        "Para las cabeceras, a 40 km, contrasten la fracción de puntos aislados con la de habitantes de las cabeceras aisladas. Revisen qué cambia al asignar a cada punto toda la población municipal.",
+        "Devuelvan la explicación a quien calculó la cifra. Que confirme o corrija su interpretación. Pidan a una tercera persona un escenario donde la conclusión exceda lo que mide la distancia.",
+        "Redacta un mensaje de cuatro oraciones con la decisión, el indicador, su alcance y una reserva. Registra si el intercambio cambió algo y por qué. El mensaje queda dentro del grupo.",
+    ],
+    ("Acción inferida al inicio y dato que pudo modificarla","¿A quién deja fuera el indicador? ¿Qué frase exige corrección?"),
+    "Cabeceras de Sonora", "laboratorio/cabeceras/index.html")

@@ -13,7 +13,7 @@ from criterios import GUIAS, WEIGHTS, RUBRICS, CHECKLIST
 from lectura import sections, questions, deck
 from graficos import icon, glyph, miniature
 from experimentos import EXPERIMENTOS
-from sesiones import SESIONES, EXTENSIONES
+from sesiones import SESIONES, TALLERES
 
 SRC = Path(__file__).resolve().parent
 DOCS = SRC.parent / "docs"
@@ -100,7 +100,7 @@ def build():
         scripts.append(info.script)
         page(f"laboratorio/{item.slug}/","experimento",item.title,item.question,styles=("interior","lab"),math=True,
              item=item,n=f"{i+1:02}",scripts=scripts,info=info,u=UNITS[int(item.unit)-1],nxt=items[(i+1)%len(items)])
-    assert len(SESIONES)==28 and len(EXTENSIONES)==4
+    assert len(SESIONES)==28 and len(TALLERES)==4
     deckstarts={}
     for unit in UNITS:
         for i,slide in enumerate(deck(unit),start=1):
@@ -112,7 +112,7 @@ def build():
                 deckstarts.setdefault(28,i)
     assert len(deckstarts)==28,deckstarts
     page("programa/","programa","Programa del curso",scripts=("calendario",),styles=("interior",),
-          sessions=SESIONES,deckstarts=deckstarts,extras=EXTENSIONES,weekdays=["Lunes","Martes","Miércoles","Jueves","Viernes"])
+          sessions=SESIONES,deckstarts=deckstarts,extras=TALLERES,weekdays=["Lunes","Martes","Miércoles","Jueves","Viernes"])
     page("unidades/","unidades","Unidades de estudio",styles=("interior",))
     quizbank=questions()
     for i,u in enumerate(UNITS):

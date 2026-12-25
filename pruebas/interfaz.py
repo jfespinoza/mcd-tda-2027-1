@@ -34,6 +34,19 @@ def programa(p,root):
     p.locator("#day1").select_option("0")
     p.locator("#day2").select_option("0")
     assert "distintos" in p.locator("#planinfo").text_content()
+    p.locator("#day1").select_option("1")
+    p.locator("#day2").select_option("3")
+    assert p.locator("#sesiones .meeting").count()==28
+    assert p.locator("#reserva .meeting").count()==4
+    plan = list(csv.reader(StringIO(download(p,"#download"))))
+    assert [row[2] for row in plan[-4:]] == ["A1","A2","A3","A4"]
+    for n in range(1,5):
+        taller = p.locator(f"#a{n}")
+        p.locator(f'#weekplan a[href="#a{n}"]').click()
+        assert taller.evaluate("e=>e.open")
+        assert taller.locator(".timeline dt").count()==5
+        assert plan[-5+n][3] == taller.get_attribute("data-title")
+    p.locator("#day1").select_option("0")
     p.locator("#day2").select_option("2")
     assert p.locator("#weekplan .week").count()==16
     assert p.locator("#weekplan input:disabled").count()==2

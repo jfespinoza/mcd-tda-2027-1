@@ -20,6 +20,7 @@ Profesor [Jesús Francisco Espinoza Fierro](https://jfespinoza.github.io/)
 | Material | Descarga |
 | --- | --- |
 | Programa de 28 sesiones esenciales y cuatro fechas flexibles | [Programa](docs/materiales/programa.pdf) |
+| Cuatro talleres independientes tras el coloquio | [Hojas para las ampliaciones](docs/materiales/talleres.pdf) |
 | Ocho unidades, 42 temas y 32 preguntas de autoevaluación | [Apuntes y problemas](docs/materiales/apuntes.pdf) |
 | Prácticas para la mesa y criterios de evaluación | [Hojas de trabajo](docs/materiales/hojas.pdf) · [Rúbricas](docs/materiales/rubricas.pdf) |
 | Dieciséis cuadernos, versiones y datos | [Prácticas](docs/materiales/laboratorios-tda.zip) |
