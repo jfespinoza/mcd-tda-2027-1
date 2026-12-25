@@ -4,6 +4,8 @@ Universidad de Sonora · Maestría en Ciencia de Datos · Análisis Topológico 
 
 Trabaja en una copia privada. Elimina las instrucciones al completar cada archivo. Conserva la fecha y versión original del protocolo. Selecciona el formato de artículo que vayas a usar. El texto que entregarás debe seguir las instrucciones de la revista objetivo.
 
+Antes de escribir la primera sección, revisa los [dos casos de políticas editoriales](https://jfespinoza.github.io/mcd-tda-2027-1/proyecto/#escritura). Si el destino está abierto, conserva opciones con redacción propia desde el inicio. Registra por separado tutoría, asistencia en programación, análisis y redacción. Declarar una actividad no la vuelve automáticamente admisible.
+
 ## Archivos
 
 1. Usa 01-protocolo.md entre las sesiones 03 y 14. Extrae de allí las secciones de datos y métodos.

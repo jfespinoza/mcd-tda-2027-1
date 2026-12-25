@@ -26,7 +26,7 @@ En los ejercicios, cada criterio recibe 1, 0.5 o 0 según esté sustentado, parc
 
 ## ia | Uso de la IA y autonomía
 
-Se puede usar IA para estudiar, formular conjeturas, planear una investigación, generar código, diseñar pruebas, contrastar argumentos y editar el texto de acuerdo con las reglas de la revista. Cada estudiante es responsable de verificar las afirmaciones, fuentes, cálculos y decisiones que firma. Ninguna actividad exige pagar una suscripción ni entregar un historial de conversaciones.
+Se puede usar IA para estudiar, formular conjeturas, planear una investigación, generar código, diseñar pruebas, contrastar argumentos y editar el texto de acuerdo con las reglas de la revista. Cada estudiante es responsable de verificar las afirmaciones, fuentes, cálculos y decisiones que firma. Ninguna actividad exige pagar una suscripción ni entregar un historial de conversaciones. Antes de redactar, examina [dos políticas editoriales sobre IA](../proyecto/index.html#escritura).
 
 En las predicciones individuales, las variantes de los cuatro ejercicios y la primera respuesta a una perturbación en la defensa, trabaja con tu propio razonamiento antes de consultar a otros o pedir una respuesta generada. Se permiten apoyos de accesibilidad. En la sesión 23 el profesor cambiará una decisión de tu proyecto y te pedirá anticipar el efecto sobre un ejemplo pequeño permitido. Si los datos son restringidos, utiliza una construcción equivalente. Integra la comprobación en el criterio de validez matemática de resultados. Una predicción inicial equivocada no resta puntos por sí misma. En la solución evaluada sí cuentan el razonamiento, la comprobación y la corrección de errores.
 

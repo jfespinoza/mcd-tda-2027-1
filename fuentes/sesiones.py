@@ -32,7 +32,7 @@ sesion("Dos proyectos y una decisión",
     "Separa la unidad de observación de la unidad de inferencia. Identifica una contribución verificable, permisos y un plan para quedar sin datos.",
     "Compara dos posibles proyectos. Examina una fila de datos, bosqueja una figura y busca un antecedente aplicado. Asigna el artículo A sobre métodos y el B sobre el dominio.",
     "En grupos pequeños, cada colega formula el mejor argumento para descartar una ruta. El autor reconstruye el argumento antes de responder.",
-    "Elige una pregunta, una alternativa de bajo costo y un conjunto de respaldo. Registra qué falta confirmar para usar los datos.",
+    "Elige pregunta, alternativa y fuente de respaldo. Anota los permisos pendientes. Contrasta dos políticas sobre IA antes de escribir.",
     prepara="Reúne dos posibles fuentes de datos y una referencia que se pueda abrir. No compartas datos restringidos.")
 
 sesion("Del grafo al complejo",

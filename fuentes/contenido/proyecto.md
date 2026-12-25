@@ -8,11 +8,29 @@ Lleva dos posibilidades a la sesión 03. Para cada una presenta una unidad de ob
 
 **Alcance sugerido.** Una pregunta principal, un análisis topológico justificado, una alternativa competitiva, una perturbación que afecte la interpretación y una figura central reproducible. Esta delimitación deja tiempo para consultar antecedentes, revisar errores y completar el artículo. Agrega una segunda técnica solo si responde una pregunta que la primera deja abierta.
 
+## escritura | Antes de redactar con IA
+
+**Sesión 03.** Antes de escribir la introducción decide qué tareas delegarías. Si todavía no has elegido una revista, redacta tú el manuscrito desde el inicio para conservar opciones. Separa la tutoría, la programación, el análisis y la escritura al documentar lo que hiciste.
+
+> Una colega hizo las pruebas y verificó las cifras. Le pidió a un asistente que escribiera la discusión completa a partir de ellas. Ahora está dispuesta a declararlo. ¿Puede cumplir las condiciones de las dos revistas siguientes?
+
+Consulta las [normas de Investigaciones Geográficas de la UNAM](https://www.investigacionesgeograficas.unam.mx/index.php/rig/about) y los [requisitos del Journal of Spatial Information Science](https://josis.org/index.php/josis/about/submissions). En parejas, una persona defiende la posibilidad de envío y la otra busca qué afirmación le exigirían firmar. Identifiquen el pasaje antes de abrir el contraste.
+
+<details><summary>Contrastar las dos políticas</summary>
+
+En la consulta del 25 de diciembre de 2026, la primera revista exige declarar herramienta, objetivo y etapa del proceso, y responsabiliza a las personas autoras del contenido. Cumplir ese apartado deja otras condiciones de originalidad y autoría por verificar. La segunda exige certificar redacción propia y solo exceptúa mejoras gramaticales menores con IA. En el caso descrito, la colega no puede firmar esa segunda certificación.
+
+¿Qué ocurriría si la herramienta hubiera sugerido únicamente una prueba de software? Busca si la política distingue ese uso. Distingue una excepción expresa de una cuestión sin resolver. Si el uso es dudoso, deja la condición abierta hasta aclararla. Las políticas pueden cambiar. Vuelve a consultar la fuente antes del envío.
+
+</details>
+
+En el [protocolo](../materiales/proyecto-tda.zip) conserva la fecha, el uso previsto y cualquier límite. En la sesión 14 contrasta dos revistas de tu campo. Completa las [fichas editoriales](#revista) en la 24. Elegir una revista es parte de la investigación.
+
 ## hitos | Cuándo se toma cada decisión
 
 | Sesión | Decisión y material que se reutiliza |
 |---|---|
-| [03](../programa/index.html#s03) | Elige problema, fuente de respaldo y dos lecturas. Abre la introducción con una discrepancia que valga la pena investigar. |
+| [03](../programa/index.html#s03) | Elige problema, fuente de respaldo y dos lecturas. Acuerda cómo usarás la IA y abre la introducción con una discrepancia que valga la pena investigar. |
 | [06](../programa/index.html#s06) | Confirma acceso, permisos y una muestra. Completa la ficha de datos. Si el acceso sigue pendiente, activa el respaldo y acota la pregunta. |
 | [10](../programa/index.html#s10) | Entrega lectura A. Fecha un protocolo antes de evaluar el conjunto reservado. Escribe la primera versión de métodos. |
 | [14](../programa/index.html#s14) | Compara una figura piloto con una alternativa. Elige continuar, acotar o cambiar. Identifica dos revistas plausibles y el antecedente más cercano. |
@@ -126,6 +144,19 @@ Identifica dos revistas que hayan publicado trabajos comparables. Localiza en ca
 2. Revisa alcance, modalidad de arbitraje, idioma, formato, extensión, disponibilidad de datos, preimpresos, uso de IA, cargos y posibles exenciones. Usa la [lista de verificación de Think. Check. Submit.](https://thinkchecksubmit.org/journals/) para investigar señales de riesgo. Una promesa de aceptación merece revisión.
 3. Documenta las contribuciones humanas, por ejemplo con [CRediT](https://credit.niso.org/). La taxonomía describe roles. Los criterios de autoría se verifican aparte. Participar en clase, impartirla o revisar una figura no concede autoría automática.
 4. Elige una revista y adapta el manuscrito. Antes de someterlo confirma nuevamente cobertura, permisos, aprobación de todos los autores, condiciones de acceso y costos. No pagues ni realices un envío como requisito de evaluación.
+
+<details><summary>Comprobar la indización con dos ejemplos</summary>
+
+Ve a [Scopus, lista de fuentes](https://www.elsevier.com/products/scopus/content). Busca por ISSN, compara las columnas de actividad y cobertura y revisa también la hoja de títulos discontinuados. Guarda la fecha y la edición consultada. Antes de leer el resultado intenta resolver dos preguntas. ¿Es continua toda la cobertura de la revista mexicana? ¿La indización decide qué ayuda de IA se puede declarar?
+
+En el [archivo oficial de noviembre de 2026, Excel](https://downloads.ctfassets.net/o78em1y1w4i4/7xtaTxNiNcWRTeZkV86eNy/4ef1461c78a8526fda60d56a5ed75b37/ext_list_Nov_2026.xlsx), consultado el 25 de diciembre de 2026, ambas aparecen activas en la primera hoja.
+
+- **Investigaciones Geográficas**, UNAM. ISSN electrónico 2448-7279, fuente 13236. La cobertura indicada incluye 1984, 1990–1993, 1995–1996, 2001 y 2003–2026. Examina [un estudio de cobertura de telecomunicaciones](https://doi.org/10.14350/rig.61098) para distinguir localidad, población y observación.
+- **Journal of Spatial Information Science**. ISSN electrónico 1948-660X, fuente 21100332424. La cobertura indicada es 2010–2026. Compara [un estudio de redes ciclistas](https://doi.org/10.5311/JOSIS.2025.30.379) con el tipo de red que propones representar.
+
+El estado del índice corresponde a esa edición. Las [reglas de escritura](#escritura) se verifican en cada revista por separado. Estas fichas sirven de ejemplo. Para tu artículo elige los destinos según la pregunta y la audiencia.
+
+</details>
 
 El dictamen académico puede recomendar **preparar el envío**, **revisar y volver a evaluar** o **posponer por evidencia o permisos insuficientes**. La publicación requiere una decisión posterior de las personas responsables y el proceso de evaluación de la revista.
 

@@ -13,6 +13,7 @@
 - Alcance, idioma, arbitraje, extensión y estructura
 - Figuras, bibliografía, depósito de código, datos, privacidad y anexos
 - Política vigente sobre IA, fuente consultada y declaración necesaria
+- Contrasta las tareas realizadas con la política. ¿Qué declaración podrías firmar? ¿Qué uso documentado impediría hacerlo? Distingue restricciones explícitas de asuntos que falta aclarar.
 - Criterios de autoría, contribuciones, licencias, preimpresos y exclusividad
 - Costos obligatorios u opcionales, exenciones y financiación autorizada
 - Señal que me haría descartar esta revista

@@ -64,6 +64,7 @@
           <p><strong>Preparación.</strong> {{ session.prepara }}</p>
           <dl class="timeline">{% for t,step in session.agenda %}<div><dt>{{ t }}</dt><dd>{{ step }}</dd></div>{% endfor %}</dl>
           <div class="links">
+          {% if session.n==3 %}<a href="../proyecto/index.html#escritura">Antes de redactar con IA {{ icon("right") }}</a>{% endif %}
           {% if session.lab %}<a href="../laboratorio/{{ session.lab }}/index.html">{{ labs[session.lab].title }} {{ icon("right") }}</a>{% endif %}
           {% if session.book %}<a href="{{ colab }}{{ books[session.book].file }}">Cuaderno {{ session.book }} en Colab {{ icon("outside") }}</a>{% endif %}
           <a href="../unidades/{{ u.id }}/aula/index.html#p{{ deckstarts[session.n] }}">Proyectar esta sesión {{ icon("outside") }}</a>

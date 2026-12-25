@@ -3,6 +3,7 @@
 ## Sesión 03 · Alcance
 
 - Título provisional, autoría responsable, fecha y versión
+- Antes de redactar, uso previsto de IA en tutoría, código, análisis y escritura. Identifica los límites que preservarían la opción de envío, la fuente consultada, fecha y dudas por resolver. Si cambias de política o destino, documenta qué habías hecho ya.
 - Decisión que motiva el análisis y personas afectadas
 - Pregunta principal, resultado que cambiaría la decisión y resultado inconcluso
 - Antecedente más cercano y diferencia que se propone contrastar
