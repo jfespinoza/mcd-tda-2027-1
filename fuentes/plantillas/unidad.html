@@ -11,7 +11,7 @@
   <nav class="aside stick" aria-label="En la unidad">
     <p class="eyebrow"><i></i> En esta unidad</p>
     {% for section in sections %}<a class="sublink" href="#{{ section.id }}">{{ section.name }}</a>{% endfor %}
-    <a href="#taller">Experimentos y código</a><a href="#verifica">Autoevaluación</a>
+    <a href="#taller">Experimentos y código</a><a href="#verifica">Preguntas para conversar</a>
     <a href="../../programa/index.html#unidad{{ u.id }}">Plan de sesiones {{ icon("right") }}</a>
     <a href="../../bitacora/index.html?unidad={{ u.id }}">Abrir bitácora {{ icon("right") }}</a>
     <a href="../../materiales/apuntes.pdf">Apuntes del curso en PDF {{ icon("save") }}</a>
@@ -38,15 +38,15 @@
     <p>Consulta las <a href="../../recursos/index.html#cuadernos">instrucciones para trabajar en tu equipo</a> y las <a href="../../recursos/index.html#lectura{{ u.id }}">lecturas de la unidad</a>.</p>
   </section>
   <section id="verifica">
-    <h2>Autoevaluación</h2>
-    <p>Elige una respuesta y comprueba tu argumento. Tu selección se procesa en este dispositivo y no se envía al profesor.</p>
+    <h2>Preguntas para conversar</h2>
+    <p>Abre las explicaciones en el orden que te interese. ¿Qué supuesto hace tentadora cada idea? Prueba cambiarlo en tu proyecto.</p>
     {% for q in quiz %}
-      <form class="quiz">
-        <fieldset><legend><span class="mono">{{ "%02d"|format(loop.index) }}</span> {{ q.question|gloss }}</legend>
-          {% for option in q.options %}<label><input type="radio" name="choice" {% if option.verbal %}aria-label="{{ option.verbal }}" {% endif %}required value="{{ 1 if option.correct else 0 }}" data-why="{{ option.reason }}"><span>{{ option.text|gloss }}</span></label>{% endfor %}
-          <button type="submit" class="btn ghost">Comprobar</button><p class="feedback" role="status"></p>
-        </fieldset>
-      </form>
+      <article class="conversation">
+        <h3><span class="mono">{{ "%02d"|format(loop.index) }}</span> {{ q.question|gloss }}</h3>
+        {% for option in q.options %}
+          <details><summary><span>{{ option.text|gloss }}</span>{% if option.verbal %}<small class="math-read"> &nbsp;·&nbsp; {{ "Valor " if option.verbal[0] in "0123456789" and " " not in option.verbal else "" }}{{ option.verbal }}</small>{% endif %}</summary><p>{{ option.reason }}</p></details>
+        {% endfor %}
+      </article>
     {% endfor %}
     <h3>Una pregunta para llevarte</h3>
     <p>{{ transfer|gloss }}</p>

@@ -1,60 +1,61 @@
 {% extends "base.html" %}
 {% block sheets %}
-{% call sheet("Rúbricas de evaluación","01 / Criterios comunes") %}
-<h1>Qué cuenta como <em>evidencia</em></h1>
-<p class="lead">Cada componente vale 20 puntos. La calificación de 100 puntos corresponde al trabajo individual. El profesor evalúa. El dictamen entre pares sirve para revisar el trabajo.</p>
-<table><thead><tr><th>Componente</th><th>Sesión efectiva</th><th>Unidades</th><th>Puntos</th></tr></thead>
+{% call sheet("Proyecto individual","Una única evaluación · Al cierre del encuentro 28") %}
+<h1>¿Qué puedes <em>afirmar</em>?</h1>
+<p class="lead">El proyecto individual terminado representa el 100 % de la calificación. Preséntalo como artículo de investigación aplicada para una revista indizada. Acompáñalo con el material autorizado que sustenta los resultados.</p>
+<div class="callout"><strong>Durante el semestre puedes equivocarte y cambiar de rumbo.</strong> Las asesorías sirven para resolver dificultades. No se califican los avances, las intervenciones, los ejercicios ni tus notas. Tampoco hay examen, exposición obligatoria ni defensa.</div>
+<h2>Cómo se leerá el proyecto</h2>
+<p>El docente sigue una conclusión desde el problema de origen hasta los cálculos que la sostienen. Revisa dónde se tomó la decisión que más importa, qué otra explicación se consideró y qué tendría que cambiar para que dejaras de sostener esa conclusión.</p>
+<p>El juicio se emite sobre el trabajo completo, una vez. Una representación adecuada, evidencia verificable y una interpretación justificada se necesitan entre sí. Una figura muy estable puede describir con precisión un error en el proceso de registro.</p>
+<h2>Qué acompaña al artículo</h2>
+<p>Incluye lo necesario para reconstruir la evidencia, por ejemplo los comandos, el entorno y el origen de los datos. Si hay restricciones, usa una ruta autorizada y distingue qué se puede reproducir públicamente de lo que exige acceso adicional. Explica las decisiones de modelado y las limitaciones en el texto que va a leer la revista.</p>
+<p>Usa IA para entender, planificar, programar o contrastar explicaciones. Verifica las fuentes, los cálculos y las condiciones editoriales. La responsabilidad de lo que firmas sigue siendo tuya. No se necesitan transcripciones de conversaciones privadas.</p>
+<h2>Antes de un posible envío</h2>
+<p>Verifica alcance, indización vigente, políticas de IA, licencias, autoría y permisos. El envío, los pagos y la aceptación editorial son independientes del curso.</p>
+<p class="sm"><a href="{{ site }}evaluacion/">Valoración del proyecto</a> &nbsp; · &nbsp; <a href="{{ site }}proyecto/">Investigar y escribir</a> &nbsp; · &nbsp; <a href="{{ site }}recursos/">Datos y herramientas</a></p>
+{% endcall %}
+{% call sheet("Proyecto individual","Ejemplo de lectura · Dos resultados negativos") %}
+<h1>Cuando basta un método <em>simple</em></h1>
+<p class="lead">¿Bajo qué umbral una red finita queda conectada? Imagina un grafo no dirigido, conexo y con pesos de arista no negativos. Todos los vértices están presentes al inicio. Una arista entra al llegar a su peso.</p>
+<h2>La primera versión</h2>
+<p>"La última muerte finita en grado cero y la mayor arista de un árbol de expansión mínima dieron el mismo umbral. Dos métodos independientes confirman que la red ofrece acceso suficiente".</p>
+<div class="callout">La concordancia es previsible para esta pregunta en una red con dos o más vértices y umbral positivo. La conectividad tampoco garantiza que los tiempos de viaje sean aceptables.</div>
+<h2>Qué conviene averiguar</h2>
+<p>Sea <i>w</i> el mayor peso de un árbol de expansión mínima. A ese umbral el árbol ya conecta la red. Si un umbral menor bastara, al retirar del árbol una arista de peso <i>w</i> se podría cruzar el corte con otra más barata y reducir el peso del árbol. Es imposible por minimalidad.</p>
+<p>Ahora pregunta quién registró las aristas. ¿Se usó distancia en el plano o tiempo de recorrido? ¿Son transitables en ambos sentidos? Si faltan rutas, compara escenarios compatibles con el registro. Una sensibilidad del umbral solo importa en tanto cambie una decisión concreta.</p>
+<h2>Una versión que se podría sostener</h2>
+<p>"Bajo las convenciones documentadas ambos cálculos responden a la misma pregunta. La tabla muestra qué enlace fija el umbral en cada escenario y el costo de obtenerlo. La conectividad no permite inferir el tiempo de traslado de cada localidad".</p>
+<p class="sm">Ejemplo de redacción, sin resultados empíricos atribuidos a una red real. Solo cabe escribirlo después de ejecutar la comparación y justificar la relevancia de los escenarios. Tu artículo puede concluir que el TDA aporta poco.</p>
+{% endcall %}
+{% call sheet("Acompañamiento","Trabajo opcional · Sin entrega") %}
+<h1>Una consulta que te <em>sirva</em></h1>
+<p class="lead">Decide qué obstáculo merece media hora. Consulta a quien pueda cambiar la decisión. También puedes usar ese tiempo a solas. Si necesitas reserva, ensaya con un ejemplo público.</p>
+<h2>Un punto de partida</h2>
+<p>Prueba dos finales posibles del artículo. "La ventaja se mantiene al separar los instrumentos" y "La ventaja desaparece al separar los instrumentos". Márcalos como hipótesis por comprobar. ¿Qué observación te haría abandonar las dos? Si la unidad correcta es el sitio y no el instrumento, quizá convenga reformular la pregunta.</p>
+<p>También puedes empezar con un dibujo o una única frase. ¿Quién usaría el resultado y para decidir qué? No hay guion que completar ni borrador que entregar.</p>
+<h2>Media hora con colegas</h2>
+<table>
+<thead><tr><th>Minutos</th><th>Qué puede ocurrir en una pareja o un trío</th></tr></thead>
 <tbody>
-{% for k,name in weights %}
-<tr><th>{{ name }}</th><td>{{ ["05, 08, 12 y 19","10 y 20","23","26","27 o 28"][loop.index0] }}</td><td>{{ ["4 × 5","2 × 10","1 × 20","1 × 20","1 × 20"][loop.index0] }}</td><td>20</td></tr>
-{% endfor %}
-</tbody></table>
-<h2>Cómo leer las tablas</h2>
-<p>La última columna indica el máximo de cada criterio. Para resultados, manuscrito y defensa, aplica la siguiente escala a cada fila por separado.</p>
-<table><tbody>
-<tr><th>4</th><td>La evidencia satisface el criterio y permite verificar las decisiones importantes.</td></tr>
-<tr><th>3</th><td>La conclusión está respaldada. Falta un detalle local que se puede corregir sin rehacer el análisis.</td></tr>
-<tr><th>2</th><td>Hay trabajo pertinente. Falta una comprobación que podría modificar la interpretación.</td></tr>
-<tr><th>1</th><td>Se identifica la tarea y se enuncia una respuesta, sin evidencia suficiente para sostenerla.</td></tr>
-<tr><th>0</th><td>La evidencia falta o contradice el criterio y el error permanece sin resolver.</td></tr>
-</tbody></table>
-<p>Para cada criterio de un ejercicio se otorgan 1, 0.5 o 0 puntos según la respuesta esté sustentada, lo esté parcialmente o carezca de una solución válida. En las lecturas las mismas categorías valen 2, 1 y 0.</p>
-<div class="callout"><strong>Ejemplo de calibración.</strong> Una estudiante documenta una variación de la escala y reporta el efecto, pero deja fuera el error del instrumento que podría cambiar la conclusión. Si esa omisión afecta el criterio de incertidumbre, corresponde el nivel 2 en esa fila. Anota qué comprobación falta.</div>
-<p class="sm">Las variantes se resuelven en el aula. Se permiten apoyos de accesibilidad. Las entregas se recorren si se suspende la sesión. Consulta <a href="{{ site }}evaluacion/">las reglas completas</a>.</p>
+<tr><th>00–08</th><td>Cada persona decide qué compartir y escucha qué pregunta haría otra persona antes de conocer el resultado. Acuerden qué duda cuesta más dejar abierta.</td></tr>
+<tr><th>08–20</th><td>Cada quien trabaja doce minutos en su propio proyecto. Puede probar una idea recibida, seguir otro camino o pedir ayuda.</td></tr>
+<tr><th>20–28</th><td>Quien quiera cuenta qué sirvió y qué sigue abierto. La otra persona puede corregir una interpretación de su consejo.</td></tr>
+<tr><th>28–30</th><td>Vuelve al texto, la figura o el código. Decide qué conservar, cambiar o abandonar.</td></tr>
+</tbody>
+</table>
+<div class="callout">Un desacuerdo puede justificar conservar el análisis. Importa identificar qué cambiaría la decisión y quién posee la información. No se registra la participación.</div>
+<p class="sm"><a href="{{ site }}clinica/">Abrir la clínica de proyectos</a> &nbsp; · &nbsp; <a href="{{ site }}bitacora/">Abrir notas personales</a></p>
 {% endcall %}
-{% call sheet("Rúbricas de evaluación","02 / Ejercicios y lecturas") %}
-<div class="smaller">
-{{ heading("5 por ejercicio","Ejercicios y tareas") }}
-<p class="tight">Una variante individual en cada sesión señalada. La respuesta evaluada incluye una comprobación. Una predicción inicial incorrecta puede revisarse con evidencia.</p>
-{{ criteria("ejercicios") }}
-<p class="tight"><strong>05</strong> · Filtraciones y empates. &nbsp; <strong>08</strong> · Ciclos y fronteras. &nbsp; <strong>12</strong> · Cotas y límites.<br><strong>19</strong> · Representaciones y comparación justa. Los cuatro ejercicios suman 20 puntos.</p>
-{{ heading("10 por lectura","Análisis de artículos") }}
-<p class="tight">Una ficha individual y una respuesta a una objeción para cada texto. Elige con el profesor un artículo de método y otro aplicado en la sesión 03.</p>
-{{ criteria("lecturas") }}
-<p class="tight"><strong>A · Sesión 10.</strong> Examina las hipótesis de una construcción o algoritmo. <strong>B · Sesión 20.</strong> Revisa la unidad de análisis y el diseño de la comparación. Ambas lecturas suman 20 puntos.</p>
-</div>
-{% endcall %}
-{% call sheet("Rúbricas de evaluación","03 / Investigación individual") %}
-<div class="smaller">
-{{ heading("20 puntos","Resultados · sesión 23") }}
-<p class="tight">Entrega figura, tabla, código y versión de datos permitida. Contrasta la objeción que recibiste en la sesión 20 y explica qué cambió. Una alternativa más sencilla puede ganar la comparación.</p>
-{{ criteria("resultados") }}
-{{ heading("20 puntos","Manuscrito · sesión 26") }}
-<p class="tight">Entrega el artículo en formato editable y PDF, la matriz de afirmaciones, el paquete autorizado, el dictamen recibido y la respuesta. La revista elegida orienta el formato.</p>
-{{ criteria("manuscrito") }}
-<p class="tight">La calificación es independiente del envío y de la aceptación. Decide por separado si hay evidencia, acuerdos, permisos y cobertura editorial suficientes para proponer el envío.</p>
-</div>
-{% endcall %}
-{% call sheet("Rúbricas de evaluación","04 / Coloquio y retroalimentación") %}
-{{ heading("20 puntos","Defensa · sesión 27 o 28") }}
-<p class="tight">Siete minutos de exposición, seguidos por un cambio de supuesto y una discusión. Se puede razonar con el pizarrón o una copia de la figura cuando no sea posible volver a ejecutar el análisis.</p>
-{{ criteria("defensa") }}
-<h2>Registro de una revisión</h2>
-<p class="sm">Usa una copia por evidencia. Indica el criterio, el puntaje y qué comprobación respaldaría una mejora. Conserva las anotaciones por el canal académico acordado.</p>
-<div class="double"><div><h4>Clave de estudiante</h4>{{ lines(1) }}</div><div><h4>Evidencia, fecha y versión</h4>{{ lines(1) }}</div></div>
-<h4>Criterio y evidencia observada</h4>{{ lines(2) }}
-<h4>Comprobación pendiente o decisión defendible</h4>{{ lines(2) }}
-<div class="double"><div><h4>Puntaje y máximo</h4>{{ lines(1) }}</div><div><h4>Acción para la próxima revisión</h4>{{ lines(1) }}</div></div>
-<p class="sm">El estilo de escritura y la confianza declarada no se usan para inferir autoría. Examina el argumento, la prueba individual y la capacidad de responder a evidencia nueva.</p>
+{% call sheet("Taller de escritura","Uso personal · Sin entrega") %}
+<h1>Leer una <em>afirmación</em></h1>
+<p class="lead">Elige una oración que te interese mejorar. Puedes trabajar directamente sobre el artículo o usar esta página. Las notas quedan contigo.</p>
+<h2>Qué entendería otra persona</h2>
+<h4>¿Qué conclusión podría extraer alguien que solo ve la figura?</h4>{{ lines(3) }}
+<h4>¿Qué uso concreto sería injustificado? ¿Qué información falta?</h4>{{ lines(3) }}
+<h2>Qué podría hacerte cambiar de idea</h2>
+<h4>Un mecanismo alternativo y una observación que permita distinguirlo</h4>{{ lines(3) }}
+<h4>¿Qué comprobación te haría confiar en un resultado negativo y hasta dónde?</h4>{{ lines(3) }}
+<h2>Cómo investigarías algo distinto</h2>
+<h4>¿Qué harías antes en tu siguiente proyecto? ¿En qué caso te estorbaría esa estrategia?</h4>{{ lines(3) }}
 {% endcall %}
 {% endblock %}

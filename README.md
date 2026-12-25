@@ -8,31 +8,34 @@ Profesor [Jesús Francisco Espinoza Fierro](https://jfespinoza.github.io/)
 
 [Entrar al curso](https://jfespinoza.github.io/mcd-tda-2027-1/) · [Programa y calendario](https://jfespinoza.github.io/mcd-tda-2027-1/programa/) · [Laboratorio](https://jfespinoza.github.io/mcd-tda-2027-1/laboratorio/) · [Proyecto](https://jfespinoza.github.io/mcd-tda-2027-1/proyecto/) · [Evaluación](https://jfespinoza.github.io/mcd-tda-2027-1/evaluacion/)
 
-¿Qué revela la forma de los datos y qué depende de cómo los observamos? Empezamos con dos mecanismos que producen la misma distribución de registros. Terminamos con una investigación individual, una prueba de reproducción entre colegas y la defensa de una afirmación ante un cambio de supuestos.
+¿Qué revela la forma de los datos y qué depende de cómo los observamos? Empezamos con dos mecanismos que producen la misma distribución de registros. Solo se evalúa el proyecto individual terminado. Se presenta como un artículo de investigación aplicada con sustento verificable. La [clínica de proyectos](https://jfespinoza.github.io/mcd-tda-2027-1/clinica/) y las asesorías son espacios de trabajo sin calificación.
 
 ## Para comenzar
 
-1. Escribe una predicción antes de abrir [Un anillo, dos historias](https://jfespinoza.github.io/mcd-tda-2027-1/laboratorio/observacion/). En pareja, elige una sola consulta al sensor.
+1. Explora [Un anillo, dos historias](https://jfespinoza.github.io/mcd-tda-2027-1/laboratorio/observacion/). En pareja, elige una sola consulta al sensor.
 2. Estudia la [unidad 01](https://jfespinoza.github.io/mcd-tda-2027-1/unidades/01/). En cada unidad encontrarás lecturas, simuladores, una presentación para el aula y preguntas con retroalimentación.
-3. Guarda tu propia copia de la [bitácora](https://jfespinoza.github.io/mcd-tda-2027-1/bitacora/). El archivo JSON permite continuar en otro dispositivo. Las entradas sin guardar se pierden al cerrar.
+3. Si te resulta útil, guarda una copia de la [bitácora](https://jfespinoza.github.io/mcd-tda-2027-1/bitacora/). El archivo JSON permite continuar en otro dispositivo. Las entradas sin guardar se pierden al cerrar.
 4. Usa los [cuadernos de Python](https://jfespinoza.github.io/mcd-tda-2027-1/recursos/) en Colab o en un entorno local. Puedes consultar a un asistente, auditar los ejemplos preparados o trabajar con otro estudiante según la actividad. Justifica y comprueba las decisiones que adoptes.
 
 | Material | Descarga |
 | --- | --- |
 | Programa de 28 sesiones esenciales y cuatro fechas flexibles | [Programa](docs/materiales/programa.pdf) |
-| Cuatro talleres independientes tras el coloquio | [Hojas para las ampliaciones](docs/materiales/talleres.pdf) |
-| Ocho unidades, 42 temas y 32 preguntas de autoevaluación | [Apuntes y problemas](docs/materiales/apuntes.pdf) |
-| Prácticas para la mesa y criterios de evaluación | [Hojas de trabajo](docs/materiales/hojas.pdf) · [Rúbricas](docs/materiales/rubricas.pdf) |
-| Dieciséis cuadernos, versiones y datos | [Prácticas](docs/materiales/laboratorios-tda.zip) |
+| Cuatro talleres independientes tras la entrega final | [Hojas para las ampliaciones](docs/materiales/talleres.pdf) |
+| Ocho unidades, 44 temas y 32 preguntas para conversar | [Apuntes y problemas](docs/materiales/apuntes.pdf) |
+| Prácticas para la mesa y criterios de evaluación | [Hojas de trabajo](docs/materiales/hojas.pdf) · [Guía del proyecto](docs/materiales/rubricas.pdf) |
+| Diecisiete cuadernos, versiones y datos | [Prácticas](docs/materiales/laboratorios-tda.zip) |
 | Protocolo, artículo en LaTeX y Markdown, revisión y réplica | [Expediente editable](docs/materiales/proyecto-tda.zip) |
-| Sitio portátil con 21 laboratorios, láminas y materiales | [Curso sin conexión](docs/materiales/curso-tda.zip) |
+| Sitio portátil con 24 laboratorios, láminas y materiales | [Curso sin conexión](docs/materiales/curso-tda.zip) |
 
 Descomprime el curso portátil y abre `index.html`. Los simuladores se ejecutan en el dispositivo. Para trabajar sin conexión con Python hay que instalar el entorno previamente. Las referencias externas, los enlaces a Colab y los códigos QR requieren internet.
 
-Este repositorio es público. Conserva en el canal académico acordado las entregas, las evaluaciones individuales y los datos de acceso restringido. La aplicación no envía las entradas de la bitácora a un servidor ni incorpora servicios de analítica.
+Este repositorio es público. Conserva en el canal académico acordado el proyecto final, la comunicación individual y los datos de acceso restringido. La aplicación no envía las entradas de la bitácora a un servidor ni incorpora servicios de analítica.
 
 ## Un recorrido por los experimentos
 
+- [Seis minutos en común](https://jfespinoza.github.io/mcd-tda-2027-1/laboratorio/agenda/). Dos agendas con los mismos tiempos por par admiten distintas oportunidades de trabajo conjunto.
+- [Densidad y escala](https://jfespinoza.github.io/mcd-tda-2027-1/laboratorio/densidad/). Una regla que alarga una barra puede dejar fuera la observación de mayor interés.
+- [Panoramas medios](https://jfespinoza.github.io/mcd-tda-2027-1/laboratorio/promedios/). Distingue el número de barras de la cantidad de sitios que necesitan atención.
 - [Filtración de Vietoris–Rips](https://jfespinoza.github.io/mcd-tda-2027-1/laboratorio/rips/). Edita las coordenadas y observa el complejo, los intervalos y el diagrama calculados sobre el campo de dos elementos.
 - [El séptimo punto](https://jfespinoza.github.io/mcd-tda-2027-1/laboratorio/hexagono/). Investiga una cavidad de grado dos en un complejo construido con puntos del plano.
 - [Cabeceras de Sonora](https://jfespinoza.github.io/mcd-tda-2027-1/laboratorio/cabeceras/). Compara un conteo por localidad con un porcentaje ponderado por población.
@@ -87,10 +90,13 @@ python fuentes/portatil.py
 ## Verificación
 
 ```bash
+node pruebas/agenda.cjs
+node pruebas/promedios.cjs
 node pruebas/algoritmos.cjs
 node pruebas/representantes.cjs
 node pruebas/discos.cjs
 node pruebas/calendario.cjs
+python pruebas/densidad.py
 python pruebas/contraste.py
 python pruebas/hexagono.py
 python pruebas/mapas.py

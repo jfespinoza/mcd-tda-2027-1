@@ -55,6 +55,40 @@ def miniature(slug):
         out.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r}" fill="{c}" stroke="#f1f4fb" stroke-width="1.25"/>')
     def label(x,y,txt,c="#14274b",size=13):
         out.append(f'<text x="{x}" y="{y}" font-family="DM,sans-serif" font-size="{size}" font-weight="600" text-anchor="middle" fill="{c}">{txt}</text>')
+    if slug=="agenda":
+        for i,slots in enumerate([["AB","AC","BC",""],["A","B","C","ABC"]]):
+            x=74+i*148
+            color=red if i else blue
+            for j,slot in enumerate(slots):
+                for k,name in enumerate("ABC"):
+                    u=x-45+30*j
+                    y=22+k*14
+                    path([(u-10,y),(u+10,y)],color if name in slot else "#cdd6e8",6)
+            pts=[(x-48,154),(x,78),(x+48,154)]
+            path(pts+pts[:1],color,2.5,"#ffe1ce" if i else "none")
+            for X,Y in pts: dot(X,Y,5,color)
+    if slug=="promedios":
+        for i in range(6):
+            x=27+53*(i//3)
+            path([(x,43+18*i),(x+38,43+18*i)],blue,3)
+            if i<3:
+                for dx in (0,53):
+                    path([(176+dx,43+18*i),(214+dx,43+18*i)],red,3)
+        for dx in (0,149):
+            path([(22+dx,166),(46+dx,146),(70+dx,166),(76+dx,166),(100+dx,146),(124+dx,166)],blue,2.6)
+        label(74,23,"A")
+        label(221,23,"B")
+    if slug=="densidad":
+        p=[(80+54*cos(i*pi/4),88+54*sin(i*pi/4)) for i in range(8)]
+        path(p+p[:1],blue,2.6)
+        for x,y in p:
+            path([(x,y),(80,88)],"#aebcdb",1.5)
+            dot(x,y,5,blue)
+        dot(80,88,6,red)
+        path([(168,30),(168,150),(290,150)],"#879abb",1.6)
+        path([(213,32),(213,104),(281,104),(281,32),(213,32)],blue,1.2,"#c6d6ff")
+        path([(168,150),(288,30)],red,2.5)
+        path([(168,94),(288,94)],blue,2.7)
     if slug=="discos":
         for x,y,r,c in [(110,108,45,blue),(195,108,54,"#126c60"),(160,39,37,red)]:
             out.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" fill-opacity=".12" stroke="{c}" stroke-width="1.7"/>')

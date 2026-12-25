@@ -139,3 +139,8 @@ body.zoom-lab .topbar{visibility:hidden}
 .embed-lab .plots.one .graph>svg{max-height:58vh}
 .embed-lab .wide-plot svg{max-height:18vh}
 .embed-lab .stage-head{min-height:0;padding:5px 16px}
+
+.slot-clock{padding:.85rem 1rem;border-left:3px solid var(--blue);background:#eef3ff;color:var(--ink);line-height:1.25}
+.slot-clock #moment{font-size:.85rem;font-weight:600}
+.slot-clock #countdown{font:500 2.2rem/1.35 var(--mono);color:var(--blue)}
+.slot-clock p{font-size:.93rem;margin:.25rem 0 0}

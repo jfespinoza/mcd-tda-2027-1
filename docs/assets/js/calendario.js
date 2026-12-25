@@ -70,7 +70,7 @@
     const compact=$("rescue").checked;
     groups=plan.grupos(total,compact);
     const summary=`${total} encuentros · ${32-total} suspensiones (${h} por calendario) · ${Math.max(total-28,0)} de ampliación.`;
-    $("planinfo").textContent=summary+(compact?" Ruta abreviada. Consulta las combinaciones bajo el calendario.":total<28?` Faltan ${28-total} encuentros para cubrir el programa esencial. Antes de ajustar las defensas, consulta al profesor.`:" Las entregas se recorren con cada sesión.");
+    $("planinfo").textContent=summary+(compact?" Ruta abreviada. Consulta las combinaciones bajo el calendario.":total<28?` Faltan ${28-total} encuentros para cubrir el programa esencial. Acordemos cómo reservar tiempo para terminar el artículo.`:" La única entrega corresponde al proyecto final.");
     $("planinfo").classList.toggle("warning",total<28&&!compact);
     const body=document.createDocumentFragment();
     let row;

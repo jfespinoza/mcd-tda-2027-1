@@ -1,6 +1,8 @@
 # Protocolo de investigación aplicada
 
-## Sesión 03 · Alcance
+Plantilla opcional para el trabajo personal. Puedes utilizar o adaptar una parte. No se entrega por separado.
+
+## Alcance
 
 - Título provisional, autoría responsable, fecha y versión
 - Antes de redactar, uso previsto de IA en tutoría, código, análisis y escritura. Identifica los límites que preservarían la opción de envío, la fuente consultada, fecha y dudas por resolver. Si cambias de política o destino, documenta qué habías hecho ya.
@@ -10,7 +12,7 @@
 - Alternativa más económica para resolver la misma pregunta
 - Fuente principal y fuente de respaldo con una fila permitida de cada una
 
-## Sesión 06 · Datos y permisos
+## Datos y permisos
 
 | Uso | Quién autoriza | Evidencia de autorización y fecha | Condiciones o sustituto |
 |---|---|---|---|
@@ -29,7 +31,7 @@
 
 Usa una referencia interna al permiso, sin copiar archivos confidenciales. La ausencia de autorización para una operación impide solo esa operación. Cuando el resultado central no pueda auditarse en el entorno autorizado, activa el respaldo.
 
-## Sesión 10 · Plan previo
+## Plan previo
 
 - Métrica, variables, unidades, normalización y tratamiento de duplicados
 - Filtración, parámetro, grado, campo, empates y extremos de intervalos
@@ -41,18 +43,18 @@ Usa una referencia interna al permiso, sin copiar archivos confidenciales. La au
 - Presupuesto de cómputo, criterio de parada, alternativa si se excede y consecuencias del corte
 - Qué registros aún no se han examinado o justificación del carácter exploratorio
 
-## Sesión 14 · Viabilidad
+## Viabilidad
 
-Figura preliminar, identificador de ejecución, costo, dictamen de continuar, acotar o cambiar y razón de la decisión.
+Figura preliminar, identificador de ejecución, costo, decisión de continuar, acotar o cambiar y razón de la decisión.
 
-## Sesiones 20 y 23 · Refutación
+## Refutación
 
-- Qué objetó otra persona y qué resultado obligaría a retirar una frase del artículo
-- Predicción individual antes de la variante propuesta por el profesor
+- Qué otra explicación es plausible y qué resultado obligaría a retirar una frase del artículo
+- Observación que distinguiría la explicación propuesta de una hipótesis alternativa
 - Comprobación, discrepancias y conclusión limitada a la evidencia
 - Versión fijada de datos, código y entorno
 
-## Historial de decisiones
+## Notas privadas, si resultan útiles
 
 | Fecha y versión | Qué se cambió | Qué evidencia se conocía | Justificación | Efecto sobre el alcance |
 |---|---|---|---|---|

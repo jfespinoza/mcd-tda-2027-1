@@ -21,9 +21,9 @@
 <div><h3>{{ c.unit.title }}</h3><p>{{ c.unit.topic }}</p></div>
 <span class="idx">{{ "%02d"|format(c.start) }}–{{ c.end }}</span></a>
 {% endfor %}
-<a href="#claves"><span class="idx">+</span><div></div><div><h3>Soluciones razonadas</h3><p>Preguntas de autoevaluación por unidad</p></div><span class="idx">53–56</span></a>
+<a href="#claves"><span class="idx">+</span><div></div><div><h3>Argumentos para conversar</h3><p>Argumentos para discutir por unidad</p></div><span class="idx">55–58</span></a>
 </div>
-<p class="sm">El índice y los enlaces azules funcionan en el PDF. Los códigos QR llevan a la versión en línea. Para leer las fuentes originales, consulta la <a href="{{ site }}recursos/">biblioteca por unidad</a>. Las autoevaluaciones sirven para practicar y son distintas de las variantes que se califican en clase.</p>
+<p class="sm">El índice y los enlaces azules funcionan en el PDF. Los códigos QR llevan a la versión en línea. Para leer las fuentes originales, consulta la <a href="{{ site }}recursos/">biblioteca por unidad</a>. Las conversaciones son opcionales. Puedes consultar las explicaciones desde el principio.</p>
 {% endcall %}
 {% for c in units %}
 {% for part in c.articles %}
@@ -40,9 +40,9 @@
 </div>
 {% endcall %}
 {% endfor %}
-{% call sheet("Unidad "+c.unit.id+" · "+c.unit.title, "Autoevaluación  /  Sesiones "+c.unit.range) %}
-<div class="topic exam" id="preguntas{{ c.unit.id }}">
-<h1>Comprueba tu argumento</h1>
+{% call sheet("Unidad "+c.unit.id+" · "+c.unit.title, "Conversación  /  Sesiones "+c.unit.range) %}
+<div class="topic exchange" id="preguntas{{ c.unit.id }}">
+<h1>Tres ideas para cada pregunta</h1>
 <div class="reading">
 {% for t in c.tests %}
 <div class="task"><span class="idx">0{{ t.n }}</span><div>
@@ -53,13 +53,13 @@
 </div>
 <div class="write-in"></div>
 <div class="prompt">
-<div><a class="idx" href="#clave{{ c.unit.id }}">Para discutir &nbsp; / &nbsp; Soluciones en la página {{ 53+loop.index0//2 }}</a><p>{{ c.challenge }}</p></div>
-<a class="qr" aria-label="Autoevaluación" href="{{ c.url }}#verifica">{{ qr(c.url+"#verifica") }}</a>
+<div><a class="idx" href="#clave{{ c.unit.id }}">Para discutir &nbsp; / &nbsp; Comentarios en la página {{ 55+loop.index0//2 }}</a><p>{{ c.challenge }}</p></div>
+<a class="qr" aria-label="Conversación" href="{{ c.url }}#verifica">{{ qr(c.url+"#verifica") }}</a>
 </div></div>
 {% endcall %}
 {% endfor %}
 {% for group in units|batch(2) %}
-{% call sheet("Soluciones razonadas","Autoevaluación  /  Unidades "+group[0].unit.id+" y "+group[1].unit.id) %}
+{% call sheet("Argumentos para conversar","Conversación  /  Unidades "+group[0].unit.id+" y "+group[1].unit.id) %}
 {% if loop.first %}<span id="claves"></span>{% endif %}
 <div class="keys">
 {% for c in group %}

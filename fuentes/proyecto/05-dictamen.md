@@ -1,6 +1,8 @@
 # Revisión de una figura
 
-## Sesión 20 · Objeción temprana
+Plantilla opcional para el trabajo personal. Puedes utilizar o adaptar una parte. No se entrega por separado.
+
+## Objeción temprana
 
 - Manuscrito y versión
 - Afirmación que intenté comprobar, en mis palabras
@@ -8,7 +10,7 @@
 - Una explicación rival que podría cambiar la conclusión
 - Predicción antes de cambiar una condición y evidencia que resolvería la duda
 
-## Sesión 25 · Revisión de la versión completa
+## Revisión de la versión completa
 
 - Datos reales autorizados, agregados, sintéticos u otra modalidad permitida
 - Entorno, versiones, equipo, semilla, comando y duración

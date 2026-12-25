@@ -32,6 +32,7 @@ for(let k=26;k<=32;k++)for(const compact of [false,true]){
   const grupos=plan.grupos(k,compact);
   assert.equal(grupos.length,compact?Math.min(28,k):28);
   assert.deepEqual(grupos.flat(),Array.from({length:28},(_,i)=>i+1));
-  assert.ok([5,8,10,12,19,20,23,24,25,26,27,28].every(n=>grupos.some(g=>g.length===1&&g[0]===n)));
+  assert.deepEqual(grupos.at(-1),[28]);
+  assert.ok([3,10,14,20,24,25,26,27,28].every(n=>grupos.some(g=>g.length===1&&g[0]===n)));
 }
 console.log("Rutas abreviadas de 26 y 27 encuentros verificadas.");

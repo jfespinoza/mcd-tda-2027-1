@@ -19,12 +19,14 @@ estabilidad | Busca una perturbación grande que sea invisible al diagrama. ¿Qu
 incertidumbre | Describe una permutación que destruya una dependencia relevante de tus datos. ¿Qué unidad conservarías intacta?
 presupuesto | ¿Qué medirías en un ensayo pequeño antes de autorizar uno diez veces mayor? Da una condición de parada.
 golfo | Al eliminar eventos puedes quitar un puente o un punto remoto. Dibuja un ejemplo en el que la última fusión suba y otro en el que baje.
+densidad | ¿Tratarías igual un centro con registro dudoso y una unidad rara bien medida? ¿Cómo lo sabrías?
 morse | Describe dos pasos por un punto de silla que no produzcan el mismo cambio en las componentes del subnivel.
 reeb | Relaciona cada bifurcación del cociente con un valor crítico. ¿Qué sacrificarías al observar solo el número de puntos críticos?
 cubos | ¿Qué convención de contacto preserva el significado de tus píxeles? Construye dos celdas que separen las respuestas.
 mapper | Propón dos lentes justificables para el mismo conjunto. Escribe una conclusión que pondrías en duda si las redes resultaran distintas.
 interpretacion | ¿Quién puede explicar una rama que solo aparece bajo una cubierta? Formula una pregunta sobre los integrantes del grupo.
 panorama | Si dos intervalos intercambian su orden, ¿qué dato del diagrama permite saber cuál contribuye a la segunda capa?
+promedios | ¿Bastaría duplicar la muestra para conocer la fracción con al menos una barra si solo conservas la media?
 imagen | Elige una resolución usando únicamente el conjunto de entrenamiento. ¿Qué estructura dejaría de verse al duplicar el ancho del píxel?
 redes | ¿Qué información recibe el competidor de menor costo? Escribe el paso que utiliza para distinguir las dos redes.
 validacion | Tu tabla tiene mil filas de seis instrumentos. Dibuja dos particiones para dos objetivos de predicción distintos.
@@ -39,4 +41,4 @@ evidencia | Tapa el título de tu figura. Pide a un colega que reconstruya la pr
 replica | Si tu programa y el de tu colega leen la misma tabla equivocada, ¿qué prueba independiente detectaría el error?
 respuesta | Enuncia la objeción del revisor de modo que pueda reconocerla. Separa el cambio en el cálculo del cambio en la interpretación.
 envio | ¿Qué requisito editorial dependería de una persona ajena a tu equipo? Deja registrada la fuente y la fecha de verificación.
-regreso | Escribe tu decisión inicial y la de hoy. Nombra la prueba y la intervención de otra persona que explican la diferencia.
+regreso | ¿Qué pregunta conservarías al cambiar de problema? ¿A quién consultarías para saber si todavía tiene sentido?

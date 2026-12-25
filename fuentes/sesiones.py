@@ -5,238 +5,283 @@ from catalogo import UNITS
 SESIONES=[]
 def sesion(titulo,pregunta,base,taller,discusion,salida,*,lab=None,nb=None,entrega="",prepara="",minutos=None):
     n=len(SESIONES)+1
+    assert bool(entrega)==(n==28), "El proyecto es la única entrega"
     u=next(u for u in UNITS if u.first<=n<=u.last)
     tiempos=minutos or ["00–10","10–35","35–75","75–105","105–120"]
     agenda=list(zip(tiempos,(pregunta,base,taller,discusion,salida),strict=True))
     SESIONES.append(SimpleNamespace(n=n,id=f"{n:02}",title=titulo,unit=u.id,question=pregunta,agenda=agenda,
                                     outcome=salida,lab=lab,book=nb,entrega=entrega,prepara=prepara))
 
-sesion("¿Falta algo en el centro?",
-    "Una nube tiene forma de corona. Escribe dos historias que podrían producirla y señala tu confianza en cada explicación.",
-    "Dibuja el proceso que va del fenómeno al registro y del registro a una decisión. Revisa un informe convincente con un salto lógico. Señala su primera frase injustificada.",
-    "Por parejas, una persona controla el sensor y otra pide una sola medición. Repitan con papeles invertidos. Distingan una consulta al sensor de otra muestra de puntos aceptados.",
-    "Compara las leyes condicionales. Confronta tu explicación con la de un asistente de IA o con el informe de práctica. Decide a quién afectaría el error de interpretación.",
-    "Entrega a tu yo de fin de curso la predicción original, la evidencia que faltaba y dos problemas de tu interés. Conserva el diagnóstico en privado.",
-    lab="observacion",nb="01",prepara="Lee el informe de práctica. Trae papel y un ejemplo de un dato que nunca llegó a registrarse.")
+sesion("¿Retiramos el sensor del centro?",
+    "Una nube en forma de anillo lleva semanas sin cambiar. Alguien propone retirar el sensor central. ¿Qué necesitaría saber quien toma esa decisión?",
+    "Dibuja el paso del fenómeno al registro. Contrasta muestreo en una corona con muestreo en un disco y omisión central. Elige qué significa detener la toma de datos.",
+    "En parejas, una persona controla el registro y otra dispone de una consulta. Cambien de papel. Comparen dos historias con la misma distribución observable y una predicción de IA.",
+    "Lleven el desacuerdo a los intereses del grupo. ¿Quién pierde visibilidad en cada sistema de registro? ¿Qué conoce la persona que genera el dato y qué estamos inventando en su nombre?",
+    "Busca una situación propia donde una ausencia pueda ser consecuencia del registro. Puedes guardar tu primera intuición en privado y volver a ella cuando te sirva.",
+    lab="observacion",
+    nb="01",
+    prepara="Piensa en algo que te gustaría entender y en una observación que suele faltar.")
 
-sesion("Quién decide qué está cerca",
-    "¿A qué distancia está un aula de otra para quien recorre el pasillo y para quien consulta un plano?",
-    "Define métrica, disimilitud, unidades y vecindades. Contrasta una matriz de distancias etiquetada con un histograma de sus entradas.",
-    "Dos personas describen por separado seis lugares del edificio y las conexiones que observan. Sin fotografiar personas ni registrar trayectorias, construyan dos gráficos de accesibilidad. Se admite la alternativa sobre plano de la unidad.",
-    "Intercambien solo las matrices. Una pregunta al observador debe explicar una discrepancia. Repitan la comparación regional con distancia superficial y con profundidad.",
-    "Anota el par que cambió de vecindad, a quién representa tu distancia y una situación en que sea inadecuada.",
-    lab="pasillos",nb="01",prepara="Identifica una variable cuya unidad o escala modificaría el resultado.")
+sesion("Un mapa para otra persona",
+    "¿Una ruta corta en el plano le sirve a quien debe recorrerla? Acuerden una necesidad concreta sin pedir información personal.",
+    "Distingan distancia euclidiana, longitud de una ruta permitida y disimilitud. Calculen un camino mínimo y una componente del grafo a un umbral elegido.",
+    "En parejas, con un plano o desde el aula, verifiquen una conexión que el dibujo deja ambigua. Quien conoce el acceso puede decir que no lo sabe. Usen el simulador si no es posible observarlo.",
+    "La otra persona propone un trayecto para el siguiente intercambio de material. Si resulta inviable, reparen el grafo. No pidan desplazamientos ni información de salud. Comparen con el caso abstracto.",
+    "¿Para qué pregunta el mapa original seguía siendo suficiente? Identifica qué distancia usa tu fuente de datos y para quién podría ser inadecuada.",
+    lab="pasillos",
+    nb="01",
+    prepara="Puedes usar un plano esquemático o la red de seis vértices del laboratorio.")
 
-sesion("Dos proyectos y una decisión",
-    "Si no pudieras calcular homología, ¿cómo responderías a cada una de tus dos preguntas?",
-    "Separa la unidad de observación de la unidad de inferencia. Identifica una contribución verificable, permisos y un plan para quedar sin datos.",
-    "Compara dos posibles proyectos. Examina una fila de datos, bosqueja una figura y busca un antecedente aplicado. Asigna el artículo A sobre métodos y el B sobre el dominio.",
-    "En grupos pequeños, cada colega formula el mejor argumento para descartar una ruta. El autor reconstruye el argumento antes de responder.",
-    "Elige pregunta, alternativa y fuente de respaldo. Anota los permisos pendientes. Contrasta dos políticas sobre IA antes de escribir.",
-    prepara="Reúne dos posibles fuentes de datos y una referencia que se pueda abrir. No compartas datos restringidos.")
+sesion("Una pregunta por la que valga la pena investigar",
+    "¿A quién le importaría una respuesta y qué haría de otro modo? Cada persona propone un problema real o un interés todavía impreciso.",
+    "Distingue observación, unidad independiente y decisión. Compara la aportación que imaginas con la de un método barato y una revisión bibliográfica cercana.",
+    "Abre tu investigación. Busca una muestra accesible, identifica quién puede explicar su origen y reserva una alternativa. Si el acceso tarda, usa una muestra pública para aprender la técnica.",
+    "Clínica. En mesas de dos o tres, una persona pide ayuda para elegir entre dos preguntas. Quien escucha explica qué le impediría usar la respuesta y propone un recorte.",
+    "Piensa quién usaría el resultado y para qué. Si te ayuda, esboza en privado dos finales incompatibles, ambos por comprobar. Consulta la política editorial antes de usar IA en la redacción.",
+    prepara="Trae cualquier pregunta de tu área. Si todavía no tienes datos, hay rutas con datos públicos.")
 
-sesion("Del grafo al complejo",
-    "¿Tres relaciones por pares implican que existe una relación entre las tres personas a la vez?",
-    "Construye un complejo simplicial abstracto a partir de sus caras máximas. Distingue clausura por caras, 1-esqueleto, complejo de cliques y realización geométrica.",
-    "Representa el cuadrado con tarjetas. Agrega aristas, luego caras. Corrige una lista que viola el orden de la filtración y comprueba qué se dibuja cuando dos aristas se cruzan.",
-    "Recupera el ejemplo de los pasillos. Discute si una terna mutuamente conectada debe rellenarse. Propón una relación triple que no se infiere de la red.",
-    "Entrega dos complejos distintos con el mismo grafo y explica la diferencia para tu dominio.",
-    lab="rips",nb="02",prepara="Trae la matriz o el esquema de seis lugares de la sesión 02.")
+sesion("Seis minutos en común",
+    "¿Podemos disponer de tres recursos a la vez si cada pareja coincide durante noventa segundos?",
+    "Construye el complejo simplicial de coincidencias y compáralo con el de cliques. Define el umbral mínimo de tramos comunes y justifica el cierre por caras.",
+    "Con el simulador o con papel reconstruyan dos agendas con los mismos tiempos individuales y por parejas. Prueben qué cambia al exigir dos tramos. Con IA pueden enumerar todas las soluciones.",
+    "De 80 a 100 prueben Seis minutos. En cuatro tramos de noventa segundos elijan cuándo abrir el mapa, el cálculo y la discusión de una decisión real. Pueden detenerse para seguir una duda útil.",
+    "¿En qué situación de tu proyecto una cara añadida por completar cliques afirmaría una coincidencia sin evidencia? ¿Cuándo es la convención que necesitas?",
+    lab="agenda",
+    nb="02",
+    prepara="Puedes traer una decisión que te interese tomar con ayuda de un mapa o una red.")
 
-sesion("Rips y los empates",
-    "En un cuadrado de lado uno, ¿puede existir un instante con una única diagonal si la distancia es euclidiana?",
-    "Ordena símplices por diámetro y, en caso de empate, caras antes que cofaces. Distingue los pasos internos de una implementación de las escalas de la filtración.",
-    "Calcula el complejo en los tres umbrales del cuadrado. Cambia a las métricas de Manhattan y del máximo. Repite con un rectángulo y anticipa el efecto de una perturbación.",
-    "Una persona defiende que la clase observada es estable. La otra debe pedirle una escala, una métrica y un sentido preciso de estabilidad.",
-    "Resuelve individualmente una variante con empates. Justifica cuándo aparece la cara y qué dice eso del problema inicial.",
-    lab="rips",nb="02",entrega="Ejercicio 1 · Filtraciones",prepara="Sin ejecutar código, ordena las seis distancias del cuadrado unitario.")
+sesion("Cuándo se rellena una vuelta",
+    "Un rectángulo de lados dos y tres se observa a resoluciones crecientes. ¿Qué cambia al añadir de golpe todas las aristas empatadas?",
+    "Ordena por diámetro. Distingue el complejo de Rips de su grafo. Sigue el contorno desde tres hasta la diagonal de longitud raíz de trece.",
+    "Usen el simulador y el cuaderno para cambiar la métrica o repetir puntos. Discutan con la IA por qué dos ordenamientos pueden dar parejas diferentes y las mismas barras positivas.",
+    "Tomen una decisión de filtración en una muestra propia o prestada. Si un grupo de valores entra empatado, compartan cómo tratarlo sin introducir tiempo artificial.",
+    "Lleva la convención de escala y las unidades a tu borrador de métodos si te sirven.",
+    lab="rips",
+    nb="02",
+    prepara="Elige una medida de cercanía y una posible regla de entrada.")
 
-sesion("Cubrir, intersectar y reconstruir",
-    "Tres discos se cortan por pares. ¿Qué observación decidiría si hay un punto común?",
-    "Explica el nervio de una familia de conjuntos, el papel de las intersecciones convexas y los supuestos del teorema del nervio. Contrasta Čech, Rips y alfa.",
-    "Deriva el umbral del equilátero, dibuja las regiones de Voronoi y contrasta con GUDHI tras convertir radios al cuadrado a diámetros. Varía la posición del tercer sensor y predice el alcance mínimo que necesita.",
-    "Revisa tu plan de datos con una pareja. Acuerden qué se puede compartir, qué requiere permiso y cómo se reconocerán las contribuciones.",
-    "Escribe la sección de datos y justifica tu filtración. Deja por escrito el acuerdo de acceso y uso. Si el acceso no está confirmado, activa el respaldo.",
-    lab="cech",nb="02",prepara="Localiza la licencia o autorización de tu fuente de datos y verifica que puedes trabajar con una muestra.")
+sesion("La cobertura que sí se puede prometer",
+    "Tres estaciones se alcanzan por parejas. ¿Basta para afirmar que hay una zona cubierta por las tres?",
+    "Compara Rips, Čech y alfa sobre un equilátero unitario. Deriva los radios de contacto por parejas y de intersección triple. Convierte el radio al cuadrado en diámetro.",
+    "Cambia solo el alcance de un sensor. Distingue una prueba por intersección de una inspección del dibujo. Después elige una regla de construcción defendible para tu investigación.",
+    "Consulta con el docente. Aclaren qué observaciones están disponibles, qué permisos faltan y cómo comprobar la interpretación con un ejemplo mínimo. El profesor ayuda a conseguir una alternativa.",
+    "Si aún falta acceso, reduce el alcance sin abandonar la pregunta que te interesa. Acuerda con quién retomar la conversación.",
+    lab="cech",
+    nb="02",
+    prepara="Ten a la mano una muestra permitida o la ruta de respaldo.")
 
-sesion("Fronteras y ciclos",
-    "Al sumar dos triángulos que comparten una arista, ¿qué queda en la frontera?",
-    "Construye los espacios de cadenas sobre el campo de dos elementos, define el operador frontera y demuestra que dos fronteras sucesivas dan cero.",
-    "Arma las matrices de un disco formado por dos triángulos. Borra una cara sin borrar las aristas. Calcula rangos, bases de ciclos y de fronteras.",
-    "Intercambia una cadena con un compañero. Pide un certificado de que sea ciclo y otro de que sea frontera. Identifica la diferencia entre ambos certificados.",
-    "Escribe una cadena que sea ciclo pero no frontera en un complejo y que se vuelva frontera al añadir una cara.",
-    lab="reduccion",nb="03",prepara="Repasa núcleo, imagen, rango y cociente con el ejemplo resuelto en la unidad 03.")
+sesion("Del conteo a la frontera",
+    "¿Qué significa que una vuelta exista en un grafo pero desaparezca en el complejo? Dibuja dos rellenos.",
+    "Trabaja sobre el campo de dos elementos. Construye cadenas y fronteras, verifica que dos fronteras sucesivas dan cero y forma el cociente de ciclos por fronteras.",
+    "En parejas, una persona elige una cadena y otra representa la misma clase sumándole una frontera. Contrasten el cálculo a mano con columnas de una matriz pequeña.",
+    "Prueben una explicación generada sobre el significado de un representante. ¿Qué cambiaría si la figura del artículo coloreara otro ciclo de la misma clase?",
+    "Usa una figura propia o del laboratorio para distinguir la clase matemática de la localización que interesa a quien interpreta los datos.",
+    lab="reduccion",
+    nb="03",
+    prepara="Puedes revisar suma de vectores sobre dos elementos en el cuaderno.")
 
-sesion("Una cavidad en el plano",
-    "Seis puntos de una hoja de papel, ¿pueden dar una clase de dimensión dos?",
-    "Enumera los símplices del hexágono de radio uno. Reconoce la frontera del octaedro, calcula Euler y justifica la dimensión que hay que construir para estudiar H₂.",
-    "Seis estudiantes o seis fichas representan los vértices. Una séptima ficha se mueve al centro. Con diámetros de conexión 1, √3 y 2, comprueba cómo cambian los intervalos.",
-    "Una pareja recibe solo las barras de grados uno y dos. La otra guarda las posiciones A y B. Pidan un único dato que deshaga la ambigüedad.",
-    "Resuelve la variante individual y explica por qué una cavidad abstracta no implica una cavidad física.",
-    lab="hexagono",nb="03",entrega="Ejercicio 2 · Homología",prepara="Trae seis fichas iguales y una distinta. Anticipa qué pasará al añadir el centro.")
+sesion("Una cavidad hecha con puntos del plano",
+    "El hexágono está en el plano. ¿Cómo puede haber una clase de grado dos en su complejo de Rips?",
+    "Calcula las tres longitudes críticas y reconoce el octaedro. Discute por qué omitir tetraedros puede inventar una clase persistente en grado dos.",
+    "En la mesa del séptimo punto, una persona modifica la muestra y otra elige qué dato pedir para decidir si cambia el resultado. Pueden pedir ayuda o construir un contraejemplo juntos.",
+    "Comparen dos ubicaciones con la misma respuesta homológica. ¿Qué interpretación de una figura de su investigación requeriría información que el diagrama perdió?",
+    "Localiza una explicación geométrica que suene plausible y precisa el objeto en el que realmente vive la clase.",
+    lab="hexagono",
+    nb="04",
+    prepara="Puedes usar las piezas recortables y el hexágono impreso.")
 
-sesion("Reducir para emparejar",
-    "Si dos columnas terminan en la misma fila, ¿qué cambia al sumarlas módulo dos?",
-    "Relaciona la matriz de frontera ordenada, los pivotes y las parejas de nacimiento y muerte. Distingue columna reducida de ciclo representante.",
-    "Reduce el cuadrado a mano por turnos. Antes de usar una biblioteca, ejecuta la implementación de referencia. Permuta vértices y registra qué cambia.",
-    "Audita la frase de una IA que atribuye identidad física al símplice de nacimiento. Busca dos representantes de la misma clase.",
-    "Guarda un caso de prueba reproducible con empates y documenta una salida esperada que un código incorrecto no superaría.",
-    lab="reduccion",nb="03",prepara="Forma las cuatro primeras columnas no vacías y revisa el ejemplo de reducción.")
+sesion("Reducir, verificar y ahorrar trabajo",
+    "¿Qué necesitamos guardar si nos interesan los extremos de una barra? ¿Y si otra persona quiere localizar un ciclo?",
+    "Reduce columnas sobre el campo de dos elementos. Lee el pivote, la pareja y los nacimientos sin muerte. Distingue una matriz reducida de un cambio de base.",
+    "Programa o audita una reducción pequeña con asistencia. Compara el cálculo habitual y la omisión de columnas ya determinadas. Revisa el caso con y sin una cara.",
+    "Una pareja pide una base y otra solo el diagrama. Usen el algoritmo que convenga a cada una. Si hace falta, consulten el argumento de Bauer y el ejemplo del cuaderno.",
+    "Elige qué objetos necesita conservar tu código para que alguien pueda revisar tu interpretación después.",
+    lab="reduccion",
+    nb="03",
+    prepara="Abre el cuaderno o trae una matriz de frontera pequeña.")
 
-sesion("De inclusiones a intervalos",
-    "Si β₁ vale uno en dos escalas, ¿necesariamente sobrevivió la misma clase?",
-    "Construye el módulo de persistencia por inclusiones y mapas inducidos. Enuncia la descomposición para filtraciones finitas sobre un campo. Lee rango persistente, barras, diagrama y multiplicidad.",
-    "Contrasta dos códigos de barras con la misma curva de Betti. En el artículo A reconstruye qué se filtró, qué se conservó y qué se omitió.",
-    "Defiende ante un colega una afirmación del artículo, con página o figura localizada. Sustituye la filtración por una rival y anticipa qué conclusión entraría en duda.",
-    "Entrega la lectura A y una primera sección de métodos con el plan del proyecto antes de evaluar los datos reservados.",
-    lab="panoramas",nb="04",entrega="Análisis del artículo A · Protocolo inicial",prepara="Lee el artículo A completo. Trae una figura y una afirmación comprobable con localizador.")
+sesion("Qué sobrevivió de una escala a otra",
+    "¿Una clase en cada escala significa que una misma clase llega desde el inicio hasta el fin?",
+    "Reconstruye los mapas inducidos, la función de rango y las barras bajo las hipótesis finitas del curso. Relaciona intervalo, diagrama y curva de Betti.",
+    "La mesa de ciclos permite pasar del rango al núcleo. Elige qué información pedir según la pregunta del colega. Usa parte del taller para el método de tu proyecto.",
+    "Clínica. Muestra el objeto que elegiste para tu investigación. ¿Conserva lo que le importa a tu lector? Decidan qué comparación podría resolver una duda de interpretación antes de examinar datos reservados.",
+    "Deja en tu método una distinción que evite intercambiar resumen, mapa y clase. Ajusta tu plan de comparación si la pregunta cambió.",
+    lab="panoramas",
+    nb="04",
+    prepara="Elige una figura o un ejemplo donde no esté claro qué significa conservar una estructura.")
 
-sesion("La diagonal también cuenta",
-    "¿Cuánto cuesta borrar una barra de longitud seis?",
-    "Deriva la distancia a la diagonal en norma máxima. Compara cuello de botella y Wasserstein con un emparejamiento pequeño y barras esenciales separadas.",
-    "Construye emparejamientos manuales. Agrega diez barras cortas y compara los costos máximo y acumulado. Verifica con Persim.",
-    "Una pareja objeta que siempre se debe unir cada punto con su vecino más cercano. Presenta un caso en que colisionan las asignaciones.",
-    "Selecciona una distancia y justifica qué errores tolerará y cuáles acumulará.",
-    lab="estabilidad",nb="05",prepara="Dibuja los puntos (1,3), (2,7) y sus proyecciones en la diagonal.")
+sesion("Cuánto cuesta emparejar dos diagramas",
+    "Dos diagramas casi coinciden salvo por varias barras pequeñas. ¿Preferirías pagar por el peor cambio o por todos?",
+    "Construye un emparejamiento con la diagonal y norma infinito. Contrasta cuello de botella y Wasserstein con exponente especificado. Separa censura y clases esenciales.",
+    "Muevan un punto y comparen con Persim. Un colega construye muchas barras cortas y otro una barra desplazada. Cambien la función de pérdida sin cambiar la pregunta.",
+    "Vuelvan al dominio aplicado. Traduzcan las unidades y decidan qué cambio tendría consecuencias. Si falta esa información, identifiquen a quién preguntar.",
+    "Elige una discrepancia que consideres relevante y explica qué defectos no detectaría tu distancia.",
+    lab="estabilidad",
+    nb="05",
+    prepara="Ten a mano dos versiones de una medición o trabaja con el ejemplo preparado.")
 
-sesion("Qué garantiza la estabilidad",
-    "¿Puede ser estable un hueco producido por el instrumento de medición?",
-    "Deriva el entrelazado de subniveles y la cota para nubes etiquetadas desplazadas. Separa esas deducciones del teorema de estabilidad citado.",
-    "Mueve un punto, añade un atípico y elimina una región. Para cada operación decide si hay una cota útil. Aplica la misma pregunta a un mecanismo de registro nuevo.",
-    "Vuelve al sensor de la primera sesión. Un compañero propone una explicación rival que produzca diagramas parecidos. Determinen si el problema es estabilidad o identificación.",
-    "Entrega una cota con sus hipótesis, una verificación numérica y una conclusión que la cota no permite.",
-    lab="estabilidad",nb="05",entrega="Ejercicio 3 · Estabilidad y transferencia",prepara="Recupera tu diagnóstico inicial sin modificarlo. Prepara una perturbación relevante para tu tema.")
+sesion("El ruido que la garantía no cubre",
+    "¿Qué diferencia hay entre mover todas las estaciones unos centímetros y perder las que estaban en un barrio?",
+    "Para puntos etiquetados desplazados a lo sumo ε, acota la variación de los diámetros por 2ε. Aclara las hipótesis de estabilidad y el costo de ir a la diagonal.",
+    "Contrasten la cota con una traslación, una perturbación y una omisión. Recuperen el sensor o el termómetro si ayuda a distinguir el fenómeno del registro.",
+    "Quien conoce los datos propone un error verosímil. Con ayuda humana o de IA construyan un caso donde ese error importe y otro en el que la decisión no cambie.",
+    "Ajusta la afirmación de robustez de tu artículo. Si la cota es inconcluyente, conserva la incertidumbre.",
+    lab="estabilidad",
+    nb="05",
+    prepara="Trae una posible fuente de error de tu campo. Puede ser una hipótesis.")
 
-sesion("El presupuesto de cómputo",
-    "¿Qué impide calcular H₂ de mil puntos por enumeración directa en una computadora portátil?",
-    "Calcula combinaciones, estima memoria y compara almacenamiento explícito, cálculo implícito y reducción dispersa. Para H₀ demuestra la equivalencia con Kruskal.",
-    "Corre un piloto pequeño con dos tamaños. Compara tiempo, tamaño de complejos y error de submuestreo. Decide el grado y el corte de escala antes de aumentar n.",
-    "Intercambia un presupuesto con quien haya elegido otra biblioteca. Revisa unidades, memoria máxima disponible y una condición objetiva para detener el cálculo.",
-    "Añade al protocolo una tabla de costos, un límite de recursos y una alternativa que pueda ejecutarse en CPU.",
-    lab="costo",nb="05",prepara="Trae un piloto de tamaño pequeño y una estimación razonada de las necesidades de memoria.")
+sesion("El cálculo que sí cabe",
+    "Si una biblioteca pudiera completar el cálculo en segundos, ¿qué resultado seguiría sin responder la pregunta?",
+    "Cuenta símplices por dimensión y estima memoria. Distingue el tamaño del complejo, el almacenamiento efectivo y el tiempo de reducción. Discute truncamiento y aproximación.",
+    "Mide un caso que quepa con holgura. Compara una submuestra, una escala límite o una construcción de baja dimensión. Expresa qué cambia en la garantía.",
+    "Intercambien presupuestos reales de cómputo y una duda del artículo. Busquen el cálculo más pequeño que podría volver innecesario el más costoso.",
+    "Guarda una comparación reproducible con unidades y señala qué incertidumbre añadiría el ahorro.",
+    lab="costo",
+    nb="05",
+    prepara="No ejecutes el cálculo grande para averiguar si cabe. Usa el simulador primero.")
 
-sesion("Una comparación que puede perderse",
-    "¿Qué resultado real te haría retirar tu afirmación principal?",
-    "Distingue variación de muestreo, ruido de medición, nulo científico y método alternativo. Justifica la unidad de intercambio o de remuestreo.",
-    "Reproduce la conectividad del catálogo del golfo. Muestra al grupo tu primera figura con una alternativa de bajo costo y una perturbación elegida antes de calcular.",
-    "El colega pregunta por una decisión de registro que la figura no revela. Cambien solo esa decisión. Defiende continuar, acotar o abandonar la ventaja topológica.",
-    "Cierra el protocolo con una comparación justa y una figura preliminar. Documenta todo cambio respecto del plan inicial.",
-    lab="golfo",nb="06",entrega="Primera figura y dictamen de viabilidad",prepara="Trae una figura piloto, su código mínimo y el resultado del método alternativo.")
+sesion("La comparación que puede ganar el rival",
+    "Si una línea base reproduce el resultado, ¿qué conocimiento aporta todavía tu análisis?",
+    "Contrasta las fusiones en grado cero con un árbol de expansión mínima. Distingue equivalencia matemática, comparación empírica y ausencia de potencia.",
+    "En el catálogo del golfo, cambia el recorte o el modelo de referencia. Después intenta producir una figura pequeña de tu investigación y una alternativa que compita en condiciones comparables.",
+    "Clínica. ¿Vale la pena continuar con TDA? Prueben un control que contenga precisamente la diferencia que importa al destinatario. Detectar otra señal plantada no basta. Decidan si acotar la pregunta o cambiar el método.",
+    "Reformula el aporte. Si el método barato gana, el problema aplicado sigue abierto a una investigación rigurosa.",
+    lab="golfo",
+    nb="06",
+    prepara="Lleva algo que no esté funcionando o una discrepancia entre figura e interpretación.")
 
-sesion("Altura, niveles y gráficas de Reeb",
-    "¿Cuántas componentes puede tener el corte de un toro por un plano?",
-    "Identifica puntos críticos no degenerados, índice y valores críticos. Construye el cociente de Reeb de la altura horizontal en el toro de revolución.",
-    "Dibuja cada corte antes de mover el plano. Separa componentes del nivel y del subnivel. Repite el razonamiento con altura vertical e identifica la hipótesis que falla.",
-    "Una pareja intenta reconstruir el objeto a partir de la gráfica. La otra señala qué se perdió. Relacionen el cociente con una función pertinente para su proyecto.",
-    "Entrega una gráfica anotada con las cuatro alturas críticas y un ejemplo de información que el cociente descarta.",
-    lab="reeb",nb="07",prepara="Dibuja tres cortes distintos de una cámara de llanta atravesada por un plano.")
+sesion("La observación que incomoda",
+    "¿Borrarías una observación porque acorta una barra? Piensa en un error de captura y en una visita real a un sitio poco registrado.",
+    "En un octágono con centro, calculen el lado y las distancias al segundo vecino. Distingan un corte fijo de una bifiltración del recorrido por grado. Anticipen cuándo aparece un cono.",
+    "Con el simulador y el cuaderno 17, comparen las barras. Una persona propone un filtro y otra cambia un registro central por tres próximos. Pueden usar IA para buscar el mejor argumento contrario.",
+    "Investiga si sabes de dónde vienen los registros raros de tu proyecto. Distingue coincidencia espacial de duplicación. Si la fuente no lo aclara, conserva los dos escenarios y pregunta a quién dejaría fuera cada decisión.",
+    "Reescribe una frase de alcance. Si el problema pide componentes de conjuntos de nivel, sigue la ruta de Reeb. Si pide persistencia en varias escalas, compara cortes y mapas.",
+    lab="densidad",
+    nb="17",
+    prepara="Elige una regla de inclusión que acostumbres aplicar, por ejemplo quitar duplicados.")
 
-sesion("Qué conecta un píxel",
-    "¿Se tocan dos regiones que comparten solamente una esquina?",
-    "Construye filtraciones cúbicas por subniveles y superniveles. Distingue valores asignados a vértices de valores en celdas máximas. Revisa la convención de la biblioteca.",
-    "Pinta, abre y vuelve a cerrar un anillo en la cuadrícula. Calcula Euler a mano. Contrasta la curva de Betti con el diagrama obtenido en GUDHI.",
-    "Interpreta la imagen como material poroso y luego como una red de calles. ¿En qué sentido cambiaría el contacto relevante? Analiza el borde de observación.",
-    "Escribe una especificación de conectividad, polaridad y borde que otra persona pueda implementar sin adivinar.",
-    lab="cubico",nb="07",prepara="Trae una imagen no sensible o usa la matriz sintética del cuaderno.")
+sesion("Quién conecta los píxeles",
+    "En una imagen con contacto por las esquinas, ¿qué significaría permitir el paso? Decídanlo antes de elegir la implementación.",
+    "Contrasta filtraciones por subnivel, tipos de celda, borde y conectividad. Calcula la característica de Euler en un ejemplo plano sin homología de grado dos.",
+    "En una imagen propia, sintética o de la galería comparen dos convenciones de conectividad. Si trabajan con otra clase de datos, estudien su análogo de una relación omitida o añadida.",
+    "Una persona interpreta un componente desde el dominio y otra localiza qué parte de esa interpretación viene de la convención computacional. Revisen el pie de la figura.",
+    "Justifica el borde y la unidad de resolución que necesita entender el lector.",
+    lab="cubico",
+    nb="07",
+    prepara="Puedes usar la imagen de ejemplo sin instalar software.")
 
-sesion("Qué ve Mapper",
-    "¿De cuántas maneras puede desaparecer una rama sin modificar los datos originales?",
-    "Construye una lente, una cubierta del rango y grupos en preimágenes. Distingue la gráfica dibujada del nervio y de una gráfica de Reeb.",
-    "En dos equipos, analiza la misma nube con lentes distintas. Define antes del cálculo qué rama buscarás. Repite variando un solo parámetro por vez.",
-    "Intercambia solo las redes. Solicita miembros de un nodo y revisa su interpretación en las variables originales. Busca una afirmación social que una agrupación visual no sustenta.",
-    "Presenta dos redes compatibles con la misma muestra e identifica una conclusión que resista el cambio de cubierta.",
-    lab="mapper",nb="07",prepara="Elige una función escalar interpretable y una alternativa plausible para el mismo conjunto.")
+sesion("Aprender una técnica cuando hace falta",
+    "¿Qué tendría que explicar una rama para que valiera la pena aprender Mapper? Elijan una pregunta que el grupo todavía no sabe resolver.",
+    "Usa la función altura y el grafo de Reeb como contraste conceptual. En Mapper distingue lente, cubierta, agrupamiento, intersecciones y pertenencia de los registros.",
+    "Elijan una laguna real del proyecto. Ensayen aprender una técnica con IA y una fuente original. Construyan un caso mínimo donde el método cambie la decisión y otro donde sobre.",
+    "Tiempo de proyecto. Intenta usar lo que aprendiste. Si alguien quiere, comparen en qué momento fue más útil el ejemplo pequeño, la fuente original o la IA. Decide qué estudiar después y qué puedes omitir.",
+    "¿En qué orden buscarías hoy una definición, una consecuencia, un contraejemplo y código? Conserva la estrategia que te sirvió.",
+    lab="mapper",
+    nb="07",
+    prepara="Trae una técnica que te intrigue y una pregunta para la que quizá no sea necesaria.")
 
-sesion("Qué queda al resumir barras",
-    "¿Qué información se conserva al promediar diagramas transformados en funciones?",
-    "Deriva los panoramas a partir de funciones triangulares. Compara curvas de Betti, imágenes de persistencia y entropía. Trata por separado intervalos esenciales.",
-    "Construye dos códigos con igual curva de Betti y panoramas distintos. Cambia la resolución de una imagen de persistencia y el peso de barras cortas.",
-    "Cada persona elige y descarta un resumen de su proyecto. Su pareja intenta construir dos entradas que el resumen elegido confunda.",
-    "Documenta unidad, dominio, resolución y una pérdida de información de la representación empleada.",
-    lab="panoramas",nb="08",prepara="Dibuja las funciones triangulares de [0,4) y [2,6). Señala el cruce.")
+sesion("La forma después del resumen",
+    "Si dos grupos comparten una misma persistencia total, ¿qué afirmación sí podría distinguirlos?",
+    "Construye las funciones tienda y el k-ésimo máximo del panorama. Compara una imagen de persistencia, una curva de Betti y una estadística escalar.",
+    "Comparen dos grupos con el mismo panorama medio. Empiecen por una explicación con IA o por un dibujo de seis filas. Reúnan las barras en las mismas unidades y cambien el solapamiento. ¿Qué se perdería también al promediar otra representación aditiva por barra?",
+    "¿Una visita por sitio activo o una por barra? Pregunten a quien usaría una figura qué necesita y ensayen el promedio del producto de dos alturas por sitio. Comparen con el producto de promedios.",
+    "En tu proyecto, piensa qué pregunta quedaría sin respuesta si solo conservases el promedio y qué información hace falta guardar por unidad.",
+    lab="promedios",
+    nb="08",
+    prepara="Puedes partir de una barra de longitud seis y de dos consecutivas de longitud tres.")
 
-sesion("Qué distingue la homología",
-    "Dos redes tienen el mismo espectro de adyacencia. ¿Cómo buscarías una diferencia sin conocer sus etiquetas?",
-    "Compara el grafo de la torre con el de Shrikhande. Distingue datos originales, estadísticos de control y complejos asociados a la distancia de camino mínimo.",
-    "Calcula el espacio de ciclos de cada grafo y el efecto de las caras. Busca después una prueba menos costosa en una sola vecindad. Contrasta con la simulación por grupos.",
-    "Una persona presenta el mejor argumento favorable al TDA. La otra debe proponer un control que no use homología. Cambien de posición sin cambiar la evidencia.",
-    "Resuelve individualmente una variante y define qué comparación hace informativa una victoria topológica.",
-    lab="redes",nb="09",entrega="Ejercicio 4 · Elección de representación",prepara="Lista invariantes de una red que puedas calcular sin enumerar símplices.")
+sesion("Un competidor demasiado sencillo",
+    "¿Si la homología distingue dos redes hace falta calcularla para decidir entre ellas?",
+    "Compara grados, distancias sin etiquetas, espectro de adyacencia y homología de complejos de cliques. Distingue un contraejemplo de un resultado general de predicción.",
+    "Busquen una regla local que también distinga las dos redes. Comparen el acceso a la información y el costo. Cambien el par o el objetivo si una regla fue construida a la medida.",
+    "Apliquen esa crítica al método rival de un compañero. La IA puede proponer la alternativa más fuerte que se le ocurra. Decidan si la comparación sería justa.",
+    "Usa parte del tiempo para ejecutar el rival o demostrar que contesta exactamente la misma pregunta.",
+    lab="redes",
+    nb="09",
+    prepara="Abre un resultado cuyo valor agregado todavía no entiendas.")
 
-sesion("Cuándo confiar en una mejora",
-    "¿Cuántas observaciones independientes tienes si cada instrumento produjo veinte ventanas superpuestas?",
-    "Define partición por grupos, orden temporal, validación anidada y ajuste del preprocesamiento dentro del entrenamiento. Distingue modelos base, topológico e híbrido.",
-    "Detecta la fuga deliberada del cuaderno 09. Revisa en el artículo B el muestreo, el comparador y la validación. Formula una crítica que cambiaría una conclusión.",
-    "Cada autor entrega a un colega una figura piloto y un comando. Durante la ejecución guarda silencio. Registra el primer fallo y pide una objeción científica que pueda cambiar el análisis.",
-    "Entrega la lectura B y un informe que distinga error, entorno e interpretación. Acuerda qué prueba resolverá la objeción antes de la sesión 23.",
-    nb="09",entrega="Análisis del artículo B · Ensayo de reproducción",prepara="Trae el artículo B y un paquete mínimo sin datos privados que pueda procesarse en diez minutos.")
+sesion("Un resultado que otro pueda usar",
+    "¿Cómo cambia la conclusión cuando se predice una estación nueva en vez de otra medición de una estación conocida?",
+    "Rastrea la unidad independiente, la partición, la fuga por ventanas y el ajuste de parámetros. Discute cómo conservar una comparación justa.",
+    "Intercambien una figura o una ejecución pequeña. En cada mesa, quien lee dice qué creía poder hacer con el resultado y examina una explicación alternativa.",
+    "Clínica. El autor utiliza doce minutos en la verificación que considere más informativa. Puede rechazar una sugerencia. Comuniquen qué aprendieron de ese uso, incluso si el análisis sigue abierto.",
+    "Elige una frase que ahora se pueda precisar y una comprobación realista para el siguiente tramo.",
+    nb="09",
+    prepara="Trae lo que se pueda compartir, aunque todavía sea una figura que no sale.")
 
-sesion("De la señal a la nube",
-    "¿Puede un cambio de retardo borrar un ciclo de una señal perfectamente periódica?",
-    "Deriva la transformación bidimensional de una sinusoide. Distingue retardo, dimensión de inmersión, longitud de ventana y paso. Examina las condiciones de una reconstrucción dinámica.",
-    "Compara un cuarto y medio periodo. Añade ruido, permuta el orden y construye un control que conserve dependencia de corto alcance.",
-    "Traza la frontera temporal de entrenamiento. Identifica ventanas que atraviesan el corte y discute si se debe descartar información a ambos lados.",
-    "Entrega un esquema temporal válido o una justificación de por qué tu problema no permite una reconstrucción por retardos.",
-    lab="retardos",nb="10",prepara="Trae una serie sin datos personales o usa la sinusoide de periodo 24.")
+sesion("Un ciclo reconstruido desde el tiempo",
+    "¿El lazo en una nube de retardos pertenece a la señal, al calendario de captura o a la ventana?",
+    "Deriven el comportamiento de una sinusoide con dos coordenadas retardadas. Identifiquen casos degenerados. No presupongan que una serie finita cumple las hipótesis de un teorema de encaje.",
+    "Comparen el simulador, una señal sintética y una serie de Hermosillo. Cambien retardo y ventana. Comparen con un armónico o la autocorrelación.",
+    "Quien conoce los registros propone una alteración del calendario o de la estacionalidad. Construyan un control que conserve la dependencia relevante.",
+    "Si tu pregunta no es temporal, localiza otra decisión de muestreo que pueda inducir estructura. Reserva tiempo para escribir la limitación.",
+    lab="retardos",
+    nb="10",
+    prepara="Elige un ritmo que conozcas o usa la serie pública de temperatura.")
 
-sesion("Qué sigue una trayectoria",
-    "Si dos intervalos tienen los mismos extremos en un instante, ¿cómo sabrías qué característica sobrevivió?",
-    "Define una familia continua de funciones de filtración sobre un complejo fijo. Explica el cambio de orden por transposiciones y el alcance de la continuidad de los diagramas.",
-    "Recorre la familia de los dos cuadrados. Oculta las etiquetas. Compara cruce y retorno en el instante de colisión. Reconstruye después la familia radial del séptimo punto.",
-    "Dos compañeros defienden asignaciones distintas de identidad. Un tercero debe pedir una observación externa que las distinga.",
-    "Escribe una frase válida sobre el movimiento del diagrama y una segunda frase que requeriría seguimiento físico.",
-    lab="vineyards",nb="11",prepara="Traza dos caminos continuos entre los mismos pares de puntos sin etiquetar.")
+sesion("Cuál de los dos ciclos continuó",
+    "Dadas dos historias de diagramas que coinciden en cada instante, ¿qué información adicional necesitarías para seguir la misma entidad?",
+    "Distingue una familia de filtraciones, un vineyard, una sucesión de diagramas y una matriz de conteos. Examina qué permite identificar una correspondencia en un cruce.",
+    "Sigan dos trayectorias etiquetadas, oculten las etiquetas y reconstruyan historias compatibles. Distingan emparejar diagramas de actualizar una filtración con identidad conocida.",
+    "Pidan a otra persona que interprete una animación o una figura de su trabajo. ¿Qué identidad dio por supuesta? Localicen el dato de seguimiento que la haría verificable.",
+    "Refina la leyenda o el procedimiento para indicar exactamente qué se sigue y en qué parte hay ambigüedad.",
+    lab="vineyards",
+    nb="11",
+    prepara="Puedes trabajar con dos trayectorias que se cruzan sin usar datos propios.")
 
-sesion("Escala, tiempo y decisiones finales",
-    "Si cambian tanto las observaciones como la escala, ¿qué inclusiones siguen disponibles?",
-    "Construye una matriz CROCKER. Contrasta conteos de Betti, familias continuas, zigzag con uniones y persistencia multiparamétrica. Explicita los mapas que requiere cada enfoque.",
-    "Compara dos historias con la misma matriz de Betti. Cada autor anticipa un cambio propuesto por el profesor sobre un ejemplo de su proyecto y lo contrasta. Completa la última comparación prevista y registra el costo.",
-    "Un colega defiende la interpretación más conservadora de tu figura. Tú debes decidir qué frase puede quedar en el resumen y qué pregunta sigue abierta.",
-    "Responde a la objeción de la sesión 20. Congela los resultados y la versión del código. Entrega la figura central, la alternativa, la sensibilidad y las limitaciones.",
-    lab="zigzag",nb="16",entrega="Resultados del proyecto individual",prepara="Trae una tabla de resultados vinculada a la versión del código y al protocolo.")
+sesion("Cambian los datos, cambian los mapas",
+    "Si se agregan y eliminan relaciones, ¿qué significa que una característica continúe?",
+    "Contrasta las flechas de un zigzag con dos parámetros crecientes. Distingue las dimensiones de los grupos del rango de los mapas inducidos.",
+    "Con dos complejos y su unión construyan un caso de relevo y uno de continuidad. Conecten con los cortes de densidad. Si su proyecto es estático, exploren una elección de modelo que cambie sus resultados.",
+    "Tiempo de proyecto. Si les sirve, vuelvan a la objeción de la sesión 20 y decidan qué puede sostener la versión actual. Si un control falla, acuerden qué parte rescatar y qué no afirmar.",
+    "Reúne lo que ya puede leer otra persona. Reserva tiempo para discutir el antecedente que más se parece al resultado.",
+    lab="zigzag",
+    nb="16",
+    prepara="Trae una duda de interpretación o una comparación a la que quieras volver.")
 
-sesion("Del resultado a una contribución",
-    "¿Qué oración de tu artículo dejaría de ser cierta si se eliminara la figura principal?",
-    "Distingue contribución, novedad y prioridad. Revisa antecedentes por título, identificador y pasaje. Verifica alcance, índice, cobertura, cuotas y políticas de dos posibles revistas.",
-    "Escribe resumen y pie de figura de forma que alguien pueda auditar denominadores y unidades. Enlaza cada afirmación con un cálculo o una fuente.",
-    "Una pareja revisa a ciegas la ficha de revista. La otra intenta encontrar una condición de exclusión o un antecedente que obligue a acotar la contribución.",
-    "Intercambia un borrador completo y una matriz de afirmaciones con evidencia, alcance y reserva.",
-    nb="12",prepara="Integra lo escrito desde la sesión 06. Reúne la búsqueda fechada de antecedentes, dos revistas candidatas y la respuesta a la objeción de la sesión 20.")
+sesion("El artículo empieza por una frase",
+    "Si tuvieras que retirar la figura más vistosa, ¿qué quedaría del aporte científico?",
+    "Lee el trabajo más cercano disponible y ubica lo que sí demuestra. Distingue mecanismo nuevo, aplicación, comparación y delimitación de una práctica.",
+    "En tiempo protegido de escritura conecta resumen, métodos y resultados. Elige una revista indizada compatible con el alcance, los datos y la política de IA.",
+    "Un colega lee el pasaje que más te sirve revisar. Sin explicaciones previas reconstruye lo que entiende y dónde buscaría su respaldo. Acuerden qué podrá reproducir.",
+    "Facilita una figura, una explicación o un ejemplo permitido. Si el proyecto todavía cambia de rumbo, la consulta se centra en lo que falta para recuperarlo.",
+    nb="12",
+    prepara="Usa el borrador que tengas y la fuente original del antecedente más próximo.")
 
-sesion("Reproducción en un entorno limpio",
-    "¿Cuál es el paso más frágil de tu figura y cómo sabrá otra persona si la reprodujo?",
-    "Asigna revisores en círculo, acuerda tolerancias y verifica qué puede compartirse. Cada persona entrega instrucciones, dependencias y un conjunto autorizado.",
-    "Ejecuta la figura de la persona siguiente sin ayuda del autor. Registra el primer fallo o la diferencia numérica y conserva el entorno. Si faltan permisos, usa un sustituto autorizado y limita el alcance del dictamen.",
-    "Reúnete con el autor, reformula su afirmación y pide cambiar una decisión. Ambos predicen el efecto. Ejecuten el cambio si el presupuesto lo permite.",
-    "Devuelve un dictamen breve con evidencia, una objeción mayor y una recomendación específica. El docente es responsable de evaluar.",
-    nb="12",entrega="Dictamen de reproducción",prepara="Lee el borrador recibido. Prepara una ejecución de hasta 15 minutos, con un comando, semilla y salida de referencia.",
-    minutos=["00–10","10–25","25–75","75–105","105–120"])
+sesion("Lo que se rompe al cambiar de manos",
+    "¿Qué parte de un resultado depende de un conocimiento que solo tiene quien escribió el código?",
+    "Acuerden una tolerancia con unidades y una vía de reproducción autorizada. Separen coincidencia numérica, corrección del procedimiento e interpretación.",
+    "Prueben una ejecución ajena en un entorno limpio o con un ejemplo pequeño. Antes de pedir ayuda localicen el primer punto donde falte información. Nunca intercambien material restringido.",
+    "El colega decide qué puede usar y explica la limitación más importante. El autor puede discrepar. Corrijan juntos un fallo o prueben un supuesto en el tiempo restante.",
+    "Incorpora lo que necesita un lector independiente para rastrear el resultado. Explica cualquier parte que solo se haya probado en un sustituto.",
+    nb="12",
+    prepara="Retoma el intercambio de la sesión 24 o usa el ejemplo de reproducción del curso.")
 
-sesion("Respuesta al dictamen",
-    "¿Qué objeción puede cambiar la conclusión y cuál modifica solo la presentación?",
-    "Resuelve individualmente el caso de transferencia final antes de consultar herramientas. Compara después con el diagnóstico inicial sin alterar ninguno.",
-    "Responde cada comentario con evidencia, localización del cambio o desacuerdo razonado. Revisa contribuciones, licencias, tratamiento de IA y disponibilidad de datos.",
-    "Ensaya la defensa con un cambio de supuesto. Una persona ajena al proyecto explica la conclusión y el autor identifica una posible lectura errónea.",
-    "Entrega el manuscrito congelado, la respuesta al dictamen y el paquete reproducible. Separa la decisión de envío de la evaluación académica.",
-    nb="12",entrega="Manuscrito individual y respuesta a revisión",prepara="Llega con el dictamen leído y un borrador de respuesta. Lleva el diagnóstico de la sesión 01.")
+sesion("Reescribir después del desacuerdo",
+    "Elige una objeción que al principio te pareció equivocada. ¿Qué tendría que ser cierto para que fuera importante?",
+    "Distingan error de cálculo, límite de observación y diferencia legítima de objetivos. Identifiquen qué consecuencia observable los separaría.",
+    "Tiempo de escritura y análisis. Corrijan, repliquen o acoten una afirmación. Si un colega discrepa de cómo quedó formulada su objeción, invítenlo a reformularla.",
+    "Tiempo de proyecto. Decide si conviene pedir más información o si basta razonar con la que tienes. Puedes conversar con otra persona sobre una pregunta parecida y decidir si vale la pena cambiar tu manera de aprender.",
+    "Ajusta la afirmación que sostienes ahora. Si te sirve, recupera en privado una estrategia de aprendizaje que quieras conservar o cambiar.",
+    nb="12",
+    prepara="Trae una frase que todavía te resulte difícil escribir con precisión.")
 
-sesion("Coloquio de investigación I",
-    "¿Qué decisión de modelado tiene mayor influencia sobre la primera mitad de los proyectos?",
-    "Se acuerdan turnos y condiciones equivalentes para las preguntas. Quienes no presentan preparan una pregunta sobre una decisión concreta y su efecto.",
-    "Primera mitad de las defensas del día. Cada autor explica su figura, recibe una perturbación inédita, anticipa el cambio y muestra o razona la comprobación.",
-    "Segunda mitad de las defensas del día. El público distingue objeciones a la matemática, al dato y al uso propuesto. Cada respuesta aclara un límite.",
-    "Cada autor identifica una revisión necesaria antes de un eventual envío. El grupo registra una decisión que ahora tomaría de otra manera.",
-    entrega="Presentación individual · Primer bloque",prepara="Prepara una exposición de siete minutos, la figura en formato estático y una alternativa si no hay conexión.",
-    minutos=["00–04","04–08","08–59","59–110","110–120"])
+sesion("Taller de lectores y autores",
+    "¿Qué frase de tu investigación podría inducir a otra persona a actuar de manera equivocada? Elige una lectura que te ayude.",
+    "Revisen una figura y su leyenda sin el párrafo que la rodea. Diferencien lo que el gráfico muestra de lo que el lector infiere sobre la población.",
+    "En mesas simultáneas, dediquen treinta minutos a las dudas elegidas por sus autores y diez a contrastar un caso con la IA o con otra mesa. Se puede participar por escrito.",
+    "Usen el resto del taller para corregir el análisis o el texto. El profesor circula para atender los obstáculos que requieran matemáticas, cómputo o criterio editorial.",
+    "Elige qué conservar y qué reformular antes de terminar. No hay exposición programada ni preguntas de acreditación.",
+    prepara="Escoge un pasaje que pueda beneficiarse de lectores reales. Puedes usar una reconstrucción sin datos sensibles.")
 
-sesion("Coloquio de investigación II",
-    "¿Qué decisión cambiarías hoy al analizar una nube de datos que acabas de recibir?",
-    "Se confirman los mismos tiempos y criterios. El grupo recupera una pregunta pendiente del primer coloquio y la traduce a otro dominio.",
-    "Primera mitad de las defensas del día. Predice y defiende el efecto de una modificación. Muestra cómo quedaron separados desarrollo y evaluación.",
-    "Segunda mitad de las defensas del día. Delimita el resultado que permanece y qué dato nuevo permitiría avanzar.",
-    "Contrasta la decisión inicial con la final. Cada persona se lleva un dictamen editorial privado y una pregunta que aplicará fuera del curso.",
-    entrega="Presentación individual · Segundo bloque",prepara="Quienes presentan preparan el mismo formato del primer bloque. Los demás llevan una pregunta de transferencia.",
-    minutos=["00–04","04–08","08–59","59–110","110–120"])
+sesion("La afirmación que firmamos",
+    "Volvamos a la primera discusión. ¿Qué pregunta harías hoy a la persona que decidió dónde colocar el sensor?",
+    "Compartan si lo desean un caso en que el TDA resultó indispensable y otro en que una pregunta más sencilla bastó. Respeten la confidencialidad.",
+    "Termina tu investigación en tiempo de taller. Revisa la cadena entre datos, construcción matemática, evidencia, conclusión y límites. Pide una última lectura si la necesitas.",
+    "Comprueba el archivo final y que los materiales autorizados alcancen para sostener el argumento. Aclara contribuciones, referencias, atribuciones, uso de IA y permisos.",
+    "Entrega el proyecto individual terminado en el canal acordado. El envío a una revista es una decisión posterior del autor y requiere las autorizaciones que correspondan.",
+    prepara="Trae tu artículo y el material que permite comprobarlo. Queda tiempo en clase para cerrar y realizar la única entrega.",
+    entrega="Única entrega · Proyecto individual final")
 
 EXTENSIONES=[
     ("Clínica editorial","Verificar requisitos de la revista elegida, rehacer una figura y revisar la carta de presentación."),
@@ -245,7 +290,7 @@ EXTENSIONES=[
     ("Devolver el resultado","Preparar una explicación para quien genera o usa los datos y ensayarla con otra persona sin divulgar material reservado."),
 ]
 
-# Sesiones independientes. Se ofrecen solo si queda tiempo después del coloquio.
+# Sesiones independientes. Se ofrecen solo si queda tiempo después del cierre.
 TALLERES=[]
 
 def ampliar(pregunta, prepara, pasos, registro, recurso, url):

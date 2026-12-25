@@ -16,14 +16,14 @@
 <ol>
 <li>Construirás una filtración y calcularás homología persistente. Podrás justificar qué conservan las barras, los diagramas y sus representaciones funcionales.</li>
 <li>Elegirás métodos para nubes, redes, imágenes y series. Evaluarás estabilidad, costo y límites frente a una solución de referencia.</li>
-<li>Desarrollarás un análisis individual. Otra persona probará la reproducción de tu figura principal y objetará una decisión. Entregarás el manuscrito revisado y lo defenderás.</li>
+<li>Investigarás un problema propio y escribirás un artículo aplicado para una revista indizada. Otra persona podrá intentar reproducir o impugnar tu afirmación.</li>
 </ol>
-<h2>Trabajo en clase</h2>
-<p>En los encuentros de taller se dedican 10 minutos a una predicción, 25 al argumento matemático, 40 a la práctica, 30 al contraste entre personas y 15 a una revisión individual. Las sesiones de reproducción y coloquio tienen tiempos propios.</p>
-<div class="callout"><strong>Para empezar.</strong> Lleva dos problemas de tu interés y un ejemplo de un dato que nunca se registró. La <a href="{{ site }}unidades/01/">primera unidad</a> incluye un diagnóstico de Python, álgebra lineal y probabilidad. Reserva como orientación tres horas semanales de lectura, cómputo y escritura fuera de clase.</div>
-<p class="sm">Consulta el <a href="{{ site }}programa/">programa con tiempos y calendario ajustable</a>. Los días de clase y el aula están por confirmar. La <a href="https://mcd.unison.mx/wp-content/uploads/2020/03/tda.pdf">carta descriptiva de la MCD</a> es la referencia curricular.</p>
+<h2>El grupo como taller de investigación</h2>
+<p>En un encuentro habitual dedicamos 10 minutos a una pregunta, 25 al argumento matemático, 40 a experimentar, 30 a trabajar con colegas y 15 a retomar el artículo. Lo que no haga falta en tu proyecto queda como material de consulta.</p>
+<div class="callout"><strong>Una sola evaluación.</strong> Al terminar la sesión 28 se valora exclusivamente el proyecto individual final. Las consultas, conversaciones, lecturas y simulaciones no producen calificaciones. No hay exámenes.</div>
+<p class="sm">Trae un interés y un dato que normalmente no se registra. Consulta el <a href="{{ site }}programa/">calendario ajustable</a> y la <a href="{{ site }}clinica/">clínica</a>. Los días y el aula están por confirmar.</p>
 {% endcall %}
-{% for start,stop,titulo in [(1,14,"Del registro a la primera figura"),(15,28,"De la interpretación a la defensa")] %}
+{% for start,stop,titulo in [(1,14,"Del registro a la primera figura"),(15,28,"Del filtro al artículo aplicado")] %}
 {% call sheet("Secuencia de trabajo","Encuentros efectivos %02d a %02d"|format(start,stop)) %}
 <h1>{{ titulo }}</h1>
 <div class="schedule">
@@ -36,27 +36,21 @@
   {% endfor %}
 {% endfor %}
 </div>
-<p class="sm">Cada título enlaza a la sesión detallada. Los hitos en azul ayudan a planear el trabajo. Los criterios con puntaje se especifican en las <a href="{{ site }}evaluacion/">rúbricas</a>.</p>
+<p class="sm">Cada título enlaza a la sesión detallada. Los temas en azul sugieren cuándo pedir ayuda. <a href="{{ site }}evaluacion/">Solo se evalúa el proyecto final</a>.</p>
 {% endcall %}
 {% endfor %}
-{% call sheet("Programa del curso","Evidencias del semestre") %}
-<h1>Evaluación y <em>proyecto</em></h1>
-<table>
-<thead><tr><th>Componente</th><th>Entrega</th><th>Valor</th></tr></thead>
-<tbody>
-<tr><th>Ejercicios y tareas</th><td>Cuatro variantes individuales de 5 puntos en las sesiones 05, 08, 12 y 19.</td><td>20 %</td></tr>
-<tr><th>Análisis de artículos</th><td>Una lectura de método y otra aplicada, en las sesiones 10 y 20. Cada una vale 10 puntos.</td><td>20 %</td></tr>
-<tr><th>Resultados individuales</th><td>Figura, tabla, comparación, costo, incertidumbre y prueba de una variante en la sesión 23.</td><td>20 %</td></tr>
-<tr><th>Reporte individual</th><td>Artículo completo, anexos y respuesta al dictamen en la sesión 26.</td><td>20 %</td></tr>
-<tr><th>Presentación formal</th><td>Exposición de siete minutos, una perturbación y defensa en la sesión 27 o 28.</td><td>20 %</td></tr>
-</tbody>
-</table>
+{% call sheet("Programa del curso","Un proyecto de investigación") %}
+<h1>Una <em>sola</em> evaluación</h1>
+<p class="lead">El proyecto individual final representa el 100 % de la calificación. Se presenta como un artículo de investigación aplicada con sus soportes científicos autorizados.</p>
+<h2>Qué hacemos con los avances</h2>
+<p>Usamos los talleres para resolver problemas concretos. Puedes llevar una tabla incompleta, un error o un supuesto que te preocupa. En la siguiente reunión volvemos a la pregunta. El profesor ofrece ayuda y tiempo de trabajo. No hay entregas intermedias ni registro de desempeño.</p>
+<h2>Cómo se lee el artículo</h2>
+<p>Quien lo lee identifica su afirmación central y busca por qué debería creerla. Rastrea de dónde vienen los datos, qué mide la construcción topológica, cómo se comparó con una alternativa y qué limitación cambiaría la decisión. Se juzga el trabajo completo. No se suman calificaciones por apartado.</p>
+<p>Un análisis negativo sólido puede ser una contribución excelente. Explica si el método más sencillo bastó, cuál era el costo de usar topología y qué alcance tiene la comparación.</p>
 <h2>Uso de IA y colaboración</h2>
-<p>Se admite la tutoría, la planeación, la programación y la edición asistidas. Primero formula tu propia predicción. Verifica las sugerencias con un caso independiente, una fuente primaria o una prueba. Trabaja individualmente en las variantes breves de aula y en la primera respuesta de la defensa. Hay alternativas sin cuenta de pago.</p>
-<p>Protege datos y trabajos ajenos. La bitácora personal se guarda en tu equipo. Si una sugerencia cambia un resultado, identifica su origen, la prueba que hiciste y tu decisión.</p>
-<h2>Calendario y contingencias</h2>
-<p>Del 11 de enero al 7 de mayo, sin la semana del 22 al 26 de marzo, según el <a href="https://www.unison.mx/wp-content/uploads/2026/12/CalendarioEscolar2027.pdf">calendario escolar 2027</a>. Una fecha sin clase desplaza las sesiones y sus entregas. Los días no laborables cuentan dentro de la reserva. Si quedan fechas al terminar el encuentro 28, se aprovechan para ampliar el trabajo sin añadir puntos.</p>
-<div class="callout"><strong>Meta editorial.</strong> Cada estudiante adapta el artículo a una revista de alcance e indización comprobados. Un resultado negativo bien sustentado puede obtener el total. El envío requiere una decisión posterior y permisos. No se condiciona la calificación a la aceptación editorial.</div>
-<p><a href="{{ site }}proyecto/">Proyecto y plantillas</a> &nbsp; · &nbsp; <a href="{{ site }}laboratorio/">21 laboratorios</a> &nbsp; · &nbsp; <a href="{{ site }}recursos/">16 cuadernos y lecturas</a> &nbsp; · &nbsp; <a href="{{ site }}bitacora/">Bitácora</a></p>
+<p>Se admite tutoría, planeación, programación y ayuda con los análisis. Comprueba lo que firmes. Adapta la escritura a las reglas editoriales. Protege datos y manuscritos. La bitácora es privada y no se entrega. Hay alternativas sin suscripción.</p>
+<div class="callout"><strong>Meta editorial.</strong> Ajusta tu trabajo a una revista indizada pertinente. Someterlo, pagar o lograr aceptación no forma parte de la evaluación.</div>
+<p class="sm">Las suspensiones desplazan los encuentros efectivos y la única entrega. El <a href="{{ site }}programa/#calendario">planificador</a> permite ensayar fechas. Los talleres opcionales posteriores no cambian el resultado.</p>
+<p><a href="{{ site }}proyecto/">Proyecto</a> &nbsp; · &nbsp; <a href="{{ site }}laboratorio/">Laboratorios</a> &nbsp; · &nbsp; <a href="{{ site }}recursos/">Cuadernos y lecturas</a> &nbsp; · &nbsp; <a href="{{ site }}bitacora/">Bitácora</a></p>
 {% endcall %}
 {% endblock %}

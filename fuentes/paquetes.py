@@ -77,7 +77,7 @@ Consulta los tres archivos de procedencia para las atribuciones, versiones y lí
 
 """
     intro+="".join(f"- {b.id}. {b.title} · unidad {b.unit}\n" for b in BOOKS.values())
-    intro+="\nLos cuadernos 13 a 16 son ampliaciones opcionales.\n"
+    intro+="\nLos 17 cuadernos se consultan según el problema. El 17 explora filtraciones por escala y densidad. No se entregan prácticas por separado.\n"
     package("laboratorios-tda",{
         "LEEME.md":intro.encode("utf-8"),"requirements.txt":ROOT/"requirements.txt",
         "bitacora.md":M/"bitacora.md",

@@ -44,12 +44,12 @@ html{font-size:11.3pt}
 .prompt p{font-size:11.35pt;line-height:1.35;font-weight:540}
 .qr{display:block;width:92px;flex:none}
 .qr svg{display:block;width:100%}
-.exam .task{display:grid;grid-template-columns:31px 1fr;margin-top:11px;padding-top:11px;border-top:1px solid var(--line)}
-.exam .task:first-child{margin-top:0}
+.exchange .task{display:grid;grid-template-columns:31px 1fr;margin-top:11px;padding-top:11px;border-top:1px solid var(--line)}
+.exchange .task:first-child{margin-top:0}
 .ask{font-weight:635;color:var(--ink);line-height:1.33}
 .task .idx{margin-top:2px}
-.exam ol{margin:7px 0 0;padding-left:24px}
-.exam li+li{margin-top:2px}
+.exchange ol{margin:7px 0 0;padding-left:24px}
+.exchange li+li{margin-top:2px}
 .keys{display:grid;gap:21px;min-height:0;font-size:11.35pt;line-height:1.39}
 .key h2{font-size:20pt;margin:6px 0 9px}
 .solution{display:grid;grid-template-columns:60px 1fr;padding:10px 0;border-top:1px solid var(--line)}

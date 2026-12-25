@@ -10,11 +10,6 @@
     <a class="btn quiet" href="{{ secondary[0] }}">{{ secondary[1] }} {{ icon(secondary[2]) }}</a>
   </div>
 </header>
-{% if current=="evaluacion" %}
-<div class="weights" aria-label="Componentes de la calificación">
-{% for id,name in weights %}<a href="#{{ id }}"><strong>20<span> %</span></strong><span>{{ name }} {{ icon("down") }}</span></a>{% endfor %}
-</div>
-{% endif %}
 <div class="read-layout">
   <nav class="aside stick" aria-label="En esta página">
     <p class="eyebrow"><i></i> En esta página</p>
@@ -50,11 +45,6 @@
         {% for req in checklist %}<label><input type="checkbox" autocomplete="off"> <span>{{ req }}</span></label>{% endfor %}
         <div class="links"><button class="btn ghost" id="listdownload" type="button">Guardar mi revisión {{ icon("save") }}</button><button type="button" id="listreset">Reiniciar {{ icon("reset") }}</button></div>
         <p class="small">La lista solo permanece abierta en esta página. Descárgala si quieres conservarla. No se envía ni se califica.</p>
-      </div>
-      {% elif section.id in rubrics %}
-      <div class="tablebox" tabindex="0" role="region" aria-label="Criterios de {{ section.name }}">
-        <table><thead><tr><th>Criterio</th><th>Evidencia para el máximo</th><th>Pts.</th></tr></thead>
-        <tbody>{% for criterio,comentario,puntos in rubrics[section.id] %}<tr><th scope="row">{{ criterio }}</th><td>{{ comentario }}</td><td>{{ puntos }}</td></tr>{% endfor %}</tbody></table>
       </div>
       {% endif %}
     </section>

@@ -4,7 +4,7 @@ Escribe la decisión que cambiaría al obtener tu resultado. Después formula un
 
 > En los datos de ___, obtenidos mediante ___, quiero averiguar si ___ se conserva al cambiar ___. Frente a ___, usar TDA estaría justificado si ___. Retiraría esa conclusión si ___.
 
-Lleva dos posibilidades a la sesión 03. Para cada una presenta una unidad de observación de ejemplo, una figura esbozada a mano, un antecedente pertinente, la persona que entiende el registro y una alternativa que puedas ejecutar con CPU. Pide a un compañero que explique por qué descartaría tu opción favorita. Antes de defenderla resume su argumento.
+Si ya tienes una idea, aprovecha la sesión 03 para explorarla. Una duda, un boceto o incluso un conjunto de datos al que te gustaría acceder bastan. Si todavía buscas un problema, usa uno de los ejemplos de esta página. Decide si prefieres trabajar en privado o preguntar a alguien qué uso daría a tu investigación.
 
 **Alcance sugerido.** Una pregunta principal, un análisis topológico justificado, una alternativa competitiva, una perturbación que afecte la interpretación y una figura central reproducible. Esta delimitación deja tiempo para consultar antecedentes, revisar errores y completar el artículo. Agrega una segunda técnica solo si responde una pregunta que la primera deja abierta.
 
@@ -24,24 +24,24 @@ En la consulta del 25 de diciembre de 2026, la primera revista exige declarar he
 
 </details>
 
-En el [protocolo](../materiales/proyecto-tda.zip) conserva la fecha, el uso previsto y cualquier límite. En la sesión 14 contrasta dos revistas de tu campo. Completa las [fichas editoriales](#revista) en la 24. Elegir una revista es parte de la investigación.
+Puedes usar el [protocolo](../materiales/proyecto-tda.zip) para guardar los límites de uso. Entre la primera comparación de métodos y la escritura del artículo conviene consultar las [políticas de las revistas](#revista). Estas notas son para ti.
 
-## hitos | Cuándo se toma cada decisión
+## hitos | Cómo vamos a trabajar en tu investigación
 
-| Sesión | Decisión y material que se reutiliza |
-|---|---|
-| [03](../programa/index.html#s03) | Elige problema, fuente de respaldo y dos lecturas. Acuerda cómo usarás la IA y abre la introducción con una discrepancia que valga la pena investigar. |
-| [06](../programa/index.html#s06) | Confirma acceso, permisos y una muestra. Completa la ficha de datos. Si el acceso sigue pendiente, activa el respaldo y acota la pregunta. |
-| [10](../programa/index.html#s10) | Entrega lectura A. Fecha un protocolo antes de evaluar el conjunto reservado. Escribe la primera versión de métodos. |
-| [14](../programa/index.html#s14) | Compara una figura piloto con una alternativa. Elige continuar, acotar o cambiar. Identifica dos revistas plausibles y el antecedente más cercano. |
-| [20](../programa/index.html#s20) | Entrega lectura B. Intercambia una ejecución de diez minutos y recibe una objeción que pueda cambiar el análisis. Acuerda una comprobación antes de cerrar resultados. |
-| [23](../programa/index.html#s23) | Responde a la objeción. Congela y entrega resultados, código, tabla, costo, incertidumbre y límites. Guarda por separado cualquier exploración posterior. |
-| [24](../programa/index.html#s24) | Completa el primer manuscrito con lo que ya escribiste. Intercambia el borrador y la objeción principal. Verifica las dos fichas editoriales y elige la revista objetivo. |
-| [25](../programa/index.html#s25) | Reproduce una figura de otra persona sin su ayuda y devuelve un dictamen. Recibe el tuyo. |
-| [26](../programa/index.html#s26) | Entrega el artículo revisado, respuesta, anexos y paquete reproducible. |
-| [27–28](../programa/index.html#s27) | Defiende una figura bajo un cambio de supuesto. Decide qué falta antes de proponer el envío. |
+**Solo se evalúa el proyecto al final.** Cada encuentro te presta ideas o tiempo para resolver una dificultad de tu investigación. En las [clínicas](../clinica/index.html) discutimos el problema que tengas, aunque hayas cambiado de tema o una ejecución todavía falle. Las fechas de esta tabla orientan las conversaciones. No fijan cortes, minientregas ni un ritmo idéntico para todos.
 
-Los números corresponden a encuentros que sí tuvieron lugar. Las [rúbricas](../evaluacion/index.html) indican qué se puntúa. Los avances se convierten en secciones del manuscrito. Evita redactar informes nuevos para repetir información ya entregada.
+| Cuándo vale la pena conversar | Una pregunta útil | Qué podemos hacer en la misma reunión |
+|---|---|---|
+| [01 a 03](../programa/index.html#s01) | ¿Quién necesita una decisión y qué se registró realmente? | Intentar dos explicaciones compatibles y elegir una observación que las separe. |
+| [04 a 06](../programa/index.html#s04) | ¿Qué cambia si la distancia significa otra cosa? | Dibujar una muestra mínima y consultar el origen de un dato. Acordar respaldo si el acceso falla. |
+| [07 a 10](../programa/index.html#s07) | ¿Qué mapa o clase sostiene tu interpretación? | Reconstruir un ejemplo a mano y probar el código con una situación conocida. |
+| [11 a 14](../programa/index.html#s11) | ¿Qué competidor podría ganar? | Estimar el costo, acordar una comparación justa y examinar una figura piloto. |
+| [15 a 20](../programa/index.html#s15) | ¿Qué eliminación o transformación cambia la conclusión? | Dar tiempo de máquina o de pizarrón a la explicación rival de un compañero. |
+| [21 a 23](../programa/index.html#s21) | ¿El cambio corresponde al fenómeno, al muestreo o a la representación? | Comparar ventanas o filtraciones y acotar el resultado. |
+| [24 a 27](../programa/index.html#s24) | ¿Qué entendería alguien que no estuvo en el análisis? | Leer, intentar una reproducción y reescribir juntos una leyenda que induzca a error. |
+| [28](../programa/index.html#s28) | ¿Qué afirmación puedes firmar? | Concluir el artículo y hacer la única entrega del semestre. |
+
+Si un problema requiere desde el primer día una técnica de las últimas unidades, empieza por ese recurso. El profesor puede abrir una sesión de trabajo con tu pregunta sin exponer datos reservados. Un proyecto inviable a tiempo puede reducir su alcance o cambiar a datos de respaldo.
 
 ## rutas | Seis preguntas de partida
 
@@ -99,7 +99,7 @@ Si dos personas eligen la misma fuente, acuerden por escrito preguntas, comparac
 
 ## protocolo | Antes de mirar la respuesta
 
-Descarga las [plantillas editables](../materiales/proyecto-tda.zip). Completa el protocolo y conserva una versión fechada. Las modificaciones posteriores son parte del trabajo científico. Registra qué motivó cada cambio y si ya conocías el resultado al decidirlo.
+Si te son útiles, usa las [plantillas editables](../materiales/proyecto-tda.zip). Puedes conservar una versión fechada. Las modificaciones posteriores son parte del trabajo científico. Registra qué motivó cada cambio y si ya conocías el resultado al decidirlo.
 
 - **Diseño.** Define la población o dominio, unidad observada, unidad de réplica y criterio de exclusión. Señala quién controla el instrumento o registro y qué información queda fuera.
 - **Datos.** Documenta procedencia, versión, transformaciones, licencia o permisos y acceso autorizado. Declara quién puede ver los datos y bajo qué condiciones. No publiques datos ni código restringido.
@@ -110,14 +110,16 @@ Descarga las [plantillas editables](../materiales/proyecto-tda.zip). Completa el
 
 **Si los datos son restringidos**, acuerda desde la sesión 06 qué puede revisar el profesor y qué verá un colega. Una matriz de distancias también puede revelar geometría confidencial. Entrega a este último un ejemplo sintético autorizado con la misma interfaz y un resultado verificable. La prueba sintética verifica el procedimiento, con alcance limitado. Si la afirmación central no puede ser examinada en ningún entorno autorizado, cambia al respaldo.
 
-## revision | Reproducir una figura ajena
+## revision | Reproducir una figura con un colega
 
-En la sesión 20 ensaya una ejecución de diez minutos. Cada colega entrega una objeción que, si se confirma, exigiría cambiar una afirmación central. En la 23 responde con una comprobación. En la 24 comparte el borrador para revisar si la respuesta se plasmó en el texto. En la revisión de la sesión 25 el paquete mínimo debe producir la figura o una comprobación representativa en no más de quince minutos de cómputo. Los experimentos completos pueden durar más. Documenta qué parte cubre la prueba rápida y cómo se obtuvieron los resultados completos.
+En la sesión 20 se abre un espacio para que otra persona intente usar una figura o un cálculo tuyo. En las sesiones 24 y 25 puedes repetir el intercambio con el borrador. Si no hay código compartible, trabaja con un ejemplo sintético o una demostración. Intenta que el ejemplo pequeño se pueda ejecutar en quince minutos de taller. Los experimentos completos pueden durar más.
 
-1. **Quien entrega** proporciona instrucciones de instalación, dependencias, semilla, datos permitidos, un comando y una tabla de referencia con tolerancias. Elimina secretos y rutas personales. Indica la versión exacta y el uso de IA.
+Una posibilidad, si quieren intentar la reproducción juntos, es la siguiente.
+
+1. **Quien comparte** proporciona instrucciones de instalación, dependencias, semilla, datos permitidos, un comando y una tabla de referencia con tolerancias. Elimina secretos y rutas personales. Indica la versión exacta y el uso de IA.
 2. **Quien revisa** inspecciona el código, trabaja en un entorno aislado autorizado y ejecuta sin que el autor le dicte los pasos. Si faltan permisos o no puede ejecutar algo con seguridad, documenta el límite y usa el sustituto acordado.
 3. **Ambas personas** señalan la primera discrepancia y distinguen entorno, error del cálculo y diferencia científica. Cada una predice qué cambiaría al modificar una sola decisión. Comprueban el caso si cabe en el presupuesto.
-4. **El dictamen** incluye la afirmación reconstruida, qué se reprodujo, una objeción mayor con evidencia y una prueba que podría resolverla. La persona autora responde punto por punto y localiza cada corrección o desacuerdo.
+4. **La conversación** puede terminar con una idea que ayude al artículo. Si el autor desea una lectura más detallada, puede pedirla y acordar con la otra persona hasta dónde llegar. Un comentario oral o un dibujo también pueden ser útiles.
 
 La reproducción con los mismos datos permite contrastar el cálculo. Una investigación con mediciones nuevas puede poner a prueba si el resultado se sostiene en otra muestra. Indica en qué sentido hablas de réplica. Hay un [ejemplo autocontenido en el cuaderno 12](../recursos/index.html#cuaderno12).
 
@@ -158,8 +160,8 @@ El estado del índice corresponde a esa edición. Las [reglas de escritura](#esc
 
 </details>
 
-El dictamen académico puede recomendar **preparar el envío**, **revisar y volver a evaluar** o **posponer por evidencia o permisos insuficientes**. La publicación requiere una decisión posterior de las personas responsables y el proceso de evaluación de la revista.
+La orientación editorial puede ser **preparar el envío**, **revisar el artículo** o **posponer por evidencia o permisos insuficientes**. La publicación requiere una decisión posterior de las personas responsables y el proceso de evaluación de la revista.
 
-## entrega | Expediente de entrega
+## entrega | Un único proyecto al cierre
 
-Usa el canal académico acordado. Este sitio no recopila entregas. Conserva una versión congelada del PDF y del archivo editable, los anexos metodológicos, los comprobantes de los cálculos permitidos y la respuesta al dictamen. Si algún archivo debe permanecer restringido, documenta el procedimiento autorizado de acceso. No lo adjuntes al repositorio público del curso.
+Comparte el artículo y sus materiales autorizados como una sola investigación por el canal académico acordado. Este sitio no recopila entregas. Conserva una versión congelada del PDF y del archivo editable, los anexos metodológicos, y el material mínimo para comprobar los cálculos que puedas compartir. Los borradores, los dictámenes de colegas y la bitácora son ayudas de trabajo. Si algún archivo debe permanecer restringido, documenta el procedimiento autorizado de acceso. No lo adjuntes al repositorio público del curso.

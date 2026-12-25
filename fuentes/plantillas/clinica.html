@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="wrap clinic">
+<header class="pagehead">
+  <p class="eyebrow"><i></i> Taller de investigación &nbsp;/&nbsp; En parejas o tríos</p>
+  <h1>Clínica de <em>proyectos</em></h1>
+  <p class="lede">Trae una decisión que todavía puedas cambiar. Escucha para qué la usaría alguien más, antes de explicarle tu resultado. Invierte doce minutos de tu investigación en lo que tú elijas y, si quieres, cuéntale qué ocurrió.</p>
+</header>
+<section class="clinic-intro">
+  <div><h2>Una mesa, varias investigaciones</h2><p>Elige si prefieres trabajar a solas, en pareja o en trío. Pueden reunirse por cercanía o sorteo, sin clasificar a nadie como experto. En cada mesa den a cada proyecto el mismo tiempo. Se puede conversar, escribir, dibujar o usar IA en cualquier momento. El ritmo es orientativo. Si el problema requiere más tiempo, deténganse donde convenga.</p></div>
+  <div><h2>Sin entrega ni registro docente</h2><p>Escribir aquí es opcional. Esta pestaña no envía ni guarda datos al cerrarse. No anotes nombres ni información restringida. Si prefieres, usa un ejemplo público. <a href="../materiales/clinica.md" download>Versión en papel o texto</a>.</p></div>
+</section>
+<section class="workspace" id="mesa" aria-label="Mesa de trabajo">
+<div class="route">
+  <label for="scenario">Un ejemplo para conversar</label>
+  <select id="scenario">
+    <option value="own">Mi propia pregunta</option>
+    <option value="sensor">Filtrar un registro central</option>
+    <option value="temps">Generalizar a otra estación</option>
+    <option value="means">Decidir con un panorama medio</option>
+    <option value="graph">Pagar por calcular persistencia</option>
+  </select>
+  <nav aria-label="Momentos de la consulta" id="tracks"></nav>
+  <p class="clinic-fine">La conversación basta. Avanza, regresa o salta un paso sin rellenar nada.</p>
+</div>
+<div class="desk" id="desk" hidden>
+  <div class="counter"><span class="mono" id="count"></span><span id="time"></span></div>
+  <h2 id="ask" tabindex="-1"></h2>
+  <p id="bodyStep"></p>
+  <div id="example" hidden></div>
+  <label for="memo" id="memoLabel"></label>
+  <textarea id="memo" rows="4" maxlength="2400" autocomplete="off" spellcheck="true"></textarea>
+  <div class="actions">
+    <button id="back" class="btn ghost" type="button">Anterior</button>
+    <button id="forward" class="btn primary" type="button">Siguiente {{ icon("right") }}</button>
+    <button id="slip" class="btn ghost" type="button">Guardar solo la pregunta {{ icon("save") }}</button>
+  </div>
+  <p class="clinic-fine" id="meta"></p>
+</div>
+<noscript><p>Trabaja con la <a href="../materiales/clinica.md">guía de los cinco momentos</a> sin JavaScript. Puedes usarla oralmente.</p></noscript>
+</section>
+<div class="folder">
+  <div><h2>Para tu investigación</h2><p>Guarda únicamente lo que quieras retomar. Si después reutilizas una explicación, reconoce la contribución de tu colega y acuerda cómo atribuirla.</p></div>
+  <div class="actions">
+    <button id="own" class="btn ghost" type="button">Guardar notas privadas {{ icon("save") }}</button>
+    <button id="clear" class="btn ghost" type="button">Vaciar mi mesa</button>
+  </div>
+  <p id="say" role="status"></p>
+</div>
+<section class="prose approach" id="borrador">
+<h2>¿Todavía no hay resultados?</h2>
+<p>Si basta con una frase, empieza por quién usaría el resultado y para qué. Otra posibilidad es esbozar dos versiones incompatibles de la conclusión que te gustaría poder escribir. Puedes pedirle a un asistente el argumento más fuerte a favor de cada una. En el lugar de todo dato desconocido escribe "por comprobar". No inventes cifras, citas ni observaciones. Conserva tu texto en privado.</p>
+<blockquote><p>"Con los datos disponibles, ¿qué resultado distinguiría estas explicaciones? Sugiere el cálculo más pequeño que podría cambiar la decisión y di en qué caso fallaría. Separa supuestos, implicaciones y evidencia que todavía falta."</p></blockquote>
+<p>Invita a una persona a utilizar tu propuesta en sus condiciones reales. Tiene derecho a decir que ninguna opción le sirve. Si tu pregunta no se puede resolver con esa información, pueden invertir el tiempo en precisar qué se ignora y en qué afirmación más estrecha sí se sostiene.</p>
+<h2>Un uso que cambia la pregunta</h2>
+<p>En el <a href="../laboratorio/promedios/index.html">laboratorio de panoramas medios</a>, dos grupos tienen las mismas medias. Un colega quiere presupuestar una intervención por barra. Otro necesita visitar una sola vez cada sitio con actividad. ¿Qué cifras necesita cada uno? Pregunta a alguien del grupo qué uso le daría a una figura tuya y si la descripción de sus necesidades que escribiste le parece fiel.</p>
+<h2>Volver a una idea</h2>
+<p>Cuando te vuelva a ocurrir algo parecido, recupera una decisión de la <a href="../bitacora/index.html">bitácora privada</a>. ¿Qué notaste esta vez antes de pedir ayuda? ¿Qué idea de otra persona estabas usando sin darte cuenta? ¿En qué problema sería irresponsable repetir la misma regla? No se recoge esta reflexión.</p>
+</section>
+<nav class="paging" aria-label="Más recursos"><a href="../laboratorio/densidad/index.html">{{ icon("left") }} Probar el filtro</a><a href="../proyecto/index.html">Volver al artículo {{ icon("right") }}</a></nav>
+</div>
+{% endblock %}

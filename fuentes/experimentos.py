@@ -262,3 +262,46 @@ La subida en $s=1$ da $[2,4)$ en el primer caso y $[2,3),[3,4)$ en el segundo. A
 **Cuando todas las rutas coinciden.** Usa las primeras dos escenas del [laboratorio de zigzag](../zigzag/index.html), sin completar la unión. Para cada escena construye una cuadrícula de dos por dos con los ocho vértices aislados en el mínimo, $X$ y $Y$ en las esquinas intermedias y $U$ en el máximo. Se trata de una bifiltración porque todas las flechas son inclusiones. En grado uno los dos recorridos maximales tienen dimensiones $0,1,2$, con una inyección de rango uno al final. Las barras de las restricciones a todas las cadenas son iguales en las dos historias.
 
 Sin embargo, la intersección de las imágenes en $H_1(U)$ tiene dimensión uno en la primera y cero en la segunda. Un isomorfismo de módulos preservaría esa dimensión porque conmutaría con ambas flechas. Se obtienen dos módulos no isomorfos con el mismo invariante de rango.""")
+
+lab("densidad","densidad","17",
+    "Ocho puntos rodean un registro central. Con tu colega fija una regla de exclusión antes de saber si el punto aislado es una falla o una medición que casi nadie hizo.",
+    r"""En el octágono de radio uno, el lado mide $a=\sqrt{2-\sqrt 2}$. Para cada punto $x$, calcula $\rho_k(x)$, la distancia a su vecino número $k$ sin contarse a sí mismo, **en la muestra completa**. Definimos
+$$K(s,t)=\operatorname{Rips}_s\{x:\rho_k(x)\le t\}.$$
+Al aumentar $s$ o $t$ solo se añaden símplices. Este es un ejemplo de bifiltración. El corte fijo conserva la misma selección al aumentar el diámetro. La diagonal $t=s$ conserva un punto si tiene al menos $k$ vecinos a distancia a lo sumo $s$ en la nube completa. No se recalculan los grados después de retirar vértices.
+
+Despliega la gráfica de dos parámetros. Una región azul indica $H_1\ne 0$ en esa celda. Para saber si una clase sobrevive entre dos celdas hacen falta los mapas. Los intervalos se calculan sobre $\mathbb F_2$, con complejos cerrados y las distancias redondeadas a diez decimales para tratar los empates. El dibujo muestra el 2-esqueleto. Al cruzarse dos aristas no crean un vértice.""",
+    r"""Con $k=2$, $t=0.85$ y $s=1.15$, una persona decide si apartaría el registro central y cuál sería el costo de equivocarse. La otra elige una de dos situaciones. O el equipo duplicó eventos durante una falla o el centro es la única visita de una brigada. En ambos casos pide la prueba de procedencia que aceptarías antes de borrar nada.
+
+Pulsa "Probar tres" sin corregir la regla. ¿Podrías separar los ocho puntos exteriores y los tres interiores con otro corte del mismo tipo? Escribe qué afirmación de tu artículo seguiría siendo cierta si el registro central fuese válido.""",
+    r"""Con un solo centro, los ocho vértices tienen $\rho_2=a\approx0.7654$ y el centro tiene $\rho_2=1$. El corte fijo lo aparta. La barra del octágono es $[a,\sqrt{2+\sqrt2})$. Sin filtro el centro forma un cono desde uno. En la diagonal de grado dos el centro entra justo en uno y el intervalo vuelve a ser $[a,1)$.
+
+Los tres nuevos puntos forman un triángulo de radio circunscrito $0.04$. Su segunda distancia es $0.04\sqrt3<a$. Un subnivel que conserve el octágono retendrá también los tres puntos. En $s=1.15$ cada uno de ellos se une a todos los demás. No queda $H_1$. La geometría no certifica una falla del instrumento. Hace falta un registro independiente. El [cuaderno 17](../../cuadernos/17-densidad.ipynb) incluye la prueba de los extremos y una comparación de costos.""")
+
+lab("promedios","promedios","08",
+    "Tienes recursos para revisar unidades con al menos una barra. ¿Puedes decidir cuántas son viendo únicamente el panorama medio? Pregunta a otra persona qué elegiría contar antes de abrir la gráfica.",
+    r"""Cada grupo consta de seis unidades, con diagramas sintéticos. En A tres tienen una barra $I=[0,2)$ y las otras tres una barra $J=[d,d+2)$. En B hay $h$ unidades con las dos, $h$ sin barras y $3-h$ con cada una por separado. Una barra en el mismo intervalo cuenta por su multiplicidad.
+
+Con $u$ y $v$ las respectivas tiendas, en A el promedio de la primera capa es $(u+v)/2$ y la segunda es cero. En B,
+$$\bar\lambda_1=\frac{u+v}{2}-\frac h6\min(u,v),\qquad
+\bar\lambda_2=\frac h6\min(u,v).$$
+Para $d\ge2$, el mínimo es siempre cero. Todos los panoramas medios son iguales aunque $h$ cambie. El máximo de la diferencia absoluta en cada una de las dos primeras capas es $(h/6)\max(0,1-d/2)$. La gráfica se construye en los puntos de quiebre, sin depender de una cuadrícula de muestreo.""",
+    r"""Una persona elige para qué usará la media. La otra puede empezar por dibujar las filas o pedir a una IA la explicación más convincente para usar esa media. Activen "Mostrar solo los panoramas medios" y consideren qué información necesitaría realmente la decisión. Descubran el reparto y cambien el solapamiento.
+
+¿En qué momento confundieron conocer una definición con saber cuándo usarla? Compartan una estrategia que llevarían a un proyecto propio. No se recogen respuestas.""",
+    r"""Para $h=3$ y $d=4$, todas las unidades de A tienen alguna barra y solo tres de B la tienen. El número total de barras es seis en ambos grupos. En B hay tres unidades con dos barras y en A ninguna. Con $d=1$ la diferencia máxima de las medias de la primera capa es $1/4$. La segunda capa revela la coexistencia. Una regla para contar equipos con señales debe conservar las unidades y una definición de señal justificada. Los intervalos de este ejemplo no describen equipos reales.""")
+
+lab("agenda","agenda","02",
+    "¿Puedes usar tres recursos a la vez si cada pareja coincide noventa segundos? Decide qué perderías si tuvieras que separar el mapa, el cálculo y la elección de una ruta.",
+    r"""Cada columna representa un tramo de $90$ segundos. En P se abren $AB, AC, BC, \varnothing$. En Q se abren $A,B,C,ABC$. Para cada conjunto no vacío de tareas $S$ contamos los tramos donde todas están disponibles, $c(S)$. Definimos
+$$K_q=\{S\ne\varnothing:c(S)\ge q\} \cup \{\varnothing\}.$$
+Tomamos como vértices activos las tareas que satisfacen el umbral. Toda subcara no vacía $T\subset S$ tiene $c(T)\ge c(S)$. Al **disminuir** $q$ obtenemos una filtración creciente.
+
+En $q=1$ cada par coincide en un tramo. En P el contorno no tiene relleno. En Q hay una cara y su borde. Completar cliques añade la cara en ambos grafos. Esa regla es apropiada para Rips. Si se desea afirmar simultaneidad, requiere una justificación adicional.""",
+    r"""**Una mesa de veinte minutos.** Tomen cuatro para comparar P y Q. Dediquen otros cuatro a elegir qué caso quieren resolver y qué agenda les serviría. Pueden pedir a la IA una solución desde el comienzo. Una variante consiste en probar las dos agendas en mesas simultáneas y comparar lo que cada una permitió hacer.
+
+**Ejemplo.** Una persona necesita elegir entre dos rutas con una conexión incierta. Con A se consulta el [plano](../pasillos/index.html), con B se calcula el recorrido y con C se discute qué dato falta para recomendarlo. Pueden usar cualquier pregunta del grupo. Durante seis minutos la mesa común ofrece los recursos abiertos en cada tramo. No hace falta votar, dar nombres ni registrar preferencias. Cualquiera puede trabajar por su cuenta o pedir detener el reloj.
+
+**Últimos seis minutos.** ¿Para qué bastaron las parejas? ¿Qué se perdió al elegir? Si un argumento interesante se queda sin tiempo, terminen el reloj y continúen. El temporizador es opcional. El selector del mínimo y la construcción de cliques solo cambian el análisis de la agenda.""",
+    r"""Sea $x$ el número de tramos con las tres tareas abiertas. Al haber solo un tramo por par, $x$ es cero o uno y hay $1-x$ tramos exclusivos de cada par. Cada tarea está presente en dos tramos, de los cuales $2(1-x)+x$ son compartidos. Aparece, por tanto, $x$ veces a solas. Hay $1-x$ pausas. Salvo reordenar, P y Q son las únicas agendas de cuatro tramos con esos totales.
+
+Antes de añadir caras, $\beta_1(K_1)$ vale uno en P y cero en Q sobre cualquier campo. Para $q=2$ hay tres vértices aislados en ambas. Mirar únicamente el grafo al nivel uno no permite decidir cuál es la agenda. La utilidad de una pausa o de una discusión conjunta la decide quien va a usar el tiempo.""")

@@ -60,9 +60,11 @@ def main():
         ids = [node["id"] for node in soup.select("[id]")]
         assert len(ids) == len(set(ids)), name
         assert len(soup.select("span.katex")) == len(soup.find_all("math")), name
-        for quiz in soup.select("form.quiz"):
-            assert len(quiz.select("input[value='1']")) == 1
-            assert len(quiz.select("input[data-why]")) == 3
+        assert not soup.select("form.quiz, #verifica input, #verifica button")
+        if soup.select_one("section#verifica"):
+            assert len(soup.select("#verifica article.conversation")) == 4, name
+            for group in soup.select("#verifica article.conversation"):
+                assert len(group.select("details > summary + p")) == 3, name
         pages[name] = set(ids)
         html[name] = soup
     sitemap = ElementTree.parse(P/"sitemap.xml")
@@ -96,7 +98,7 @@ def main():
         assert not any(cell.outputs or cell.execution_count for cell in data.cells if cell.cell_type == "code")
     for f in P.rglob("*.pdf"):
         doc = PdfReader(f)
-        assert len(doc.pages)==(56 if f.name=="apuntes.pdf" else 4)
+        assert len(doc.pages)==(58 if f.name=="apuntes.pdf" else 4)
         for page in doc.pages:
             assert page.extract_text().strip()
             for ann in page.get("/Annots",[]):

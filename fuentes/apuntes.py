@@ -24,7 +24,7 @@ PAIRS = {
     "distancia": ("pasillos","hall","Un camino continuo de cinco tramos de A a D."),
     "escalas": ("golfo","map curve","Catálogo de 158 eventos de ComCat y curva de componentes en el plano."),
     "entrada": ("cabeceras","sites shares","Sonora, 72 cabeceras. INEGI, datos de población de 2020."),
-    "caras": ("cech","cech rips","Mismas tres aristas, dos decisiones sobre la cara."),
+    "caras": ("agenda","planP planQ","Cuatro tramos de 90 segundos. El mismo tiempo por tarea y por par permite dos complejos de coincidencias."),
     "filtracion": ("rips","ripsCloud diagram","Cuadrado de lado uno a escala 1.1 y sus puntos de persistencia finita."),
     "nervio": ("cech","cech rips","Discos de diámetro 1.075 en un triángulo de lado 1. Čech a la izquierda y Rips a la derecha."),
     "alfa": ("discos","disks","Los tres pares se tocan. Un punto común exige aumentar el radio."),
@@ -38,12 +38,14 @@ PAIRS = {
     "estabilidad": ("estabilidad","bd","Un punto puede emparejarse con su proyección a la diagonal."),
     "presupuesto": ("costo","bars","Conteo antes de la reducción para una nube de mil puntos. Escala logarítmica."),
     "golfo": ("golfo","map curve","Eventos seleccionados desde magnitud 5.0, con la distancia plana. Fuente, USGS y redes contribuyentes."),
+    "densidad": ("densidad","net rows","El mismo octágono y dos maneras de incluir su centro. La escala de Rips es el diámetro."),
     "morse": ("reeb","torus cut","Nivel x = 0.2. La sección tiene dos componentes."),
     "reeb": ("reeb","reeb","Cada rama corresponde a una familia de componentes de los niveles regulares."),
     "cubos": ("cubico","betti","Curvas de Betti de la cuadrícula inicial. Comprueba la convención para los píxeles en diagonal."),
     "mapper": ("mapper","data mapper","Seis intervalos sobre la coordenada horizontal y grupos calculados en cada preimagen."),
     "interpretacion": ("mapper","data mapper","Ahora se usa la coordenada vertical. Compara el grupo señalado con el de la página anterior."),
     "panorama": ("panoramas","bars lands","A la izquierda se conservan las identidades. A la derecha se ordenan las alturas en cada argumento."),
+    "promedios": ("promedios","units means","Cada renglón representa una unidad. Los dos promedios de las funciones coinciden."),
     "imagen": ("panoramas","bars","Descartar amplitud, localización o multiplicidad tiene consecuencias distintas."),
     "redes": ("redes","tower shrikhande","Grafo de la torre y grafo de Shrikhande. Compara los vecinos de un vértice."),
     "validacion": ("temperatura","months","Una serie temporal requiere una separación compatible con el objetivo. Datos de NASA POWER."),
@@ -159,10 +161,10 @@ def chapters(plots):
                                url=destination,label=label,lab=part.lab))
         quiz,transfer=quizzes[u.id]
         tasks=[]
-        for index,(form,q) in enumerate(zip(soup.select(".quiz"),quiz,strict=True),start=1):
-            legend=form.find("legend")
+        for index,(form,q) in enumerate(zip(soup.select(".conversation"),quiz,strict=True),start=1):
+            legend=form.find("h3")
             legend.find("span",class_="mono").decompose()
-            options=[inside(t) for t in form.select("label > span")]
+            options=[inside(t) for t in form.select("summary > span")]
             k=next(i for i,op in enumerate(q.options) if op.correct)
             tasks.append(NS(question=inside(legend),options=options,key="ABC"[k],answer=options[k],
                             reason=q.options[k].reason,n=index))
@@ -170,7 +172,7 @@ def chapters(plots):
                         tests=tasks,challenge=inside(soup.select_one("#verifica > p:last-child"))))
         folio+=len(articles)+1
     assert not prompts
-    assert folio==53
+    assert folio==55
     return units
 
 
@@ -189,7 +191,7 @@ def main():
         plots=art(browser)
         units=chapters(plots)
         html=env.get_template("apuntes.html").render(title=TITLE,units=units,cover=plots["portada"])
-        render(browser,html,dest/"apuntes.pdf",TITLE,expected=56,debug=bool(args.prueba))
+        render(browser,html,dest/"apuntes.pdf",TITLE,expected=58,debug=bool(args.prueba))
         browser.close()
 
 

@@ -6,13 +6,13 @@ from paquetes import DOCS, package
 
 SUFFIXES = {".html", ".js", ".css", ".woff2", ".svg", ".png", ".txt", ".md",
             ".csv", ".ipynb", ".pdf", ".zip"}
-FOLDERS = {"assets","bitacora","cuadernos","datos","evaluacion","laboratorio",
+FOLDERS = {"assets","bitacora","clinica","cuadernos","datos","evaluacion","laboratorio",
            "materiales","programa","proyecto","recursos","unidades"}
 HELPTEXT = """Análisis Topológico de Datos · MCD 2027-1 · Universidad de Sonora
 
 1. Extrae todos los archivos. Para empezar, abre index.html en un navegador reciente.
    Mantén las subcarpetas en su sitio. Los experimentos se calculan en el navegador.
-2. En materiales están los apuntes, el programa, las hojas, los talleres y las rúbricas en PDF.
+2. En materiales están los apuntes, el programa, las hojas, los talleres y la guía del proyecto en PDF.
    Encontrarás además los paquetes de los cuadernos y del proyecto.
 3. Si el navegador restringe el acceso a archivos locales, puedes abrir una terminal
    dentro de esta carpeta con Python instalado, ejecutar

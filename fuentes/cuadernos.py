@@ -8,7 +8,7 @@ HERE=Path(__file__).parent
 OUT=HERE.parent/"docs"/"cuadernos"
 SITE="https://jfespinoza.github.io/mcd-tda-2027-1/"
 PINS={"ripser":"ripser==0.7.1","gudhi":"gudhi==3.13.0","persim":"persim==0.4.3"}
-EXTRAS=["","gudhi","gudhi","ripser","ripser persim","ripser","gudhi","gudhi","gudhi ripser","ripser","gudhi","ripser","ripser","ripser","","gudhi"]
+EXTRAS=["","gudhi","gudhi","ripser","ripser persim","ripser","gudhi","gudhi","gudhi ripser","ripser","gudhi","ripser","ripser","ripser","","gudhi","gudhi"]
 SETUP='''import sys
 from importlib import metadata, util
 import subprocess

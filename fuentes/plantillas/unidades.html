@@ -4,14 +4,14 @@
 <header class="pagehead">
   <p class="eyebrow"><i></i> Curso 2027-1</p>
   <h1>Unidades de <em>estudio</em></h1>
-  <p class="lede">Cada unidad combina apuntes, problemas, una presentación para trabajar en grupo y prácticas de Python. Las preguntas de autoevaluación dan retroalimentación inmediata y no cuentan para la calificación.</p>
+  <p class="lede">Cada unidad combina apuntes, problemas, una presentación para trabajar en grupo y prácticas de Python. Explora las explicaciones y discute qué cambiaría en tu investigación.</p>
   <div class="actions"><a class="btn primary" href="01/index.html">Empezar la primera unidad {{ icon("right") }}</a><a class="btn quiet" href="../materiales/apuntes.pdf">Apuntes en PDF {{ icon("save") }}</a><a class="btn quiet" href="../recursos/index.html#cuadernos">Ver los {{ books|length }} cuadernos {{ icon("down") }}</a></div>
 </header>
 {% for u in units %}
 <article class="unit-index">
   <div class="ukey">{{ glyph(u.id) }}<span class="mono">Unidad {{ u.id }}</span><span>Sesiones {{ u.range }}</span></div>
   <div><h2><a href="{{ u.id }}/index.html">{{ u.title }}</a></h2><p class="lede">{{ u.question }}</p><p>{{ u.topic }}</p>
-  <div class="links"><a href="{{ u.id }}/index.html">Estudiar {{ icon("right") }}</a><a href="{{ u.id }}/aula/index.html">Proyectar {{ icon("outside") }}</a><a href="{{ u.id }}/index.html#verifica">Autoevaluación {{ icon("right") }}</a></div></div>
+  <div class="links"><a href="{{ u.id }}/index.html">Estudiar {{ icon("right") }}</a><a href="{{ u.id }}/aula/index.html">Proyectar {{ icon("outside") }}</a><a href="{{ u.id }}/index.html#verifica">Conversar {{ icon("right") }}</a></div></div>
   <div class="aside">{% for name in u.labs %}<a class="sublink" href="../laboratorio/{{ name }}/index.html">{{ labs[name].title }} {{ icon("right") }}</a>{% endfor %}{% for id in u.notebooks %}<a class="sublink" href="{{ colab }}{{ books[id].file }}">Cuaderno {{ id }} en Colab {{ icon("outside") }}</a>{% endfor %}</div>
 </article>
 {% endfor %}

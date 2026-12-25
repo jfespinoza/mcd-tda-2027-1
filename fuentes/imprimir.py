@@ -15,16 +15,14 @@ from pypdf import PdfReader, PdfWriter
 from catalogo import UNITS
 from graficos import miniature, glyph
 from sesiones import SESIONES, TALLERES
-from criterios import RUBRICS, WEIGHTS
 from construir import DOCS, SITE, SRC
 
 M=DOCS/"materiales"
-TITLES={"programa":"Programa del curso","rubricas":"Rúbricas de evaluación","hojas":"Hojas de trabajo",
+TITLES={"programa":"Programa del curso","rubricas":"El proyecto individual y su valoración final","hojas":"Hojas de trabajo",
         "talleres":"Talleres de ampliación"}
 MARKS={
-    "03":"Pregunta y respaldo","05":"Ejercicio 1","06":"Acceso y datos","08":"Ejercicio 2","10":"Lectura A y protocolo",
-    "12":"Ejercicio 3","14":"Figura piloto","19":"Ejercicio 4","20":"Lectura B y objeción",
-    "23":"Resultados","24":"Borrador","25":"Dictamen","26":"Artículo y respuesta","27":"Defensa","28":"Defensa"
+    "03":"Pregunta", "06":"Acceso", "10":"Método", "14":"Rival", "15":"Densidad",
+    "17":"Aprendizaje", "20":"Intercambio", "23":"Alcance", "25":"Réplica", "28":"Proyecto final"
 }
 PROMPTS=[
     "Separa el fenómeno, el registro y el mecanismo que produciría el mismo anillo.",
@@ -41,9 +39,9 @@ PROMPTS=[
     "Deriva una cota, comprueba un ejemplo y explica qué queda sin identificar.",
     "Compara memoria y tiempo. Establece un límite de cálculo justificable.",
     "Decide si el contraste con un método sencillo sostiene el proyecto.",
-    "Estudia los puntos críticos del toro y construye el cociente de Reeb.",
+    "Contrasta dos parámetros, un corte fijo y la diagonal de grado. ¿A quién excluirías?",
     "Modela intensidad, borde y conectividad en una filtración cúbica.",
-    "Revisa lente, cubierta y grupos en las preimágenes de una misma muestra.",
+    "Aprende una técnica donde haga falta. Contrasta lente, cubierta, Reeb y Mapper.",
     "Convierte barras en panoramas e imágenes. Examina la entropía y las unidades.",
     "Compara dos redes de igual espectro y diseña una alternativa de bajo costo.",
     "Detecta fuga entre grupos. Intercambia una figura y recibe una objeción de fondo.",
@@ -52,9 +50,9 @@ PROMPTS=[
     "Distingue CROCKER, zigzag y bifiltración. Justifica una variante de tu resultado.",
     "Intercambia el manuscrito, verifica antecedentes y elige la revista objetivo.",
     "Reproduce una figura ajena, revisa la objeción y documenta el primer fallo.",
-    "Resuelve un caso nuevo y responde las objeciones con referencias al texto.",
-    "Presenta o discute una afirmación bajo un cambio que el autor no anticipó.",
-    "Cierra las defensas y vuelve a contrastar las decisiones de la primera sesión.",
+    "Usa el desacuerdo para revisar el análisis o el alcance de una afirmación.",
+    "Trabaja con lectores reales en la frase que podría llevarlos a una decisión equivocada.",
+    "Termina el artículo aplicado y sus soportes. Única entrega y valoración del semestre.",
 ]
 
 
@@ -131,7 +129,7 @@ def main():
     env=Environment(loader=FileSystemLoader(SRC/"impresos"),trim_blocks=True,lstrip_blocks=True,
                     undefined=StrictUndefined,autoescape=select_autoescape(["html"]))
     env.globals.update(site=SITE,units=UNITS,glyph=glyph,miniature=miniature,sessions=SESIONES,talleres=TALLERES,
-                       rubrics=RUBRICS,weights=WEIGHTS,hexagon=hexagon(),marks=MARKS,prompts=PROMPTS,
+                       hexagon=hexagon(),marks=MARKS,prompts=PROMPTS,
                        fonts=font_style(),logo=Markup((DOCS/"assets/simbolo.svg").read_text()))
     with sync_playwright() as pw:
         browser=chrome(pw)

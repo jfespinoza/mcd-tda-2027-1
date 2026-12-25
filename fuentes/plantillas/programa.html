@@ -10,7 +10,7 @@
 <div class="thirds intro">
   <article><span class="mono">01 / Comprender</span><h3>Argumentar con precisión</h3><p>Construir una filtración, calcular homología persistente y explicar la relación entre intervalos, diagramas, estabilidad y costo.</p></article>
   <article><span class="mono">02 / Elegir</span><h3>Decidir con evidencia</h3><p>Comparar representaciones para imágenes, redes y series. Justificar cuándo un método sencillo resuelve toda la pregunta.</p></article>
-  <article><span class="mono">03 / Investigar</span><h3>Sostener un resultado</h3><p>Formular una pregunta, contrastar una explicación rival, reproducir una figura ajena y defender un manuscrito aplicado.</p></article>
+  <article><span class="mono">03 / Investigar</span><h3>Sostener un resultado</h3><p>Formular una pregunta, contrastar una explicación rival, reproducir una figura ajena y producir un artículo aplicado.</p></article>
 </div>
 <div class="read-layout">
 <aside class="aside stick">
@@ -25,13 +25,19 @@
 <div class="prose wide">
   <section id="forma"><h2>Cómo trabajaremos</h2>
   <p>Hay dos sesiones de dos horas por semana durante 16 semanas lectivas. Los 28 encuentros esenciales suman 56 horas. Las cuatro fechas restantes absorben suspensiones. Si quedan disponibles, se dedican a ampliar o revisar los resultados.</p>
-  <p>Reserva como referencia unas tres horas semanales de trabajo autónomo para lectura, cómputo y escritura. Las prácticas y los avances se reutilizan en el artículo. La <a href="https://mcd.unison.mx/wp-content/uploads/2020/03/tda.pdf">carta descriptiva de la MCD</a> es el marco curricular de esta propuesta.</p>
-  <p>Conviene manejar Python básico, vectores, rango de una matriz y probabilidad condicional. <a href="../unidades/01/index.html">La primera unidad</a> incluye una ruta para recuperar estas herramientas. Puedes usar un asistente de IA, auditar una respuesta ya preparada o trabajar con otra persona según la actividad. Hay momentos breves de razonamiento individual. <a href="../evaluacion/index.html#ia">Consulta las reglas y los criterios</a>.</p>
+  <p><strong>Solo se evalúa el proyecto final.</strong> Las sesiones son espacios para la investigación individual y la colaboración. El seguimiento sirve para resolver obstáculos sin calificar los avances. Ajustaremos el trabajo autónomo a los problemas, el acceso a los datos y la disponibilidad real del grupo.</p>
+  <p>En las sesiones 03, 10, 14 y 20 puedes usar la <a href="../clinica/index.html">clínica de proyectos</a>. Primero se abre una pregunta y después se conversa sobre el resultado. Puedes trabajar a solas, en pareja o en trío. En cada par de encuentros habrá tiempo para consultar al docente. No tienes que preparar un informe.</p>
+  <details id="aprender"><summary>Cómo cambia la manera de investigar</summary>
+  <p>En la primera clase un sensor deja de registrar lo que sucede en el centro. Más adelante, un termómetro nunca rebasa 40 y una sala nunca registra más de 24 ocupantes. ¿Repetirías la misma estrategia en las tres situaciones? Si ya existen datos sobre la fila de espera, tal vez convenga revisar el registro antes de pedir más mediciones.</p>
+  <p>La próxima vez que te estanques, prueba cambiar la primera acción. En un caso puede ser pedir a la IA una derivación. En otro, hablar con la persona que decidió qué se registraría. Elige tú si te sirve recuperar esa idea en la <a href="../bitacora/index.html">bitácora privada</a>. Nadie la recoge.</p>
+  <p>Prueba cómo cambia una decisión en <a href="../laboratorio/agenda/index.html">dos agendas con el mismo grafo</a>, <a href="../laboratorio/densidad/index.html">un filtro que elimina un dato raro</a> o <a href="../laboratorio/promedios/index.html">dos grupos con el mismo panorama medio</a>.</p>
+  </details>
+  <p>Conviene manejar Python básico, vectores, rango de una matriz y probabilidad condicional. <a href="../unidades/01/index.html">La primera unidad</a> incluye una ruta para recuperar estas herramientas. Puedes usar un asistente de IA, auditar una respuesta ya preparada o trabajar con otra persona según la actividad. <a href="../evaluacion/index.html#ia">Consulta las reglas y los criterios</a>.</p>
   </section>
   <section id="calendario">
     <h2>Calendario ajustable</h2>
     <p>Las fechas siguen el <a href="https://www.unison.mx/wp-content/uploads/2026/12/CalendarioEscolar2027.pdf">calendario escolar de la Universidad de Sonora</a>. Se muestran las semanas del 11 de enero al 7 de mayo, sin la semana vacacional del 22 al 26 de marzo. Los días de clase están por confirmar.</p>
-    <p>Elige dos días para simular las fechas. Marca cualquier suspensión para desplazar los temas y sus entregas. El plan se puede descargar o compartir mediante un enlace. Es un ejercicio de planeación y no modifica el horario institucional.</p>
+    <p>Elige dos días para simular las fechas. Marca cualquier suspensión para desplazar los temas y la entrega final. El plan se puede descargar o compartir mediante un enlace. Es un ejercicio de planeación y no modifica el horario institucional.</p>
     <div id="planner">
       <div class="planning-controls">
         <label>Primera sesión<select id="day1"><option value="">Día 1</option>{% for n in weekdays %}<option value="{{ loop.index0 }}">{{ n }}</option>{% endfor %}</select></label>
@@ -48,13 +54,13 @@
   </section>
   <details id="contingencia">
     <summary>Si se prevén cinco o seis fechas sin clase</summary>
-    <p>Una vez elegido un horario, los días no laborables ya descuentan fechas. Si quedan solo 26 o 27, puedes comparar una ruta abreviada en el calendario. Los números siguen identificando los temas y las entregas originales. Esta alternativa requiere acordarse con el profesor antes de los bloques afectados.</p>
+    <p>Una vez elegido un horario, los días no laborables ya descuentan fechas. Si quedan solo 26 o 27, puedes comparar una ruta abreviada en el calendario. Los números siguen identificando los temas del programa. Esta alternativa requiere acordarse con el profesor antes de los bloques afectados.</p>
     <p><strong>27 encuentros.</strong> Combina 16 y 17. Dedica 10 minutos a predecir la conectividad, 30 a subniveles cúbicos, 30 a construir Mapper, 30 a comparar qué cambia al variar una regla de adyacencia y 20 a justificar una decisión sobre los datos del proyecto.</p>
     <p><strong>26 encuentros.</strong> Además, combina 21 y 22. Usa 10 minutos para predecir, 25 para derivar el caso de la señal periódica, 30 para cambiar el retardo, 30 para los cuadrados con etiquetas ocultas y 25 para discutir qué correspondencias se pueden defender.</p>
-    <p>Si esas sesiones ya ocurrieron, la simulación no puede recuperar horas pasadas. El profesor indicará la adaptación del taller o el coloquio según el tiempo que quede. Se mantienen las cinco evidencias.</p>
+    <p>Si esas sesiones ya ocurrieron, la simulación no puede recuperar horas pasadas. El profesor indicará cómo adaptar el taller. Solo se entrega el proyecto terminado.</p>
   </details>
   <section id="sesiones">
-    <h2>Sesión por sesión</h2><p>Abre cada encuentro para ver qué preparar, cómo se distribuyen los 120 minutos y qué conservar al salir. Las entregas se identifican por sesión efectiva.</p>
+    <h2>Sesión por sesión</h2><p>Abre cada encuentro para ver qué preparar, cómo se distribuyen los 120 minutos y qué conservar al salir. Las actividades alimentan un solo proyecto, que se entrega al cierre.</p>
     {% for u in units %}
       <div class="agenda-block" id="unidad{{ u.id }}">
         <a class="mono" href="../unidades/{{ u.id }}/index.html">Unidad {{ u.id }} {{ icon("right") }}</a><h3>{{ u.title }}</h3>
@@ -64,6 +70,7 @@
           <p><strong>Preparación.</strong> {{ session.prepara }}</p>
           <dl class="timeline">{% for t,step in session.agenda %}<div><dt>{{ t }}</dt><dd>{{ step }}</dd></div>{% endfor %}</dl>
           <div class="links">
+          {% if session.n in [3,10,14,20] %}<a href="../clinica/index.html">Clínica de proyectos {{ icon("right") }}</a>{% endif %}
           {% if session.n==3 %}<a href="../proyecto/index.html#escritura">Antes de redactar con IA {{ icon("right") }}</a>{% endif %}
           {% if session.lab %}<a href="../laboratorio/{{ session.lab }}/index.html">{{ labs[session.lab].title }} {{ icon("right") }}</a>{% endif %}
           {% if session.book %}<a href="{{ colab }}{{ books[session.book].file }}">Cuaderno {{ session.book }} en Colab {{ icon("outside") }}</a>{% endif %}
@@ -77,7 +84,7 @@
   </section>
   <section id="reserva">
     <h2>Si quedan fechas disponibles</h2>
-    <p>Después del coloquio podemos dedicar de una a cuatro sesiones a estos talleres de dos horas. Son independientes. El calendario muestra un orden sugerido. Ninguno agrega una entrega con calificación.</p>
+    <p>Después de la sesión 28 podemos dedicar de una a cuatro sesiones a estos talleres de dos horas. Son independientes. El calendario muestra un orden sugerido. Son opcionales y no modifican la valoración del proyecto.</p>
     <p><a href="../materiales/talleres.pdf">Descargar las cuatro hojas de taller {{ icon("save") }}</a></p>
     {% for x in extras %}
     <details class="meeting extra" id="{{ x.id|lower }}" data-title="{{ x.title }}">

@@ -1,0 +1,48 @@
+.clinic .pagehead{padding-bottom:34px}
+.clinic h2{font:510 clamp(1.5rem,2.2vw,2.16rem)/1.13 var(--serif);letter-spacing:-.022em}
+.clinic h2+p,.clinic label+textarea{margin-top:.7em}
+.clinic .clinic-intro{border-block:1px solid var(--line);padding:1.75rem 0;display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.clinic p{color:var(--text)}
+.clinic .lede{font-family:var(--sans)}
+.clinic-intro p{font-size:1rem}
+.clinic-intro a,.clinic .approach a{color:var(--blue)}
+.workspace{display:grid;grid-template-columns:minmax(230px,29%) minmax(0,1fr);gap:5%;padding-top:2.4rem;align-items:start}
+.clinic .route label,.clinic #memoLabel{font-size:1rem;font-weight:630;display:block}
+.clinic select,.clinic textarea{font:inherit;font-size:1rem;background:white;color:var(--ink);padding:.8rem;border:1px solid #74849a;border-radius:6px;width:100%;min-width:0}
+.clinic select{margin:10px 0 18px}
+.clinic textarea{resize:vertical;line-height:1.54}
+#tracks{display:grid;gap:3px}
+#tracks button{border-left:3px solid transparent;display:grid;text-align:left;padding:.9rem .55rem .9rem .9rem;gap:.8rem;grid-template-columns:auto 1fr;align-items:center;font:560 1rem/1.36 var(--sans);color:var(--text);border-radius:0 6px 6px 0}
+#tracks button span{font:500 .9rem var(--mono)}
+#tracks button:hover{background:#eff1f4}
+#tracks button[aria-current=step]{background:var(--ice);border-color:var(--blue);color:var(--bold)}
+.clinic .desk{background:white;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:3px 3px 12px 12px;padding:clamp(1rem,3vw,2.5rem);min-width:0}
+.clinic .counter{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.35rem;color:var(--blue);align-items:center}
+.clinic .counter #time{font:500 .92rem var(--mono)}
+.clinic #ask{font-size:clamp(1.9rem,3vw,3.2rem)}
+#bodyStep{max-width:68ch;min-height:5em}
+#example{background:var(--ice);border-left:3px solid var(--blue);color:var(--ink);font-size:1rem;padding:1rem 1.36rem;margin:1.4rem 0}
+#memoLabel{margin-top:1.5rem}
+.clinic .actions{gap:.65rem;flex-wrap:wrap;align-items:center;display:flex}
+.clinic .desk .actions{margin-top:.9rem}
+.clinic .btn{font-size:.96rem;padding:.74rem 1rem;align-items:center}
+.clinic .btn:disabled{opacity:.58;cursor:default}
+.clinic .clinic-fine,.clinic #say{font-size:.94rem;color:var(--muted);margin-top:1rem}
+.clinic .folder{border-block:1px solid var(--line);padding-block:1.75rem;display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between;margin-top:2.35rem}
+.folder>div:first-child{max-width:60ch;font-size:1rem}
+.clinic #say{width:100%;margin:0;color:var(--bold);font-weight:570;min-height:1em}
+.approach{max-width:74ch;margin:3rem auto 4rem}
+.clinic .approach h2{font-size:clamp(1.85rem,3.2vw,2.9rem);margin-top:1.2em}
+@media(max-width:820px){
+  .clinic .clinic-intro,.workspace{grid-template-columns:1fr;gap:1.2rem}
+  #tracks{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+  #tracks button{padding:.6rem;gap:.56rem;font-size:.95rem}
+  .workspace{padding-top:1.75rem}
+}
+@media(max-width:440px){
+  .clinic .desk{padding:.94rem}
+  .clinic .btn{font-size:.93rem;padding:.65rem .72rem}
+  .clinic .desk .btn:last-child{width:100%}
+  .clinic .route{min-width:0}
+}
+@media print{.clinic .folder,.clinic .workspace{display:none}}

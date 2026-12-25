@@ -1,10 +1,8 @@
 ## cuadernos | Cuadernos de Python
 
-Para trabajar en papel, descarga los [apuntes y problemas de las ocho unidades](../materiales/apuntes.pdf), el [programa](../materiales/programa.pdf), las [hojas de trabajo](../materiales/hojas.pdf) o las [rúbricas](../materiales/rubricas.pdf). Las [presentaciones de cada unidad](../unidades/index.html) se pueden proyectar, imprimir y recorrer con las flechas del teclado. Las fichas de sesión del [programa](../programa/index.html#sesiones) enlazan a su primera lámina.
+Para trabajar en papel, descarga los [apuntes y problemas de las ocho unidades](../materiales/apuntes.pdf), el [programa](../materiales/programa.pdf), las [hojas de trabajo](../materiales/hojas.pdf) o la [guía del proyecto final](../materiales/rubricas.pdf). Las [presentaciones de cada unidad](../unidades/index.html) se pueden proyectar, imprimir y recorrer con las flechas del teclado. Las fichas de sesión del [programa](../programa/index.html#sesiones) enlazan a su primera lámina.
 
-En cada práctica escribe una predicción antes de ejecutar el código. Después modifica una sola condición. Guarda la copia con tus cambios y deja una instrucción suficiente para volver a obtener la figura. Del 01 al 12 hay una secuencia de trabajo. Los cuadernos del 13 al 16 son ampliaciones opcionales.
-
-**En [Colab](https://research.google.com/colaboratory/faq.html)**, abre el enlace y guarda una copia si deseas editarlo. Usa CPU y ejecuta las celdas en orden. La preparación informa las versiones e instala las bibliotecas especializadas que falten. Si usas un equipo sin conexión, consulta el [entorno local](#entorno). Trabaja con datos autorizados.
+Son diecisiete cuadernos de consulta. Si el obstáculo es elegir observaciones, empieza por el [17](#cuaderno17). Para comparar dos formas de medir cambio ve a [11](#cuaderno11) y [16](#cuaderno16). Si una idea parece prometedora, ensaya tu propio ejemplo antes de modificar una sola condición. Guarda el código útil para el artículo. No hay una secuencia que debas entregar.
 
 ## entorno | Ejecución local
 
@@ -40,14 +38,14 @@ Las copias conservan la consulta, la fecha, las variables, los cambios de format
 - **Cabeceras de Sonora.** Fuente [INEGI, Catálogo Único de Claves Geoestadísticas](https://www.inegi.org.mx/servicios/catalogoUnico.html) y Censo de Población y Vivienda 2020. El curso unió tablas municipales y de localidad. Los indicadores son cálculos propios.
 - **Temperatura cerca de Hermosillo.** Fuente [NASA POWER](https://power.larc.nasa.gov/docs/referencing/), proyecto de NASA Langley Research Center financiado por NASA Earth Science Division. Servicio POWER Daily API v2.10.6, consulta del 25 de diciembre de 2026. El curso convirtió a CSV las series diarias de 2010 a 2025 y calculó los promedios mensuales.
 
-## articulos | Cómo elegir los dos artículos
+## articulos | Qué leer cuando una decisión se atasca
 
-Para empezar, lee a Ulrich Bauer sobre el cálculo de la persistencia y a Corcoran y Jones sobre redes de calles. Si tu problema requiere otra especialidad, acuerda con el profesor un texto completo alternativo que permita el mismo tipo de examen. Usa la [rúbrica de lecturas](../evaluacion/index.html#lecturas). El resto de esta página es una biblioteca de consulta.
+Elige una lectura que pueda cambiar tu juicio. Las siguientes son dos puertas de entrada. También puedes empezar con un antecedente de tu campo. Los textos se usan para investigar y conversar. No hay informes de lectura. Consulta [cómo se acompaña el proyecto](../evaluacion/index.html#seguimiento).
 
 - **A, métodos.** En [Ripser, de Ulrich Bauer](https://arxiv.org/pdf/1908.02518#page=8), estudia la sección 3.2 y compara los algoritmos 1 y 2. ¿Por qué puede omitirse la reducción de ciertas columnas? Repite el cálculo del [cuaderno 03](#cuaderno03) con y sin esa optimización. Explica qué información conservaste y qué tendrías que hacer para reconstruir una base de ciclos. [Edición de la revista](https://doi.org/10.1007/s41468-021-00071-5).
 - **B, aplicación.** En [A persistent homology model of street network connectivity](https://orca.cardiff.ac.uk/id/eprint/143791/4/tgis.12844.pdf), localiza cómo se incorpora la jerarquía de calles en el análisis. Contrasta el significado de conexión con el del laboratorio de cabeceras. Pide una comparación que podría cambiar la interpretación urbana. [Ficha editorial](https://doi.org/10.1111/tgis.12844).
 
-Lleva la página exacta de una afirmación y explica una parte del análisis bajo una modificación propuesta por un compañero. Si utilizas una versión de autor o una prepublicación, identifica la versión que realmente leíste.
+Al discutir un resultado ten a mano la página exacta y considera cómo usarlo si otra persona cambia una hipótesis. Si utilizas una versión de autor o una prepublicación, identifica la versión que realmente leíste.
 
 ## lectura01 | 01 · Forma y observación
 
@@ -63,7 +61,7 @@ Lleva la página exacta de una afirmación y explica una parte del análisis baj
 ## lectura03 | 03 · Homología y algoritmos
 
 - Zomorodian y Carlsson, [Computing Persistent Homology](https://geometry.stanford.edu/lgl_2024/papers/zc-cph-05/zc-cph-05.pdf). Distingue la estructura algebraica del módulo y las operaciones usadas para calcular un código de barras.
-- Bauer, [Ripser](https://arxiv.org/abs/1908.02518). Lectura A. Al pasar de la sección 3.2 al cálculo con cohomología, ¿qué cambia en el orden en que se recorren las dimensiones? Distingue el costo de enumerar símplices del costo de reducir columnas.
+- Bauer, [Ripser](https://arxiv.org/abs/1908.02518). Al pasar de la sección 3.2 al cálculo con cohomología, ¿qué cambia en el orden en que se recorren las dimensiones? Distingue el costo de enumerar símplices del costo de reducir columnas.
 
 ## lectura04 | 04 · Estabilidad e inferencia
 
@@ -71,7 +69,10 @@ Lleva la página exacta de una afirmación y explica una parte del análisis baj
 - Fasy y colaboradores, [Confidence sets for persistence diagrams](https://arxiv.org/abs/1303.7117). Especifica el objeto poblacional y los supuestos de muestreo antes de interpretar una banda alrededor de la diagonal.
 - Damrich, Berens y Kobak, [métodos espectrales para persistencia en alta dimensión](https://arxiv.org/abs/2311.03087). ¿Qué significa cambiar de distancia para recuperar una forma con ruido? Separa la ganancia empírica de una garantía bajo hipótesis.
 
-## lectura05 | 05 · Niveles, Reeb y Mapper
+## lectura05 | 05 · Dos parámetros, niveles e imágenes
+
+- Blumberg y Lesnick, [Stability of 2-Parameter Persistent Homology](https://doi.org/10.1007/s10208-022-09576-6), publicado en volumen en 2024. Compara la bifiltración por grado con la del [laboratorio de densidad](../laboratorio/densidad/index.html). ¿Qué métrica, perturbación y normalización compara cada afirmación?
+- [A Framework for Fast and Stable Representations of Multiparameter Persistent Homology Decompositions](https://proceedings.neurips.cc/paper_files/paper/2023/hash/702b67152ec4435795f681865b67999c-Abstract-Conference.html), NeurIPS 2023. Determina qué se representa antes de usar un vector en un modelo. Compara con la [documentación de multipers](https://davidlapous.github.io/multipers/) y explica qué deja sin responder una cuadrícula de dimensiones.
 
 - Gualtieri, [notas de teoría de Morse](https://www.math.utoronto.ca/mgualt/Morse%20Theory/Notes1-4.pdf). Reconstruye los signos de la forma local en una silla y relaciónalos con el ejemplo del toro.
 - Singh, Mémoli y Carlsson, [construcción original de Mapper](https://graphics.stanford.edu/courses/cs233-26-spring/ReferencedPapers/mapperPBG.pdf). Encuentra qué procedimientos de agrupamiento son decisiones del análisis.
@@ -102,6 +103,8 @@ Lleva la página exacta de una afirmación y explica una parte del análisis baj
 
 Elige una propuesta reciente y reconstruye el experimento más pequeño que podría contradecirla. Los textos enlazados en arXiv se tratan aquí como versiones de prepublicación. Comprueba si hay una versión editorial posterior antes de citarla.
 
+- **ICML 2026.** Castilla Rieso, Peltier y Carre, [Position: Topological Machine Learning Cannot Progress without Experimental Standards](https://proceedings.mlr.press/v306/rieso26a.html). Es un artículo de posición. Elige un problema de comparación que señalan y modifica tu análisis para que otra persona pueda juzgar el costo de usar topología con y sin perturbaciones.
+- **PMLR 2026.** Amarel y colaboradores, [On Predicting Material Fracture from Persistence Homology](https://proceedings.mlr.press/v321/amarel26a.html). En un estudio de fracturas simuladas, ¿qué información aporta el grado cero y qué cambiaría al calcular la persistencia por regiones? Separa el resultado de esas simulaciones de cualquier generalización a mediciones físicas.
 - **ICML 2025.** Grande y Schaub, [Point-Level Topological Representation Learning on Point Clouds](https://proceedings.mlr.press/v267/grande25a.html). ¿Cómo llevar información global a una predicción por punto? Diseña una alternativa local con el mismo acceso a las etiquetas.
 - **Abril de 2026.** Kudeshia y colaboradores, [A Persistent Homology Design Space for 3D Point Cloud Deep Learning](https://arxiv.org/abs/2604.04299). Identifica en qué paso se incorpora la topología. Propón una comparación que retire solo ese componente y conserve la capacidad del modelo.
 - **Julio de 2026.** Pegoraro, Conforti y Carrière, [Building confidence regions for Reeb graphs using the interleaving distance](https://arxiv.org/abs/2607.08458). ¿Qué supuesto distingue el error de estimar una función del error de muestrear su dominio?

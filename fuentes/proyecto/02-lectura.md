@@ -1,4 +1,6 @@
-# Ficha de lectura individual
+# Notas para una decisión de investigación
+
+Plantilla personal y opcional. Elige solo lo que necesites para tu proyecto.
 
 - A, método, o B, aplicación
 - Autores, título, año, tipo de publicación, DOI o URL, versión leída

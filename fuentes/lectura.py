@@ -1,4 +1,4 @@
-"""Lee las unidades, autoevaluaciones, láminas y páginas de consulta."""
+"""Lee las unidades, preguntas para conversar, láminas y páginas de consulta."""
 import re
 from pathlib import Path
 from types import SimpleNamespace as NS

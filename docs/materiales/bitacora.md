@@ -1,12 +1,12 @@
 # Bitácora personal de decisiones
 
-Guarda el archivo en tu equipo. Copia el bloque para una nueva decisión y conserva la predicción original. No incluyas datos personales ni información reservada.
+Página opcional y privada. Usa únicamente las preguntas que te sirvan. Puedes empezar con IA o con una conversación. No se entrega. No incluyas datos personales ni información reservada.
 
 ## Actividad, fecha y contexto
 
-### Antes de consultar otras respuestas
+### Mi punto de partida
 
-- Mi predicción y la razón que la sostiene
+- Algo que quiero entender o una predicción y lo que la sostiene
 - Mi confianza en la predicción, si deseo estimarla
 - Otro mecanismo compatible con lo que observo
 - Un dato que pediría a una persona y qué respuesta me haría cambiar
@@ -19,7 +19,7 @@ Guarda el archivo en tu equipo. Copia el bloque para una nueva decisión y conse
 - Alternativa sencilla, costo y comparación
 - Qué sostengo ahora y quién asumiría el costo si me equivoco
 - Confianza actual en la predicción original
-- Regla que pondré a prueba en otro dominio
+- Estrategia de aprendizaje que repetiría y una situación en la que preferiría evitarla
 
 ### Al revisar las sesiones 01, 12 y 26
 

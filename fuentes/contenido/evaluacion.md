@@ -1,92 +1,51 @@
-## reglas | Qué cuenta para la calificación
+## reglas | Una sola evaluación
 
-Esta propuesta sigue los cinco componentes de la [carta descriptiva de la MCD](https://mcd.unison.mx/wp-content/uploads/2020/03/tda.pdf). La escala de trabajo suma 100 puntos. Cada estudiante desarrolla su propio proyecto. Las preguntas, el código revisado y el dictamen de colegas son insumos de aprendizaje. El profesor asigna la calificación.
+**El proyecto individual final es el 100 % de la calificación.** Se entrega como un artículo de investigación aplicada con el material necesario y autorizado para sustentar sus resultados. Se lee en conjunto una sola vez al cierre. No hay exámenes, evaluaciones parciales ni entregas intermedias. Participar, presentar avances, resolver ejercicios o usar la bitácora no da ni quita puntos.
 
-| Evidencia | Sesión efectiva | Puntaje |
-|---|---|---:|
-| Cuatro ejercicios individuales | [05](../programa/index.html#s05), [08](../programa/index.html#s08), [12](../programa/index.html#s12), [19](../programa/index.html#s19) | $4\times5=20$ |
-| Lecturas A y B con defensa de una objeción | [10](../programa/index.html#s10) y [20](../programa/index.html#s20) | $2\times10=20$ |
-| Resultados del proyecto individual | [23](../programa/index.html#s23) | 20 |
-| Reporte individual en formato de artículo | [26](../programa/index.html#s26) | 20 |
-| Presentación formal individual | [27](../programa/index.html#s27) o [28](../programa/index.html#s28) | 20 |
+En las 28 sesiones de trabajo puedes cambiar de pregunta, corregir el enfoque, probar ideas que fracasen y pedir ayuda sin penalización. Los encuentros de seguimiento sirven para encontrar el siguiente paso de tu investigación. La única fecha de entrega se fija al cierre del encuentro efectivo 28. Si se pierde una clase, la fecha se desplaza con el calendario. Los talleres posteriores que lleguen a celebrarse son opcionales.
 
-Las entregas corresponden al final de la sesión indicada. Una suspensión desplaza el número de sesión y las entregas que dependen de ella. El [calendario](../programa/index.html#calendario) permite simular el cambio. Los avances intermedios sirven para corregir el rumbo. Los cuadernos y simulaciones son herramientas de trabajo. Solo se evalúan las evidencias de la tabla.
+## manuscrito | Qué se valora en el proyecto terminado
 
-### Cómo se asignan los puntos
+**¿Qué podemos afirmar sobre un problema real gracias a este trabajo y por qué debería creerlo alguien más?** Esa pregunta guía la lectura integral del artículo. El docente sigue una afirmación principal desde la generación de los datos hasta la conclusión, vuelve a la figura que la sostiene y comprueba si la interpretación resiste una explicación rival.
 
-En los criterios de cuatro puntos se utiliza la misma escala.
+La elección del objeto topológico, la matemática, el análisis computacional y la interpretación aplicada se necesitan entre sí. Si la distancia mide similitud de registro, un cálculo impecable de homología no autoriza por sí solo una afirmación sobre la semejanza del fenómeno. El texto debe hacer visible el vínculo y sus límites. No hay promedios por secciones, listas de tareas acumulables ni una calificación oral.
 
-- **4**. La evidencia satisface el criterio y se puede verificar sin adivinar una decisión importante.
-- **3**. La conclusión está respaldada. Falta un detalle local que se puede corregir sin rehacer el análisis.
-- **2**. Hay trabajo pertinente, pero falta una comprobación que podría modificar la interpretación.
-- **1**. Se identifica la tarea y se enuncia una respuesta, sin evidencia suficiente para sostenerla.
-- **0**. La evidencia falta o contradice el criterio y el error permanece sin resolver.
+Incluye en los [materiales del artículo](../proyecto/index.html#entrega) lo necesario para entender y, en lo posible, reproducir ese recorrido. Si hay restricciones, documenta una vía autorizada, delimita qué permite comprobar un ejemplo público y qué queda pendiente. El artículo debe estar orientado a una revista indizada pertinente. No se exige enviar, pagar ni lograr aceptación.
 
-En los ejercicios, cada criterio recibe 1, 0.5 o 0 según esté sustentado, parcialmente sustentado o sin una solución válida. En las lecturas las mismas tres categorías valen 2, 1 y 0. El profesor explica el criterio y la evidencia que motivan una revisión. Para una ausencia justificada o una necesidad de accesibilidad se acuerda una variante equivalente que preserve la comprensión individual. Se aplican las disposiciones académicas vigentes.
+## resultados | El TDA puede perder la comparación
 
-## ia | Uso de la IA y autonomía
+Supón que quieres saber cuándo una red finita se conecta. El máximo peso de las aristas de un árbol de expansión mínima da ese umbral para el grafo de subnivel, si el grafo completo de candidatos es conexo. Si la persistencia de grado cero y un algoritmo de conectividad dan el mismo umbral, ya no tienes dos evidencias independientes.
 
-Se puede usar IA para estudiar, formular conjeturas, planear una investigación, generar código, diseñar pruebas, contrastar argumentos y editar el texto de acuerdo con las reglas de la revista. Cada estudiante es responsable de verificar las afirmaciones, fuentes, cálculos y decisiones que firma. Ninguna actividad exige pagar una suscripción ni entregar un historial de conversaciones. Antes de redactar, examina [dos políticas editoriales sobre IA](../proyecto/index.html#escritura).
+Una contribución aplicada posible sería mostrar dónde una decisión de registro cambia la conclusión, cuantificar el efecto, comprobar la equivalencia de los métodos para la pregunta planteada y establecer cuándo basta el cálculo barato. Un resultado negativo defendible puede ser un proyecto excelente. El mero hecho de correr dos programas y obtener el mismo número todavía requiere una pregunta y una contribución.
 
-En las predicciones individuales, las variantes de los cuatro ejercicios y la primera respuesta a una perturbación en la defensa, trabaja con tu propio razonamiento antes de consultar a otros o pedir una respuesta generada. Se permiten apoyos de accesibilidad. En la sesión 23 el profesor cambiará una decisión de tu proyecto y te pedirá anticipar el efecto sobre un ejemplo pequeño permitido. Si los datos son restringidos, utiliza una construcción equivalente. Integra la comprobación en el criterio de validez matemática de resultados. Una predicción inicial equivocada no resta puntos por sí misma. En la solución evaluada sí cuentan el razonamiento, la comprobación y la corrección de errores.
+## seguimiento | Cómo acompañamos tu investigación
 
-### Una evidencia breve, integrada en el trabajo
+Trae la versión que tengas, incluso si solo es un dibujo, un error de código o dos decisiones incompatibles. En una conversación breve, tú eliges el obstáculo. Un colega o el profesor te ayuda a localizar el supuesto decisivo, a diseñar una comparación y a acordar qué ayuda tendría sentido después. En la siguiente visita retomamos la pregunta. Cambiar un acuerdo cuando cambia la evidencia forma parte de investigar.
 
-Cuando una sugerencia externa cambie un resultado, registra cuatro cosas en la propia entrega. Indica qué se propuso, quién o qué lo propuso, cómo lo comprobaste y qué decisión tomaste. Para una herramienta generativa incluye nombre, versión si está visible, fecha y propósito. Si no la usaste, basta consignarlo. Nunca introduzcas datos confidenciales, manuscritos ajenos o registros personales en un servicio sin autorización.
+**Ejemplo de devolución.** "La ventaja desapareció al separar estaciones completas. Tu pregunta habla de estaciones nuevas. Conserva ese análisis, revisemos juntos dos errores grandes y decidamos si todavía se sostiene el título".
 
-> **Ejemplo.** Un asistente propuso separar al azar las 180 mediciones. Al revisar las claves vi que el mismo instrumento aparecía a ambos lados de la partición. Repetí el análisis reservando instrumentos completos y modifiqué el alcance del resumen.
+El profesor puede anotar qué apoyo ofreció y qué conversación conviene retomar. Esas notas quedan separadas de la valoración final. No hay registro de aciertos, nivel, cumplimiento o progreso personal que se use para calificar.
 
-Puedes practicar con el [informe de la primera unidad](../unidades/01/index.html#informe) y con las salidas defectuosas de los cuadernos aunque no tengas acceso a un modelo. Contrasta con una definición, un caso calculado a mano, una implementación independiente o evidencia del registro. El acuerdo entre dos asistentes no sustituye esa prueba.
+## ia | IA durante todo el proceso
 
-**Privacidad.** La [bitácora](../bitacora/index.html) es personal. Comparte solo el fragmento que documente una decisión pertinente. No se puntúan el número de consultas, el estilo de escritura, la confianza inicial ni el grado de acuerdo con la IA. Las revisiones de autoría se basan en la explicación individual y en trabajo verificable.
+Puedes recurrir a IA para estudiar, proponer preguntas, planear, escribir código, simular datos, buscar contraejemplos y revisar tu análisis. Ajusta la redacción a la [política de la revista](../proyecto/index.html#escritura). Tú respondes por la validez, las fuentes y los cálculos que firmas. No subas datos restringidos, información de otras personas o manuscritos ajenos sin autorización.
 
-## ejercicios | Ejercicios y tareas
+Para aprender de una respuesta, prueba pedirle a la herramienta dos explicaciones incompatibles que produzcan la misma figura. Elige una consecuencia que permita separarlas y contrástala con datos, una demostración o un control independiente. Si una sugerencia afecta la investigación, documenta en los métodos el procedimiento que realmente usaste y declara la asistencia que corresponda.
 
-Cuatro variantes breves de cinco puntos cada una. En clase se inicia individualmente, se contrasta una vez fijada la respuesta y se conserva la corrección razonada. Entrega el argumento y la comprobación, aunque una biblioteca te dé directamente el número.
+La [bitácora](../bitacora/index.html) te pertenece. No tienes que mostrarla, justificar tu confianza ni entregar conversaciones. Puedes hacer el curso sin una suscripción de pago. Los ejemplos preparados contienen explicaciones que se pueden impugnar con papel, Python o ayuda de colegas.
 
-1. **Filtraciones, sesión 05.** Ordena las escalas de un ejemplo con empates, identifica caras y justifica la barra. Practica con un rectángulo de lados dos y tres. La barra euclidiana esperada es $[3,\sqrt{13})$.
-2. **Homología, sesión 08.** Calcula un ciclo y una frontera o demuestra por qué el ciclo no es frontera. Justifica la dimensión que hay que construir. Practica con la frontera de un tetraedro.
-3. **Estabilidad, sesión 12.** Deriva una cota, comprueba un caso y señala qué cambio en el mecanismo de registro queda fuera de la garantía. Practica con una traslación rígida y con la eliminación de una zona.
-4. **Representación, sesión 19.** Distingue dos conjuntos que comparten un resumen, propón un control barato y elige un método para una pregunta concreta. Practica con una barra de longitud seis y dos consecutivas de longitud tres.
+## lecturas | Leer cuando hace falta
 
-La tabla se aplica **a cada ejercicio**. La variante de clase cambia los datos o una hipótesis.
+Una duda del proyecto decide qué conviene leer. Si falta justificar una garantía, localiza el enunciado y reconstruye un caso mínimo en el que se aplique. Si falta elegir un rival, busca una investigación aplicada y decide si su comparación responde tu pregunta. La [biblioteca](../recursos/index.html#articulos) ofrece entradas posibles. No se entregan reportes de lectura.
 
-## lecturas | Análisis de artículos
+## ejercicios | Material para experimentar
 
-En la sesión 03 se acuerdan dos textos completos. La [biblioteca](../recursos/index.html#articulos) propone una pareja de partida y alternativas. Entrega una ficha por artículo y prepara una explicación de dos minutos. La ficha contiene una afirmación, su evidencia localizada, la reconstrucción de un paso, una objeción que se pueda contrastar y una decisión para tu investigación.
+Las simulaciones, los problemas y los cuadernos son recursos de consulta. Usa los que te ayuden a formular, justificar o refutar una decisión. Por ejemplo, [cambia el filtro de densidad](../laboratorio/densidad/index.html) y averigua si descartar una observación alarga una barra. El resultado puede sugerir qué metadato preguntar a quien produjo los datos. No hay que completar una serie de ejercicios.
 
-- **A, método, sesión 10.** Reconstruye el objeto filtrado y el paso que permite pasar de él al resultado. Separa hipótesis de teoremas, decisiones de implementación y ejemplos.
-- **B, aplicación, sesión 20.** Reconstruye selección, comparación y unidad de validación. Busca una explicación rival que, si fuera cierta, obligaría a modificar el resumen.
+## transferencia | Aprender a decidir en otro problema
 
-Puedes entregar una página con figura o un texto equivalente accesible. Antes de responder a tu colega enuncia su objeción de manera que la reconozca. Se evalúa la calidad de tu argumento individual. La tabla se aplica **a cada lectura**.
+Recupera una decisión antigua cuando un colega tenga una dificultad que se le parezca. ¿Qué parte de tu regla se conserva? ¿Qué parte dependía de tu muestra? ¿Podrías descubrirlo con menos trabajo la próxima vez? Utiliza estas preguntas para revisar tu propia estrategia, en privado o con otra persona. La [clínica de proyectos](../clinica/index.html) propone una forma de hacerlo.
 
-## resultados | Resultados del proyecto
+## cierre | Conversación de cierre
 
-En la sesión 23 entrega la figura central, los valores que la generan, el contraste con el método sencillo, una comprobación de la objeción de la sesión 20, una prueba de sensibilidad y la versión de datos y código que se usó. Indica el alcance de las pruebas con datos sintéticos o restringidos. Distingue lo previsto en el protocolo de las exploraciones posteriores.
-
-Un resultado negativo bien establecido puede recibir los 20 puntos. Si la pregunta queda resuelta por una solución de menor costo, conserva un contraste topológico técnicamente válido que permita explicar esa decisión. Evita declarar equivalencia estadística solo porque no detectaste una diferencia.
-
-## manuscrito | Reporte en formato de artículo
-
-En la sesión 26 entrega el artículo individual completo, la matriz de afirmaciones, el paquete de reproducción autorizado, el dictamen recibido y tu respuesta. Usa las [plantillas de trabajo](../proyecto/index.html#entrega) y adapta el formato final a la revista seleccionada.
-
-Se evalúa la calidad de la exposición, la contribución defendible y el trabajo editorial. Una revista puede exigir condiciones adicionales. La calificación no depende de pagar, someter, recibir una respuesta editorial ni conseguir aceptación.
-
-## defensa | Presentación formal
-
-Cada autora o autor dispone de siete minutos de exposición sobre una figura central. Sigue una perturbación de un supuesto elegida por el profesor y una discusión. Los turnos tienen la misma duración dentro del grupo. Para seis estudiantes se distribuyen tres exposiciones en cada sesión de coloquio. El tiempo restante permite reconstruir argumentos y trasladarlos a otros dominios.
-
-**Ejemplo de práctica.** Tus ventanas temporales comparten observaciones y se reservan al azar. El objetivo cambia a predecir meses futuros. Dibuja la partición que ahora utilizarías. Explica qué resultado previo deja de ser evidencia pertinente y cómo comprobarías el nuevo.
-
-Responde primero de manera individual. Puedes dibujar, calcular o razonar por casos. Si faltan datos para hacer una predicción, da dos escenarios verificables con consecuencias distintas y solicita el dato que los separaría. Se valora también que reconozcas y corrijas una inferencia errónea. Lleva una copia estática de tu figura por si falta conexión.
-
-## transferencia | Qué debes poder hacer después
-
-En las sesiones 01, 12 y 26 resuelve una pregunta de un ámbito diferente antes de consultar otras respuestas. Recupera tu primera predicción y conserva las revisiones sin sustituirla. Compara los tres momentos con estas preguntas.
-
-1. ¿Puedo construir dos mecanismos que generen la misma observación?
-2. ¿Sé qué conservaría el resumen topológico y qué perdería?
-3. ¿Puedo pedirle a una persona un dato que distinga las explicaciones y anticipar qué me haría cambiar?
-4. ¿Puedo justificar una decisión, su costo y a quién afectaría el error?
-
-Este ejercicio permite revisar cómo cambia tu criterio. No existe una sexta calificación por reflexión ni una recompensa por cambiar de opinión sin evidencia.
+Las últimas reuniones son un taller editorial. Si buscas otra lectura, elige una frase o una figura que te interese revisar. Puedes escuchar, escribir o trabajar en pareja. Aprovecha la conversación para corregir el artículo antes de entregarlo. Nadie tiene que pasar por una defensa, responder preguntas sorpresa o demostrar su autoría mediante un interrogatorio.

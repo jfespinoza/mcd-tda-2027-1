@@ -9,7 +9,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 from markdown_it import MarkdownIt
 from markupsafe import Markup
 from catalogo import NAV, UNITS, LABS, BOOKS
-from criterios import GUIAS, WEIGHTS, RUBRICS, CHECKLIST
+from criterios import GUIAS, CHECKLIST
 from lectura import sections, questions, deck
 from graficos import icon, glyph, miniature
 from experimentos import EXPERIMENTOS
@@ -124,10 +124,10 @@ def build():
         page(slug+"aula/","aula",f"Aula · {u.title}",u.question,styles=("interior","aula"),
              scripts=("aula",),math=True,u=u,slides=deck(u),miniature=miniature)
     for key,options in GUIAS.items():
-        page(key+"/","guia",**options,sections=sections(key),weights=WEIGHTS,
-             rubrics=RUBRICS if key=="evaluacion" else {},checklist=CHECKLIST,
+        page(key+"/","guia",**options,sections=sections(key),checklist=CHECKLIST,
              math=True,styles=("interior",),scripts=("proyecto",) if key=="proyecto" else ())
     page("bitacora/","bitacora","Bitácora de decisiones",sessions=SESIONES,styles=("interior","bitacora"),scripts=("bitacora",))
+    page("clinica/","clinica","Clínica de proyectos",scripts=("clinica",),styles=("interior","clinica"))
     # CONTENIDOS
     render()
 

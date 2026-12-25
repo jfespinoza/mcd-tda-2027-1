@@ -3,7 +3,7 @@
 (function(){
   "use strict";
   const $=id=>document.getElementById(id), all=selectors=>[...document.querySelectorAll(selectors)];
-  const fields={topic:"Actividad",forecast:"Predicción",test:"Dato y prueba de contraste",prior:"Confianza inicial",
+  const fields={topic:"Actividad",forecast:"Duda o predicción",test:"Dato y prueba de contraste",prior:"Confianza inicial",
     evidence:"Resultado y prueba",peer:"Aporte de otra persona",model:"Sugerencia de IA y verificación",
     control:"Comparación con la alternativa",verdict:"Decisión y transferencia",later:"Confianza posterior"};
   const before=["forecast","test","prior"],after=["evidence","peer","model","control","verdict","later"];
@@ -28,7 +28,7 @@
     if(clear)dom.replaceChildren();
     const dl=make("dl","");
     const put=(a,b)=>dl.append(make("dt",a),make("dd",b));
-    put(part===before?"Fijada":"Revisión",part===before?niceDate(row.created):row.done?niceDate(row.done):"Pendiente");
+    put(part===before?"Creada":"Revisión",part===before?niceDate(row.created):row.done?niceDate(row.done):"Pendiente");
     for(const k of part)if(value(row,k))put(fields[k],value(row,k));
     dom.append(dl);
   }
@@ -50,7 +50,7 @@
     $("compare").hidden=rows.length<2;
   }
   function mayLeave(){
-    if(pending&&!window.confirm("La predicción aún no se ha fijado. ¿Descartar ese borrador y continuar?"))return false;
+    if(pending&&!window.confirm("Todavía no se ha abierto la entrada. ¿Descartar ese borrador y continuar?"))return false;
     pending=false;saveDraft();return true;
   }
   function mode(id,jump=true){
@@ -78,7 +78,7 @@
     event.preventDefault();
     for(const id of ids){
       const field=$(id);
-      field.setCustomValidity(field.value.trim()?"":"Escribe una respuesta antes de continuar.");
+      field.setCustomValidity(field.value.trim()?"":"Escribe un título para identificar tu nota.");
       if(!field.reportValidity())return false;
     }
     return true;
@@ -87,17 +87,17 @@
   $("predict").oninput=()=>{pending=true;};
   $("after").oninput=()=>{setDirty();saveDraft();};
   $("predict").onsubmit=e=>{
-    if(!validation(e,["topic","forecast","test"]))return;
+    if(!validation(e,["topic"]))return;
     if(rows.length>=120){announce("Se alcanzaron 120 registros. Conserva una copia y continúa en otra pestaña.",true);return;}
     const row={created:stamp(),done:""};
     for(const k of Object.keys(fields))row[k]=after.includes(k)?"":$(k).value.trim();
     rows.push(row);
     setDirty();openReview(rows.length-1);
-    announce("Predicción fijada. Puedes revisarla ahora o conservarla en tu archivo JSON.");
+    announce("Entrada abierta. Puedes revisarla ahora o conservarla en tu archivo JSON.");
     if(!$("after").hidden)$("after").querySelector("h2").scrollIntoView({block:"nearest"});
   };
   $("after").onsubmit=e=>{
-    if(!validation(e,["evidence","verdict"]))return;
+    e.preventDefault();
     saveDraft();rows[current].done=stamp();setDirty();
     openReview(current);announce("Revisión cerrada. Descarga el JSON para conservar las dos partes.");
   };
@@ -137,12 +137,12 @@
     saveDraft();
     download("bitacora-tda.json",JSON.stringify({format:"tda-2027-1-v1",entries:rows},null,2),"application/json");
     setDirty(false);
-    announce(pending?"La copia solo incluye predicciones ya fijadas. Fija el nuevo borrador para incluirlo.":"Se solicitó la descarga del archivo de trabajo. Verifica que lo tienes en tu equipo.",pending);
+    announce(pending?"La copia solo incluye entradas abiertas. Abre el nuevo borrador para incluirlo.":"Se solicitó la descarga del archivo de trabajo. Verifica que lo tienes en tu equipo.",pending);
   };
   $("excerpt").onclick=()=>{
     saveDraft();
     const row=rows[current];
-    const contents=[row.topic,"Predicción fijada el "+niceDate(row.created),row.done?"Revisada el "+niceDate(row.done):"Por contrastar"];
+    const contents=[row.topic,"Entrada abierta el "+niceDate(row.created),row.done?"Revisada el "+niceDate(row.done):"Por contrastar"];
     for(const k of [...before,...after])if(value(row,k))contents.push(fields[k]+"\n"+value(row,k));
     download("decision-"+String(current+1).padStart(2,"0")+".txt",contents.join("\n\n")+"\n","text/plain");
     announce("Revisa el texto antes de compartirlo. El archivo JSON permite recuperar la bitácora completa.");
@@ -159,7 +159,7 @@
         if((id==="prior"||id==="later")&&v!==""&&!/^(0|[1-9]0|100)$/.test(v))throw Error("Confianza");
         row[id]=v;
       }
-      if(!row.topic.trim()||!row.test.trim()||!row.forecast.trim()||row.done&&(!row.verdict.trim()||!row.evidence.trim()))throw Error("Vacío");
+      if(!row.topic.trim())throw Error("Vacío");
       return row;
     });
   }

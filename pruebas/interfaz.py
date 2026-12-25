@@ -19,6 +19,9 @@ def input_at(page,selector,value):
 
 
 def programa(p,root):
+    p.goto(root+"programa/")
+    assert p.locator('.meeting[data-due]:not([data-due=""])').count()==1
+    assert p.locator('#s28').get_attribute('data-due').startswith("Única entrega")
     p.goto(root)
     p.set_viewport_size({"width":375,"height":768})
     p.locator(".toggle").click()
@@ -39,6 +42,8 @@ def programa(p,root):
     assert p.locator("#sesiones .meeting").count()==28
     assert p.locator("#reserva .meeting").count()==4
     plan = list(csv.reader(StringIO(download(p,"#download"))))
+    assert [row[2] for row in plan[1:] if row[4]] == ["28"]
+    assert plan[-5][4].startswith("Única entrega")
     assert [row[2] for row in plan[-4:]] == ["A1","A2","A3","A4"]
     for n in range(1,5):
         taller = p.locator(f"#a{n}")
@@ -60,6 +65,7 @@ def programa(p,root):
     assert p.locator("#weekplan input:checked").count()==6
     data = list(csv.reader(StringIO(download(p,"#download"))))
     assert len(data)==33 and data[-1][2]=="28"
+    assert [r[2] for r in data[1:] if r[4]]==["28"]
     assert [r[2] for r in data if "+" in r[2]]==["16 + 17","21 + 22"]
     assert all(len(row)==5 for row in data)
     p.locator("#clear").click()
@@ -83,6 +89,36 @@ def programa(p,root):
     p.locator("#listreset").click()
     assert p.locator("#avance").evaluate("e=>e.value")==0
     print("Menú, portada, calendario, CSV, anclas y lista de revisión verificados.")
+
+
+def consulta(p,root):
+    p.goto(root+"clinica/")
+    assert p.locator("#desk").is_visible()
+    assert p.locator("form, [required]").count()==0
+    for value in ["sensor","means","temps","graph","own"]:
+        p.locator("#scenario").select_option(value)
+        for index in [1,3,4,0]:
+            p.locator("#tracks button").nth(index).click()
+            assert p.locator("#example").is_visible() == (value!="own")
+            if value!="own": assert p.locator("#example").text_content()
+    p.locator("#memo").fill("¿Regresará el sensor?")
+    p.locator("#forward").click()
+    p.locator("#memo").fill("Nota privada <literal>")
+    assert not p.locator("#slip").is_visible()
+    p.locator("#back").click()
+    assert download(p,"#slip").strip()=="¿Regresará el sensor?"
+    local=download(p,"#own")
+    assert "Nota privada <literal>" in local and "¿Regresará el sensor?" in local
+    assert not p.evaluate("localStorage.length || sessionStorage.length")
+    p.once("dialog",lambda dialog:dialog.dismiss())
+    p.locator("#clear").click()
+    assert p.locator("#memo").input_value()=="¿Regresará el sensor?"
+    p.once("dialog",lambda dialog:dialog.accept())
+    p.locator("#clear").click()
+    assert not p.locator("#memo").input_value()
+    p.locator("#forward").click()
+    assert not p.locator("#memo").input_value()
+    print("Clínica opcional, casos, separación de nota y pregunta, borrado y privacidad.")
 
 
 def decisiones(p,root):
@@ -119,7 +155,18 @@ def decisiones(p,root):
     p.wait_for_function("document.querySelector('#update').classList.contains('warn')")
     assert json.loads(original)==json.loads(download(p,"#json"))
     assert p.evaluate("[localStorage.length,sessionStorage.length]")==[0,0]
-    print("Bitácora, comparación, texto literal, exportación y recuperación tras una importación inválida.")
+    p.locator("#fresh").click()
+    p.locator("#topic").fill("Una estrategia para otro problema")
+    assert p.locator("#journal [required]").count()==1
+    p.locator("#predict button").click()
+    p.locator("#verdict").fill("Preguntar primero a quien decide dónde medir.")
+    p.locator("#after [type=submit]").click()
+    optional=download(p,"#json")
+    p.goto(source)
+    upload(optional)
+    p.wait_for_function("document.querySelector('#records').children.length===3")
+    assert "Preguntar primero" in p.locator("#conclusion").text_content()
+    print("Bitácora opcional, comparación, texto literal, exportación y recuperación tras una importación inválida.")
 
 
 def unidades(p,root):
@@ -129,16 +176,16 @@ def unidades(p,root):
         address=f"{root}unidades/{i:02d}/"
         p.goto(address)
         options=p.evaluate("""()=>{
-          const a=[...document.querySelectorAll('form.quiz')];
-          const result=[];
-          for(let f of a)for(let radio of f.querySelectorAll('input')){
-            radio.click();f.requestSubmit();
-            const msg=f.querySelector('.feedback');
-            if(msg.classList.contains('right')!==(radio.value==='1') || !msg.textContent.includes(radio.dataset.why))
-              throw Error('La explicación no corresponde a la opción');
-            result.push(msg.textContent);
+          const a=[...document.querySelectorAll('.conversation details')];
+          for(let f of a){
+            const exp=f.querySelector("p");
+            if(f.open)throw Error("Explicación abierta al iniciar");
+            f.querySelector("summary").click();
+            if(!f.open || !exp.offsetHeight || !exp.textContent.trim())throw Error("No se puede abrir la explicación");
+            f.querySelector("summary").click();
+            if(f.open)throw Error("No se puede cerrar la explicación");
           }
-          return result.length;
+          return a.length;
         }""")
         assert options==12
         questions+=options//3
@@ -221,6 +268,29 @@ def laboratorio(p,root):
           }
           return [moves,[...problems].slice(0,10)];
         }""")
+        if name=="agenda":
+            p.locator("#restart").click()
+            assert "Contorno" in p.locator("#planP").text_content()
+            assert "Cara observada" in p.locator("#planQ").text_content()
+            p.locator("#cliques").check()
+            assert "Cara añadida" in p.locator("#planP").text_content()
+            p.locator("#plan").select_option("Q")
+            p.locator("#go").click()
+            assert p.locator("#plan").is_disabled() and p.locator("#openTasks").text_content()=="Mapa"
+            p.locator("#go").click()
+            assert "Pausa" in p.locator("#moment").text_content()
+            p.locator("#halt").click()
+            assert p.locator("#plan").is_enabled() and p.locator("#openTasks").text_content()=="Tiempo libre"
+        if name=="promedios":
+            p.locator("#restart").click()
+            assert "medias idénticas" in p.locator("#means").text_content()
+            assert p.locator("#counts tbody tr").nth(1).locator("td").all_inner_texts()==["3","3","6"]
+            p.locator("#overlap").click()
+            assert "medias distintas" in p.locator("#means").text_content()
+            input_at(p,"#layer",2)
+            assert "medias distintas" in p.locator("#means").text_content()
+            p.locator("#blind").check()
+            assert p.locator("#counts").is_hidden()
         count+=1
         visited+=data[0]
         if data[1]:
@@ -297,7 +367,7 @@ def laboratorio(p,root):
 
 
 if __name__=="__main__":
-    checks=(programa,decisiones,unidades,laboratorio)
+    checks=(programa,consulta,decisiones,unidades,laboratorio)
     with sitio() as (browser, origin):
         for fn in checks:
             if len(sys.argv)>1 and fn.__name__ not in sys.argv[1:]:
